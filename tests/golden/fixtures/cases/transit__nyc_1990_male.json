@@ -1,0 +1,241 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "transit",
+  "natal_brief": {
+    "sun": "Gemini",
+    "moon": "Pisces",
+    "rising": "Libra"
+  },
+  "transits": {
+    "transit_date": "2026-06-01",
+    "current_positions": {
+      "Sun": {
+        "sign": "Gemini",
+        "deg": 10.55,
+        "retrograde": false
+      },
+      "Mercury": {
+        "sign": "Gemini",
+        "deg": 29.16,
+        "retrograde": false
+      },
+      "Venus": {
+        "sign": "Cancer",
+        "deg": 15.4,
+        "retrograde": false
+      },
+      "Mars": {
+        "sign": "Taurus",
+        "deg": 9.76,
+        "retrograde": false
+      },
+      "Jupiter": {
+        "sign": "Cancer",
+        "deg": 24.07,
+        "retrograde": false
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "deg": 12.23,
+        "retrograde": false
+      },
+      "Uranus": {
+        "sign": "Gemini",
+        "deg": 2.09,
+        "retrograde": false
+      },
+      "Neptune": {
+        "sign": "Aries",
+        "deg": 4.06,
+        "retrograde": false
+      },
+      "Pluto": {
+        "sign": "Aquarius",
+        "deg": 4.02,
+        "retrograde": false
+      }
+    },
+    "aspects_to_natal": [
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Saturn",
+        "aspect": "opposition",
+        "orb": 0.07,
+        "transiting_sign": "Cancer",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transiting": "Mars",
+        "to_natal": "North Node",
+        "aspect": "square",
+        "orb": 0.08,
+        "transiting_sign": "Taurus",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Mars",
+        "aspect": "conjunction",
+        "orb": 1.0,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Neptune",
+        "aspect": "square",
+        "orb": 1.47,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Mars",
+        "to_natal": "Uranus",
+        "aspect": "trine",
+        "orb": 1.62,
+        "transiting_sign": "Taurus",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "North Node",
+        "to_natal": "Mercury",
+        "aspect": "square",
+        "orb": 2.0,
+        "transiting_sign": "Pisces",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Neptune",
+        "to_natal": "Mercury",
+        "aspect": "sextile",
+        "orb": 2.11,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Pluto",
+        "to_natal": "Mercury",
+        "aspect": "trine",
+        "orb": 2.15,
+        "transiting_sign": "Aquarius",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "North Node",
+        "aspect": "sextile",
+        "orb": 2.55,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Jupiter",
+        "aspect": "square",
+        "orb": 3.71,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Mars",
+        "to_natal": "Neptune",
+        "aspect": "trine",
+        "orb": 3.94,
+        "transiting_sign": "Taurus",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "North Node",
+        "to_natal": "Uranus",
+        "aspect": "sextile",
+        "orb": 3.97,
+        "transiting_sign": "Pisces",
+        "retrograde": true,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Uranus",
+        "aspect": "square",
+        "orb": 4.08,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Venus",
+        "aspect": "sextile",
+        "orb": 4.97,
+        "transiting_sign": "Cancer",
+        "retrograde": false,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Moon",
+        "aspect": "trine",
+        "orb": 5.12,
+        "transiting_sign": "Cancer",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      }
+    ],
+    "sade_sati": {
+      "active": true,
+      "phase": "setting",
+      "saturn_sign": "Aries",
+      "moon_sign": "Pisces"
+    }
+  },
+  "life_phase": {
+    "current_age": 36.4,
+    "active_milestones": [
+      "Nodal Return/Reversal (~age 37): a karmic re-orientation of direction and relationships.",
+      "Jupiter Return (~every 12 yrs): a cycle of growth, opportunity and expansion opens."
+    ]
+  }
+}

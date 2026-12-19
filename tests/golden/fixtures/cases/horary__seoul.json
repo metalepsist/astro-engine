@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2003-02-26 03:00",
+    "julian_day": 2452696.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2003,
+    "month": 2,
+    "day": 26,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Gemini"
+    }
+  },
+  "mode": "horary",
+  "horary": {
+    "system": "Horary / Prasna (chart of the moment)",
+    "question_text": "Will I get the job?",
+    "question_utc": "2026-06-07 03:30:00",
+    "ascendant": "Virgo",
+    "ascendant_ruler": "Mercury",
+    "moon": {
+      "sign": "Pisces",
+      "house_in_horary": 7,
+      "void_of_course": false,
+      "interpretation": "Moon is applying to an aspect \u2014 the matter proceeds."
+    },
+    "day_chart": true,
+    "weekday_ruler": "Venus",
+    "planetary_hour_ruler": "Mercury",
+    "big_six": {
+      "Sun": {
+        "sign": "Gemini",
+        "house": 10,
+        "retrograde": false
+      },
+      "Moon": {
+        "sign": "Pisces",
+        "house": 7,
+        "retrograde": false
+      },
+      "Mercury": {
+        "sign": "Cancer",
+        "house": 11,
+        "retrograde": false
+      },
+      "Venus": {
+        "sign": "Cancer",
+        "house": 11,
+        "retrograde": false
+      },
+      "Mars": {
+        "sign": "Taurus",
+        "house": 9,
+        "retrograde": false
+      },
+      "Jupiter": {
+        "sign": "Cancer",
+        "house": 11,
+        "retrograde": false
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "house": 8,
+        "retrograde": false
+      }
+    },
+    "_meta": {
+      "backend": "builtin",
+      "note": "Horary is the most interpretive branch. Use this as guidance, not a guarantee. The agent should map the querent's question to a house (1=self, 2=money, 3=communication, 4=home/land, 5=children/creativity, 7=partnership, 8=others' money/death, 9=travel/law, 10=career, 11=gains, 12=hidden/loss) and read the ruler of that house, plus Moon's applying aspect, for the answer."
+    }
+  }
+}

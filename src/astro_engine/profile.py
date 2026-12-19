@@ -1,0 +1,374 @@
+"""Entry point for every mode: birth data in, one JSON-ready dict out."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Any
+from zoneinfo import ZoneInfo
+
+from . import clock
+from .angles import norm360
+from .bazi.chart import bazi_chart
+from .ephemeris import ascendant_mc, body_longitudes, julian_day
+from .inputs import BirthData, local_datetime, normalize_birth, to_utc
+from .numerology import numerology
+from .vedic.chart import vedic_chart
+from .vedic.panchang import panchang_elements
+from .vedic.specialty import kaalsarpa_dosha, mangal_dosha
+from .vedic.vargas import navamsa_chart, varga_chart
+from .western.chart import equal_houses, western_chart
+from .western.patterns import detect_aspect_patterns
+from .western.points import (
+    black_moon_lilith,
+    compute_arabic_parts,
+    fixed_star_conjunctions,
+    moon_phase,
+    part_of_fortune,
+    upcoming_moon_phases,
+    vertex,
+)
+from .western.relationships import compatibility_score, composite_chart, synastry
+from .western.specialty import astrocartography, horary, planetary_hours
+from .western.timing import (
+    life_phase,
+    lunar_return,
+    planetary_return,
+    secondary_progressions,
+    solar_return,
+    transit_to_natal_aspects,
+    transits,
+)
+from .zodiac import sign_of
+
+DEFAULT_SYSTEMS = ["western", "vedic", "bazi"]
+_INPUT_ECHO = (
+    "name",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "minute",
+    "lat",
+    "lng",
+    "tz",
+    "gender",
+)
+
+
+_PRECISION_NOTE = "~1-2 arcmin (builtin) — exact to sign/house/nakshatra/dasha"
+
+
+def _systems_charts(
+    data: BirthData,
+    jd: float,
+    lat: float,
+    lng: float,
+    time_known: bool,
+    birth_local: datetime,
+) -> dict[str, Any]:
+    """The per-system charts listed in ``data["systems"]``; a failure becomes ``{"error"}``."""
+    systems = data.get("systems", DEFAULT_SYSTEMS)
+    out: dict[str, Any] = {}
+    builders: list[tuple[str, Callable[[], dict[str, Any]]]] = [
+        ("western", lambda: western_chart(jd, lat, lng, time_known)),
+        ("vedic", lambda: vedic_chart(jd, lat, lng, birth_local, time_known)),
+        ("bazi", lambda: bazi_chart(jd, birth_local, data.get("gender", "unknown"), lat)),
+    ]
+    for system, build in builders:
+        if system in systems:
+            try:
+                out[system] = build()
+            except Exception as e:
+                out[system] = {"error": repr(e)}
+    return out
+
+
+def event_chart(data: BirthData) -> dict[str, Any]:
+    """Chart for any moment of inception (company, launch, wedding, pet, …).
+
+    Same inputs as a natal chart plus optional ``subject``, ``kind`` and
+    ``place`` labels; returns the charts for the requested ``systems``.
+    """
+    utc, tinfo = to_utc(data)
+    jd = julian_day(utc)
+    lat = data.get("lat", 0.0)
+    lng = data.get("lng", 0.0)
+    birth_local = local_datetime(data)
+    _, _, backend = body_longitudes(jd)
+    out: dict[str, Any] = {
+        "_meta": {
+            "engine_backend": backend,
+            "subject": data.get("subject", "(unnamed event)"),
+            "kind": data.get("kind", "event"),
+            "moment_utc": utc.strftime("%Y-%m-%d %H:%M"),
+            "precision_note": _PRECISION_NOTE,
+        },
+        "subject": data.get("subject", "(unnamed event)"),
+        "moment": {
+            "local": birth_local.strftime("%Y-%m-%d %H:%M"),
+            "utc": utc.strftime("%Y-%m-%d %H:%M"),
+            "place": data.get("place", ""),
+        },
+        "time_info": tinfo,
+    }
+    out.update(_systems_charts(data, jd, lat, lng, tinfo.get("time_known", True), birth_local))
+    return out
+
+
+@dataclass
+class _Birth:
+    """Everything a mode handler needs about the (primary) native."""
+
+    data: BirthData
+    jd: float
+    lat: float
+    lng: float
+    time_known: bool
+    local: datetime
+
+    @property
+    def systems(self) -> list[str]:
+        return self.data.get("systems", DEFAULT_SYSTEMS)  # type: ignore[no-any-return]
+
+    def big_three(self) -> dict[str, str]:
+        return western_chart(self.jd, self.lat, self.lng, self.time_known)["big_three"]  # type: ignore[no-any-return]
+
+
+def _partner(b: _Birth) -> tuple[BirthData, float]:
+    p = b.data["partner"]
+    p_utc, _ = to_utc(p)
+    return p, julian_day(p_utc)
+
+
+def _partner_big_three(p: BirthData, jd_b: float) -> dict[str, Any]:
+    return {
+        "big_three": western_chart(jd_b, p.get("lat", 0), p.get("lng", 0), p.get("time_known", True))[
+            "big_three"
+        ]
+    }
+
+
+def _transit_date(data: BirthData) -> datetime:
+    tdate = data.get("transit_date")
+    return datetime.strptime(tdate, "%Y-%m-%d") if tdate else clock.now()
+
+
+# ── mode handlers: each adds its keys to ``result`` (insertion order is part of the output) ──
+def _mode_transit(b: _Birth, result: dict[str, Any]) -> None:
+    result["natal_brief"] = b.big_three()
+    result["transits"] = transits(b.jd, b.lat, b.lng, _transit_date(b.data))
+    result["life_phase"] = life_phase(b.local)
+
+
+def _mode_synastry(b: _Birth, result: dict[str, Any]) -> None:
+    p, jd_b = _partner(b)
+    result["synastry"] = synastry(b.jd, jd_b)
+    result["personA"] = {"big_three": b.big_three()}
+    result["personB"] = _partner_big_three(p, jd_b)
+    if "bazi" in b.systems:
+        result["personA"]["bazi_animal"] = bazi_chart(b.jd, b.local, b.data.get("gender", "unknown")).get(
+            "year_animal"
+        )
+        result["personB"]["bazi_animal"] = bazi_chart(
+            jd_b, local_datetime(p), p.get("gender", "unknown")
+        ).get("year_animal")
+
+
+def _mode_astrocartography(b: _Birth, result: dict[str, Any]) -> None:
+    result["astrocartography"] = astrocartography(b.jd, b.lat, b.lng)
+    result["big_three"] = b.big_three()
+
+
+def _mode_horary(b: _Birth, result: dict[str, Any]) -> None:
+    qtime = b.data.get("question_time")
+    qdt = datetime.strptime(qtime, "%Y-%m-%d %H:%M") if qtime else clock.now()
+    qdt_utc = qdt
+    if b.data.get("tz"):
+        try:
+            qdt_utc = qdt.replace(tzinfo=ZoneInfo(b.data["tz"])).astimezone(timezone.utc).replace(tzinfo=None)
+        except Exception:
+            pass  # unknown zone: treat the question time as UTC
+    result["horary"] = horary(qdt_utc, b.lat, b.lng, b.data.get("question", ""))
+
+
+def _mode_event(b: _Birth, result: dict[str, Any]) -> None:
+    result["event_chart"] = event_chart(b.data)
+
+
+def _mode_solar_return(b: _Birth, result: dict[str, Any]) -> None:
+    result["solar_return"] = solar_return(b.jd, b.data.get("target_year", b.local.year + 1), b.lat, b.lng)
+    result["natal_sun_sign"] = sign_of(body_longitudes(b.jd)[0]["Sun"])[0]
+
+
+def _mode_lunar_return(b: _Birth, result: dict[str, Any]) -> None:
+    year = b.data.get("target_year", b.local.year)
+    month = b.data.get("target_month", b.local.month)
+    result["lunar_return"] = lunar_return(b.jd, year, month, b.lat, b.lng)
+
+
+def _mode_compatibility(b: _Birth, result: dict[str, Any]) -> None:
+    p, jd_b = _partner(b)
+    result["compatibility"] = compatibility_score(b.jd, jd_b)
+    result["personA"] = {"big_three": b.big_three()}
+    result["personB"] = _partner_big_three(p, jd_b)
+    result["synastry"] = synastry(b.jd, jd_b)
+
+
+def _mode_navamsa(b: _Birth, result: dict[str, Any]) -> None:
+    result["navamsa"] = navamsa_chart(b.jd, b.lat, b.lng, b.time_known)
+    result["vedic_brief"] = vedic_chart(b.jd, b.lat, b.lng, b.local, b.time_known)
+
+
+def _mode_numerology(b: _Birth, result: dict[str, Any]) -> None:
+    d = b.data
+    result["numerology"] = numerology(d["year"], d["month"], d["day"], d.get("full_name", ""))
+
+
+def _mode_moon_phase(b: _Birth, result: dict[str, Any]) -> None:
+    result["moon_phase"] = moon_phase(b.jd)
+    result["upcoming_moon_phases"] = upcoming_moon_phases(b.jd, count=4)
+
+
+def _mode_panchang(b: _Birth, result: dict[str, Any]) -> None:
+    result["panchang"] = panchang_elements(b.jd)
+    result["vedic_brief"] = vedic_chart(b.jd, b.lat, b.lng, b.local, b.time_known)
+
+
+def _mode_composite(b: _Birth, result: dict[str, Any]) -> None:
+    p, jd_b = _partner(b)
+    result["composite"] = composite_chart(b.jd, jd_b, b.lat, b.lng, p.get("lat", 0), p.get("lng", 0))
+    result["personA"] = {"big_three": b.big_three()}
+    result["personB"] = _partner_big_three(p, jd_b)
+
+
+def _mode_progressions(b: _Birth, result: dict[str, Any]) -> None:
+    result["progressions"] = secondary_progressions(b.jd, b.data.get("target_age", 30), b.lat, b.lng)
+
+
+def _mode_planetary_return(b: _Birth, result: dict[str, Any]) -> None:
+    planet = b.data.get("planet", "Jupiter")
+    year = b.data.get("target_year", b.local.year + 1)
+    result["planetary_return"] = planetary_return(b.jd, planet, year, b.lat, b.lng)
+
+
+def _mode_varga(b: _Birth, result: dict[str, Any]) -> None:
+    result["varga"] = varga_chart(b.jd, b.data.get("varga", "D10"), b.lat, b.lng, b.time_known)
+
+
+def _mode_planetary_hours(b: _Birth, result: dict[str, Any]) -> None:
+    result["planetary_hours"] = planetary_hours(b.jd, b.lat, b.lng)
+
+
+def _mode_transit_natal_aspects(b: _Birth, result: dict[str, Any]) -> None:
+    tjd = julian_day(_transit_date(b.data))
+    result["transit_natal_aspects"] = transit_to_natal_aspects(b.jd, tjd)
+
+
+def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
+    """Charts per ``systems`` plus every auto-included extra.
+
+    The extras are best effort: if one raises, it and the extras after it in
+    the same group are silently left out.
+    """
+    result["charts"] = _systems_charts(b.data, b.jd, b.lat, b.lng, b.time_known, b.local)
+    result["life_phase"] = life_phase(b.local)
+
+    if "western" in b.systems and b.time_known:
+        try:
+            lons, _, _ = body_longitudes(b.jd)
+            asc_lon, _ = ascendant_mc(b.jd, b.lat, b.lng)
+            sun_lon = lons["Sun"]
+            is_day = 90 <= norm360(asc_lon - sun_lon) <= 270
+            result["special_points"] = {
+                "part_of_fortune": part_of_fortune(sun_lon, lons["Moon"], asc_lon, is_day),
+                "vertex": vertex(b.jd, b.lat, b.lng),
+                "moon_phase_at_birth": moon_phase(b.jd),
+                "black_moon_lilith": black_moon_lilith(b.jd),
+            }
+            result["arabic_parts"] = compute_arabic_parts(lons, asc_lon, is_day)
+            result["aspect_patterns"] = detect_aspect_patterns(lons)
+            result["fixed_star_conjunctions"] = fixed_star_conjunctions(lons)
+            result["equal_houses"] = equal_houses(asc_lon)
+        except Exception:
+            pass
+
+    if "vedic" in b.systems:
+        try:
+            result["panchang"] = panchang_elements(b.jd)
+            result["navamsa"] = navamsa_chart(b.jd, b.lat, b.lng, b.time_known)
+            result["mangal_dosha"] = mangal_dosha(b.jd, b.lat, b.lng, b.time_known)
+            result["kaalsarpa_dosha"] = kaalsarpa_dosha(b.jd, b.lat, b.lng, b.time_known)
+        except Exception:
+            pass
+
+    if b.data.get("include_numerology"):
+        try:
+            _mode_numerology(b, result)
+        except Exception:
+            pass
+
+
+MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
+    "natal": _mode_natal,
+    "transit": _mode_transit,
+    "synastry": _mode_synastry,
+    "compatibility": _mode_compatibility,
+    "composite": _mode_composite,
+    "astrocartography": _mode_astrocartography,
+    "horary": _mode_horary,
+    "event": _mode_event,
+    "solar_return": _mode_solar_return,
+    "lunar_return": _mode_lunar_return,
+    "planetary_return": _mode_planetary_return,
+    "navamsa": _mode_navamsa,
+    "varga": _mode_varga,
+    "panchang": _mode_panchang,
+    "moon_phase": _mode_moon_phase,
+    "numerology": _mode_numerology,
+    "progressions": _mode_progressions,
+    "planetary_hours": _mode_planetary_hours,
+    "transit_natal_aspects": _mode_transit_natal_aspects,
+}
+
+
+def calculate_full_profile(data: BirthData) -> dict[str, Any]:
+    """Run ``data["mode"]`` (default ``"natal"``; unknown modes fall back to natal).
+
+    ``data`` is normalised in place (see :func:`~astro_engine.inputs.normalize_birth`).
+    The clock is pinned for the duration of the call so every "current"
+    flag in one result refers to the same instant.
+    """
+    with clock.frozen(clock.now()) as today:
+        data = normalize_birth(data)
+        mode = data.get("mode", "natal")
+        birth_utc, tinfo = to_utc(data)
+        jd = julian_day(birth_utc)
+        lat = data.get("lat", 0.0)
+        lng = data.get("lng", 0.0)
+        b = _Birth(data, jd, lat, lng, tinfo.get("time_known", True), local_datetime(data))
+        lons, _, backend = body_longitudes(jd)
+        result: dict[str, Any] = {
+            "_meta": {
+                "engine_backend": backend,
+                "birth_utc": birth_utc.strftime("%Y-%m-%d %H:%M"),
+                "julian_day": round(jd, 5),
+                "computed_on": today.strftime("%Y-%m-%d"),
+                "house_system": "whole-sign",
+                "node_type": "mean",
+                "precision_note": _PRECISION_NOTE,
+            },
+            "input": {k: data.get(k) for k in _INPUT_ECHO},
+            "time_info": tinfo,
+            "summary": {
+                "big_three": {
+                    "sun": sign_of(lons["Sun"])[0],
+                    "moon": sign_of(lons["Moon"])[0],
+                    "ascendant": sign_of(ascendant_mc(jd, lat, lng)[0])[0],
+                }
+            },
+            "mode": mode,
+        }
+        MODES.get(mode, _mode_natal)(b, result)
+        return result

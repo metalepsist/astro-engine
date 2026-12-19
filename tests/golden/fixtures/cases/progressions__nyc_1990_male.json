@@ -1,0 +1,407 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "progressions",
+  "progressions": {
+    "system": "Secondary Progressions",
+    "big_three": {
+      "sun": "Cancer",
+      "moon": "Cancer",
+      "rising": "Scorpio"
+    },
+    "ascendant": {
+      "sign": "Scorpio",
+      "deg_in_sign": 10.797,
+      "abs_lon": 220.797
+    },
+    "midheaven": {
+      "sign": "Leo",
+      "deg_in_sign": 19.346,
+      "abs_lon": 139.346
+    },
+    "descendant": {
+      "sign": "Taurus",
+      "deg_in_sign": 10.8,
+      "abs_lon": 40.797
+    },
+    "imum_coeli": {
+      "sign": "Aquarius",
+      "deg_in_sign": 19.35,
+      "abs_lon": 319.346
+    },
+    "chart_ruler": "Mars/Pluto",
+    "planets": {
+      "Sun": {
+        "sign": "Cancer",
+        "deg_in_sign": 27.776,
+        "abs_lon": 117.776,
+        "house": 9,
+        "retrograde": false,
+        "archetype": "identity, ego, vitality, the father, conscious will",
+        "dignity": ""
+      },
+      "Moon": {
+        "sign": "Cancer",
+        "deg_in_sign": 9.583,
+        "abs_lon": 99.583,
+        "house": 9,
+        "retrograde": false,
+        "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
+        "dignity": "domicile (rulership)"
+      },
+      "Mercury": {
+        "sign": "Leo",
+        "deg_in_sign": 16.248,
+        "abs_lon": 136.248,
+        "house": 10,
+        "retrograde": false,
+        "archetype": "mind, communication, intellect, learning, siblings",
+        "dignity": ""
+      },
+      "Venus": {
+        "sign": "Cancer",
+        "deg_in_sign": 0.746,
+        "abs_lon": 90.746,
+        "house": 9,
+        "retrograde": false,
+        "archetype": "love, beauty, values, art, money, what we attract",
+        "dignity": ""
+      },
+      "Mars": {
+        "sign": "Taurus",
+        "deg_in_sign": 5.431,
+        "abs_lon": 35.431,
+        "house": 7,
+        "retrograde": false,
+        "archetype": "drive, desire, action, conflict, sex, the warrior",
+        "dignity": "detriment"
+      },
+      "Jupiter": {
+        "sign": "Cancer",
+        "deg_in_sign": 23.72,
+        "abs_lon": 113.72,
+        "house": 9,
+        "retrograde": false,
+        "archetype": "expansion, luck, philosophy, faith, abundance",
+        "dignity": "exalted"
+      },
+      "Saturn": {
+        "sign": "Capricorn",
+        "deg_in_sign": 21.574,
+        "abs_lon": 291.574,
+        "house": 3,
+        "retrograde": true,
+        "archetype": "discipline, karma, restriction, time, responsibility, fear",
+        "dignity": "domicile (rulership)"
+      },
+      "Uranus": {
+        "sign": "Capricorn",
+        "deg_in_sign": 6.758,
+        "abs_lon": 276.758,
+        "house": 3,
+        "retrograde": true,
+        "archetype": "rebellion, innovation, sudden change, awakening, freedom",
+        "dignity": ""
+      },
+      "Neptune": {
+        "sign": "Capricorn",
+        "deg_in_sign": 12.773,
+        "abs_lon": 282.773,
+        "house": 3,
+        "retrograde": true,
+        "archetype": "dreams, illusion, spirituality, compassion, dissolution",
+        "dignity": ""
+      },
+      "Pluto": {
+        "sign": "Scorpio",
+        "deg_in_sign": 16.919,
+        "abs_lon": 226.919,
+        "house": 1,
+        "retrograde": false,
+        "archetype": "transformation, power, death/rebirth, shadow, obsession",
+        "dignity": ""
+      },
+      "North Node": {
+        "sign": "Aquarius",
+        "deg_in_sign": 7.826,
+        "abs_lon": 307.826,
+        "house": 4,
+        "retrograde": true,
+        "archetype": "soul's growth edge, karmic direction, the unfamiliar",
+        "dignity": ""
+      },
+      "South Node": {
+        "sign": "Leo",
+        "deg_in_sign": 7.826,
+        "abs_lon": 127.826,
+        "house": 10,
+        "retrograde": true,
+        "archetype": "karmic past, innate gifts, comfort zone to release",
+        "dignity": ""
+      },
+      "Chiron": {
+        "sign": "Leo",
+        "deg_in_sign": 6.58,
+        "abs_lon": 126.58,
+        "house": 10,
+        "retrograde": false,
+        "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
+        "dignity": ""
+      }
+    },
+    "houses": {
+      "1": {
+        "sign": "Scorpio",
+        "ruler": "Mars/Pluto",
+        "meaning": "Self, body, identity, vitality, first impressions, how the world sees you"
+      },
+      "2": {
+        "sign": "Sagittarius",
+        "ruler": "Jupiter",
+        "meaning": "Money, possessions, values, self-worth, material security, talents"
+      },
+      "3": {
+        "sign": "Capricorn",
+        "ruler": "Saturn",
+        "meaning": "Communication, siblings, short trips, local life, early learning, the mind"
+      },
+      "4": {
+        "sign": "Aquarius",
+        "ruler": "Saturn/Uranus",
+        "meaning": "Home, roots, family, ancestry, the inner foundation, one parent"
+      },
+      "5": {
+        "sign": "Pisces",
+        "ruler": "Jupiter/Neptune",
+        "meaning": "Creativity, romance, children, pleasure, play, self-expression"
+      },
+      "6": {
+        "sign": "Aries",
+        "ruler": "Mars",
+        "meaning": "Health, daily work, routine, service, habits, the body's maintenance"
+      },
+      "7": {
+        "sign": "Taurus",
+        "ruler": "Venus",
+        "meaning": "Partnership, marriage, open enemies, contracts, the significant other"
+      },
+      "8": {
+        "sign": "Gemini",
+        "ruler": "Mercury",
+        "meaning": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+      },
+      "9": {
+        "sign": "Cancer",
+        "ruler": "Moon",
+        "meaning": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+      },
+      "10": {
+        "sign": "Leo",
+        "ruler": "Sun",
+        "meaning": "Career, public role, reputation, authority, legacy, one parent"
+      },
+      "11": {
+        "sign": "Virgo",
+        "ruler": "Mercury",
+        "meaning": "Friends, groups, networks, hopes, causes, the collective, gains"
+      },
+      "12": {
+        "sign": "Libra",
+        "ruler": "Venus",
+        "meaning": "The unconscious, solitude, spirituality, self-undoing, institutions, the hidden"
+      }
+    },
+    "aspects": [
+      {
+        "a": "Mercury",
+        "b": "Pluto",
+        "aspect": "square",
+        "orb": 0.67,
+        "exact_sep": 90.67,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Mars",
+        "b": "Uranus",
+        "aspect": "trine",
+        "orb": 1.33,
+        "exact_sep": 118.67,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "North Node",
+        "aspect": "quincunx",
+        "orb": 1.76,
+        "exact_sep": 151.76,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+        "applying": null
+      },
+      {
+        "a": "Jupiter",
+        "b": "Saturn",
+        "aspect": "opposition",
+        "orb": 2.15,
+        "exact_sep": 177.85,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Mars",
+        "b": "North Node",
+        "aspect": "square",
+        "orb": 2.39,
+        "exact_sep": 87.61,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Uranus",
+        "aspect": "opposition",
+        "orb": 2.83,
+        "exact_sep": 177.17,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Neptune",
+        "aspect": "opposition",
+        "orb": 3.19,
+        "exact_sep": 176.81,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Sun",
+        "b": "Jupiter",
+        "aspect": "conjunction",
+        "orb": 4.06,
+        "exact_sep": 4.06,
+        "meaning": "fusion \u2014 energies merge, amplified, unified",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Mars",
+        "aspect": "sextile",
+        "orb": 4.15,
+        "exact_sep": 64.15,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Neptune",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 4.15,
+        "exact_sep": 55.85,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Saturn",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 4.65,
+        "exact_sep": 64.65,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Venus",
+        "b": "Mars",
+        "aspect": "sextile",
+        "orb": 4.69,
+        "exact_sep": 55.31,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Venus",
+        "b": "Uranus",
+        "aspect": "opposition",
+        "orb": 6.01,
+        "exact_sep": 173.99,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Uranus",
+        "b": "Neptune",
+        "aspect": "conjunction",
+        "orb": 6.02,
+        "exact_sep": 6.02,
+        "meaning": "fusion \u2014 energies merge, amplified, unified",
+        "applying": null
+      },
+      {
+        "a": "Sun",
+        "b": "Saturn",
+        "aspect": "opposition",
+        "orb": 6.2,
+        "exact_sep": 173.8,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Jupiter",
+        "b": "Pluto",
+        "aspect": "trine",
+        "orb": 6.8,
+        "exact_sep": 113.2,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      }
+    ],
+    "element_balance": {
+      "Fire": 1,
+      "Earth": 4,
+      "Air": 0,
+      "Water": 6
+    },
+    "modality_balance": {
+      "Cardinal": 7,
+      "Fixed": 4,
+      "Mutable": 0
+    },
+    "dominant_element": "Water",
+    "lacking_element": "Air",
+    "target_age": 35,
+    "note": "Progressed chart for age 35. Each day after birth equals one year of life. The progressed Sun, Moon, and Ascendant reveal evolving identity, emotional needs, and outer persona."
+  }
+}

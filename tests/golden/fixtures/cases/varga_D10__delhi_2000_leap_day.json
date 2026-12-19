@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D10 (Dasamsa)",
+    "note": "Career, profession, public status",
+    "varga": "D10",
+    "divisions": 10,
+    "varga_lagna": "Sagittarius",
+    "planets": {
+      "Sun": {
+        "longitude": 330.977,
+        "sign": "Pisces",
+        "degree_in_sign": 0.98
+      },
+      "Moon": {
+        "longitude": 61.166,
+        "sign": "Gemini",
+        "degree_in_sign": 1.17
+      },
+      "Mercury": {
+        "longitude": 1.043,
+        "sign": "Aries",
+        "degree_in_sign": 1.04
+      },
+      "Venus": {
+        "longitude": 91.639,
+        "sign": "Cancer",
+        "degree_in_sign": 1.64
+      },
+      "Mars": {
+        "longitude": 271.093,
+        "sign": "Capricorn",
+        "degree_in_sign": 1.09
+      },
+      "Jupiter": {
+        "longitude": 62.663,
+        "sign": "Gemini",
+        "degree_in_sign": 2.66
+      },
+      "Saturn": {
+        "longitude": 180.477,
+        "sign": "Libra",
+        "degree_in_sign": 0.48
+      },
+      "North Node": {
+        "longitude": 152.084,
+        "sign": "Virgo",
+        "degree_in_sign": 2.08
+      },
+      "South Node": {
+        "longitude": 332.084,
+        "sign": "Pisces",
+        "degree_in_sign": 2.08
+      }
+    },
+    "backend": "builtin"
+  }
+}

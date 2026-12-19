@@ -1,0 +1,190 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "planetary_hours",
+  "planetary_hours": {
+    "date_utc": "2000-02-29",
+    "weekday_ruler": "Jupiter",
+    "sunrise_approx_utc": "06:17",
+    "day_length": "11h 25m",
+    "night_length": "12h 34m",
+    "hours": [
+      {
+        "hour": 1,
+        "ruler": "Jupiter",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 2,
+        "ruler": "Mars",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 3,
+        "ruler": "Sun",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 4,
+        "ruler": "Venus",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 5,
+        "ruler": "Mercury",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 6,
+        "ruler": "Moon",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 7,
+        "ruler": "Saturn",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 8,
+        "ruler": "Jupiter",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 9,
+        "ruler": "Mars",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 10,
+        "ruler": "Sun",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 11,
+        "ruler": "Venus",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 12,
+        "ruler": "Mercury",
+        "is_daytime": true,
+        "approx_duration_min": 57
+      },
+      {
+        "hour": 13,
+        "ruler": "Moon",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 14,
+        "ruler": "Saturn",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 15,
+        "ruler": "Jupiter",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 16,
+        "ruler": "Mars",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 17,
+        "ruler": "Sun",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 18,
+        "ruler": "Venus",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 19,
+        "ruler": "Mercury",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 20,
+        "ruler": "Moon",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 21,
+        "ruler": "Saturn",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 22,
+        "ruler": "Jupiter",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 23,
+        "ruler": "Mars",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      },
+      {
+        "hour": 24,
+        "ruler": "Sun",
+        "is_daytime": false,
+        "approx_duration_min": 63
+      }
+    ],
+    "note": "Planetary hours follow the Chaldean sequence. Day hours run sunrise-to-sunset, night hours sunset-to-sunrise. The hour ruler colors the energy of actions taken in that hour."
+  }
+}

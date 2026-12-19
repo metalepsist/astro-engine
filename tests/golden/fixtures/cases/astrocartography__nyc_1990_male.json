@@ -1,0 +1,229 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "astrocartography",
+  "astrocartography": {
+    "_meta": {
+      "backend": "builtin",
+      "interpretation_note": "Planet lines: where a planet is angular (MC=career, IC=home/roots, ASC=identity, DSC=relationships) at the moment of birth. Living under a line tends to activate that planet's themes; difficult planets (Saturn, Pluto, Chiron, South Node) are felt as tests, benefics (Jupiter, Venus, Sun) as gifts. Latitude matters as well as longitude."
+    },
+    "Sun": {
+      "mc_longitude": 262.62,
+      "ic_longitude": 82.62,
+      "ascendant_band": {
+        "longitude": 262.62,
+        "latitude_hint_deg": 23.32,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 82.62,
+        "latitude_hint_deg": -23.32
+      },
+      "themes": "identity, vitality, leadership, visibility, the father"
+    },
+    "Moon": {
+      "mc_longitude": 168.57,
+      "ic_longitude": 348.57,
+      "ascendant_band": {
+        "longitude": 168.57,
+        "latitude_hint_deg": -4.37,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 348.57,
+        "latitude_hint_deg": 4.37
+      },
+      "themes": "emotions, home, mother, the public, nurture, fluctuations"
+    },
+    "Mercury": {
+      "mc_longitude": 243.01,
+      "ic_longitude": 63.01,
+      "ascendant_band": {
+        "longitude": 243.01,
+        "latitude_hint_deg": 21.34,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 63.01,
+        "latitude_hint_deg": -21.34
+      },
+      "themes": "communication, learning, commerce, travel, writing"
+    },
+    "Venus": {
+      "mc_longitude": 225.37,
+      "ic_longitude": 45.37,
+      "ascendant_band": {
+        "longitude": 225.37,
+        "latitude_hint_deg": 17.5,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 45.37,
+        "latitude_hint_deg": -17.5
+      },
+      "themes": "love, art, beauty, money, attraction, partnership"
+    },
+    "Mars": {
+      "mc_longitude": 189.05,
+      "ic_longitude": 9.05,
+      "ascendant_band": {
+        "longitude": 189.05,
+        "latitude_hint_deg": 4.44,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 9.05,
+        "latitude_hint_deg": -4.44
+      },
+      "themes": "drive, conflict, action, athletic, accidents, sex"
+    },
+    "Jupiter": {
+      "mc_longitude": 286.02,
+      "ic_longitude": 106.02,
+      "ascendant_band": {
+        "longitude": 286.02,
+        "latitude_hint_deg": 22.49,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 106.02,
+        "latitude_hint_deg": -22.49
+      },
+      "themes": "expansion, luck, faith, higher learning, travel, opportunity"
+    },
+    "Saturn": {
+      "mc_longitude": 114.61,
+      "ic_longitude": 294.61,
+      "ascendant_band": {
+        "longitude": 114.61,
+        "latitude_hint_deg": -21.31,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 294.61,
+        "latitude_hint_deg": 21.31
+      },
+      "themes": "discipline, restriction, hard work, karma, time, loneliness"
+    },
+    "Uranus": {
+      "mc_longitude": 97.59,
+      "ic_longitude": 277.59,
+      "ascendant_band": {
+        "longitude": 97.59,
+        "latitude_hint_deg": -23.19,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 277.59,
+        "latitude_hint_deg": 23.19
+      },
+      "themes": "sudden change, awakening, freedom, disruption, innovation"
+    },
+    "Neptune": {
+      "mc_longitude": 103.61,
+      "ic_longitude": 283.61,
+      "ascendant_band": {
+        "longitude": 103.61,
+        "latitude_hint_deg": -22.74,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 283.61,
+        "latitude_hint_deg": 22.74
+      },
+      "themes": "dreams, dissolution, spirituality, escapism, confusion"
+    },
+    "Pluto": {
+      "mc_longitude": 42.93,
+      "ic_longitude": 222.93,
+      "ascendant_band": {
+        "longitude": 42.93,
+        "latitude_hint_deg": -16.82,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 222.93,
+        "latitude_hint_deg": 16.82
+      },
+      "themes": "transformation, power, death/rebirth, obsession, shadow"
+    },
+    "North Node": {
+      "mc_longitude": 130.85,
+      "ic_longitude": 310.85,
+      "ascendant_band": {
+        "longitude": 130.85,
+        "latitude_hint_deg": -17.83,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 310.85,
+        "latitude_hint_deg": 17.83
+      },
+      "themes": "destiny, growth edge, the unfamiliar, karmic pull"
+    },
+    "South Node": {
+      "mc_longitude": 310.85,
+      "ic_longitude": 130.85,
+      "ascendant_band": {
+        "longitude": 310.85,
+        "latitude_hint_deg": 17.83,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 130.85,
+        "latitude_hint_deg": -17.83
+      },
+      "themes": "past life, comfort zone, release, innate skill"
+    },
+    "Chiron": {
+      "mc_longitude": 303.63,
+      "ic_longitude": 123.63,
+      "ascendant_band": {
+        "longitude": 303.63,
+        "latitude_hint_deg": 19.58,
+        "note": "ASC line is a curve; latitude shown is the planet's declination"
+      },
+      "descendant_band": {
+        "longitude": 123.63,
+        "latitude_hint_deg": -19.58
+      },
+      "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
+    }
+  },
+  "big_three": {
+    "sun": "Gemini",
+    "moon": "Pisces",
+    "rising": "Libra"
+  }
+}

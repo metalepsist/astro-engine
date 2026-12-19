@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1984-04-04 12:00",
+    "julian_day": 2445795.0,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 1984,
+    "month": 4,
+    "day": 4,
+    "hour": null,
+    "minute": null,
+    "lat": null,
+    "lng": null,
+    "tz": null,
+    "gender": null
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_note": "no timezone given \u2014 estimated UTC offset +0h from longitude (may be off; ask user for tz)",
+    "utc_offset_applied": 0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Aries",
+      "moon": "Taurus",
+      "ascendant": "Cancer"
+    }
+  },
+  "mode": "numerology",
+  "numerology": {
+    "life_path": {
+      "number": 3,
+      "meaning": "Expression",
+      "nature": "creative, joyful, communicative, artistic",
+      "challenge": "avoid scattering energy, superficiality, emotional dramatization",
+      "vocations": "writer, performer, artist, teacher, communicator, entertainer"
+    },
+    "personal_year": {
+      "number": 3,
+      "note": "Personal Year 3 themes: Expression"
+    },
+    "birth_date_numbers": {
+      "day": 4,
+      "month": 4,
+      "year": 22
+    }
+  }
+}

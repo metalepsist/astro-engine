@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2003-02-26 03:00",
+    "julian_day": 2452696.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2003,
+    "month": 2,
+    "day": 26,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Gemini"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D10 (Dasamsa)",
+    "note": "Career, profession, public status",
+    "varga": "D10",
+    "divisions": 10,
+    "varga_lagna": "Aquarius",
+    "planets": {
+      "Sun": {
+        "longitude": 301.205,
+        "sign": "Aquarius",
+        "degree_in_sign": 1.2
+      },
+      "Moon": {
+        "longitude": 121.787,
+        "sign": "Leo",
+        "degree_in_sign": 1.79
+      },
+      "Mercury": {
+        "longitude": 150.892,
+        "sign": "Virgo",
+        "degree_in_sign": 0.89
+      },
+      "Venus": {
+        "longitude": 270.945,
+        "sign": "Capricorn",
+        "degree_in_sign": 0.95
+      },
+      "Mars": {
+        "longitude": 1.81,
+        "sign": "Aries",
+        "degree_in_sign": 1.81
+      },
+      "Jupiter": {
+        "longitude": 241.247,
+        "sign": "Sagittarius",
+        "degree_in_sign": 1.25
+      },
+      "Saturn": {
+        "longitude": 181.259,
+        "sign": "Libra",
+        "degree_in_sign": 1.26
+      },
+      "North Node": {
+        "longitude": 1.163,
+        "sign": "Aries",
+        "degree_in_sign": 1.16
+      },
+      "South Node": {
+        "longitude": 181.163,
+        "sign": "Libra",
+        "degree_in_sign": 1.16
+      }
+    },
+    "backend": "builtin"
+  }
+}

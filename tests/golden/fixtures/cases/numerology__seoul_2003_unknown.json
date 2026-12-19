@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2003-02-26 03:00",
+    "julian_day": 2452696.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2003,
+    "month": 2,
+    "day": 26,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Gemini"
+    }
+  },
+  "mode": "numerology",
+  "numerology": {
+    "life_path": {
+      "number": 6,
+      "meaning": "Responsibility",
+      "nature": "nurturing, harmonious, compassionate, artistic",
+      "challenge": "avoid self-sacrifice to the point of martyrdom, controlling behavior",
+      "vocations": "teacher, healer, counselor, hospitality, design, community service"
+    },
+    "personal_year": {
+      "number": 33,
+      "note": "Personal Year 33 themes: Master Teacher"
+    },
+    "birth_date_numbers": {
+      "day": 8,
+      "month": 2,
+      "year": 5
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 02:00",
+    "julian_day": 2451544.58333,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": -33.87,
+    "lng": 151.21,
+    "tz": null,
+    "gender": null
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_note": "no timezone given \u2014 estimated UTC offset +10h from longitude (may be off; ask user for tz)",
+    "utc_offset_applied": 10
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "horary",
+  "horary": {
+    "system": "Horary / Prasna (chart of the moment)",
+    "question_text": "",
+    "question_utc": "2024-02-29 03:15:00",
+    "ascendant": "Gemini",
+    "ascendant_ruler": "Mercury",
+    "moon": {
+      "sign": "Scorpio",
+      "house_in_horary": 6,
+      "void_of_course": false,
+      "interpretation": "Moon is applying to an aspect \u2014 the matter proceeds."
+    },
+    "day_chart": false,
+    "weekday_ruler": "Jupiter",
+    "planetary_hour_ruler": "Venus",
+    "big_six": {
+      "Sun": {
+        "sign": "Pisces",
+        "house": 10,
+        "retrograde": false
+      },
+      "Moon": {
+        "sign": "Scorpio",
+        "house": 6,
+        "retrograde": false
+      },
+      "Mercury": {
+        "sign": "Pisces",
+        "house": 10,
+        "retrograde": false
+      },
+      "Venus": {
+        "sign": "Aquarius",
+        "house": 9,
+        "retrograde": false
+      },
+      "Mars": {
+        "sign": "Aquarius",
+        "house": 9,
+        "retrograde": false
+      },
+      "Jupiter": {
+        "sign": "Taurus",
+        "house": 12,
+        "retrograde": false
+      },
+      "Saturn": {
+        "sign": "Pisces",
+        "house": 10,
+        "retrograde": false
+      }
+    },
+    "_meta": {
+      "backend": "builtin",
+      "note": "Horary is the most interpretive branch. Use this as guidance, not a guarantee. The agent should map the querent's question to a house (1=self, 2=money, 3=communication, 4=home/land, 5=children/creativity, 7=partnership, 8=others' money/death, 9=travel/law, 10=career, 11=gains, 12=hidden/loss) and read the ruler of that house, plus Moon's applying aspect, for the answer."
+    }
+  }
+}

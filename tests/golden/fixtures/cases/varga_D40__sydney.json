@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D40 (Khavedamsa)",
+    "note": "Auspicious/inauspicious events",
+    "varga": "D40",
+    "divisions": 40,
+    "varga_lagna": "Virgo",
+    "planets": {
+      "Sun": {
+        "longitude": 120.188,
+        "sign": "Leo",
+        "degree_in_sign": 0.19
+      },
+      "Moon": {
+        "longitude": 270.718,
+        "sign": "Capricorn",
+        "degree_in_sign": 0.72
+      },
+      "Mercury": {
+        "longitude": 90.009,
+        "sign": "Cancer",
+        "degree_in_sign": 0.01
+      },
+      "Venus": {
+        "longitude": 300.098,
+        "sign": "Aquarius",
+        "degree_in_sign": 0.1
+      },
+      "Mars": {
+        "longitude": 300.483,
+        "sign": "Aquarius",
+        "degree_in_sign": 0.48
+      },
+      "Jupiter": {
+        "longitude": 120.704,
+        "sign": "Leo",
+        "degree_in_sign": 0.7
+      },
+      "Saturn": {
+        "longitude": 270.141,
+        "sign": "Capricorn",
+        "degree_in_sign": 0.14
+      },
+      "North Node": {
+        "longitude": 240.301,
+        "sign": "Sagittarius",
+        "degree_in_sign": 0.3
+      },
+      "South Node": {
+        "longitude": 60.301,
+        "sign": "Gemini",
+        "degree_in_sign": 0.3
+      }
+    },
+    "backend": "builtin"
+  }
+}

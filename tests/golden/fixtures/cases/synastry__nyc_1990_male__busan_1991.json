@@ -1,0 +1,218 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "synastry",
+  "synastry": {
+    "inter_aspects": [
+      {
+        "personA_planet": "Jupiter",
+        "personB_planet": "Sun",
+        "aspect": "sextile",
+        "orb": 1.56,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Sun",
+        "personB_planet": "Mercury",
+        "aspect": "sextile",
+        "orb": 1.98,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Mars",
+        "aspect": "trine",
+        "orb": 2.14,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Venus",
+        "aspect": "quincunx",
+        "orb": 2.32,
+        "weight": "major",
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "Venus",
+        "aspect": "square",
+        "orb": 2.58,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Sun",
+        "personB_planet": "Venus",
+        "aspect": "sextile",
+        "orb": 2.71,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Moon",
+        "personB_planet": "Venus",
+        "aspect": "quincunx",
+        "orb": 2.73,
+        "weight": "major",
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
+        "personA_planet": "Moon",
+        "personB_planet": "North Node",
+        "aspect": "sextile",
+        "orb": 3.03,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "North Node",
+        "aspect": "trine",
+        "orb": 3.19,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Moon",
+        "personB_planet": "Sun",
+        "aspect": "opposition",
+        "orb": 4.57,
+        "weight": "major",
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Moon",
+        "aspect": "square",
+        "orb": 4.58,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Sun",
+        "personB_planet": "Jupiter",
+        "aspect": "sextile",
+        "orb": 4.6,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Mars",
+        "personB_planet": "North Node",
+        "aspect": "square",
+        "orb": 4.69,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "Sun",
+        "aspect": "trine",
+        "orb": 4.72,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "North Node",
+        "personB_planet": "Mars",
+        "aspect": "trine",
+        "orb": 5.65,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Mars",
+        "personB_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 7.2,
+        "weight": "major",
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "personA_planet": "Jupiter",
+        "personB_planet": "North Node",
+        "aspect": "opposition",
+        "orb": 0.02,
+        "weight": "minor",
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Mercury",
+        "aspect": "quincunx",
+        "orb": 2.37,
+        "weight": "minor",
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 5.34,
+        "weight": "minor",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Saturn",
+        "aspect": "conjunction",
+        "orb": 6.83,
+        "weight": "minor",
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      }
+    ],
+    "harmony_index": 15,
+    "note": "Harmony index is a coarse heuristic, not a verdict; read the actual aspects \u2014 Sun/Moon/Venus/Mars contacts matter most."
+  },
+  "personA": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "rising": "Libra"
+    },
+    "bazi_animal": "Horse"
+  },
+  "personB": {
+    "big_three": {
+      "sun": "Virgo",
+      "moon": "Virgo",
+      "rising": "Taurus"
+    },
+    "bazi_animal": "Goat"
+  }
+}

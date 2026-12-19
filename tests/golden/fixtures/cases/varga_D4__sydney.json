@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D4 (Chaturthamsa)",
+    "note": "Property, fixed assets, fortune",
+    "varga": "D4",
+    "divisions": 4,
+    "varga_lagna": "Cancer",
+    "planets": {
+      "Sun": {
+        "longitude": 241.688,
+        "sign": "Sagittarius",
+        "degree_in_sign": 1.69
+      },
+      "Moon": {
+        "longitude": 214.468,
+        "sign": "Scorpio",
+        "degree_in_sign": 4.47
+      },
+      "Mercury": {
+        "longitude": 121.509,
+        "sign": "Leo",
+        "degree_in_sign": 1.51
+      },
+      "Venus": {
+        "longitude": 5.348,
+        "sign": "Aries",
+        "degree_in_sign": 5.35
+      },
+      "Mars": {
+        "longitude": 302.733,
+        "sign": "Aquarius",
+        "degree_in_sign": 2.73
+      },
+      "Jupiter": {
+        "longitude": 307.454,
+        "sign": "Aquarius",
+        "degree_in_sign": 7.45
+      },
+      "Saturn": {
+        "longitude": 94.641,
+        "sign": "Cancer",
+        "degree_in_sign": 4.64
+      },
+      "North Node": {
+        "longitude": 60.301,
+        "sign": "Gemini",
+        "degree_in_sign": 0.3
+      },
+      "South Node": {
+        "longitude": 240.301,
+        "sign": "Sagittarius",
+        "degree_in_sign": 0.3
+      }
+    },
+    "backend": "builtin"
+  }
+}

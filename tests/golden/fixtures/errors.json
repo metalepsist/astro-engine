@@ -1,0 +1,5 @@
+{
+  "missing_year": "KeyError: 'year'",
+  "synastry_missing_partner": "KeyError: 'partner'",
+  "invalid_date": "ValueError: day is out of range for month"
+}

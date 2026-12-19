@@ -1,0 +1,234 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "synastry",
+  "synastry": {
+    "inter_aspects": [
+      {
+        "personA_planet": "Mars",
+        "personB_planet": "Mars",
+        "aspect": "conjunction",
+        "orb": 0.14,
+        "weight": "major",
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "Venus",
+        "aspect": "sextile",
+        "orb": 0.18,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Moon",
+        "aspect": "square",
+        "orb": 1.08,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Mars",
+        "aspect": "sextile",
+        "orb": 1.36,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Moon",
+        "personB_planet": "Mars",
+        "aspect": "square",
+        "orb": 1.59,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Mars",
+        "personB_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 3.06,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Moon",
+        "aspect": "square",
+        "orb": 3.29,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Sun",
+        "personB_planet": "Sun",
+        "aspect": "sextile",
+        "orb": 4.04,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Moon",
+        "personB_planet": "Moon",
+        "aspect": "sextile",
+        "orb": 4.04,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Jupiter",
+        "personB_planet": "Mars",
+        "aspect": "trine",
+        "orb": 4.58,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "Mercury",
+        "aspect": "sextile",
+        "orb": 4.87,
+        "weight": "major",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "North Node",
+        "personB_planet": "Sun",
+        "aspect": "trine",
+        "orb": 5.43,
+        "weight": "major",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Venus",
+        "personB_planet": "North Node",
+        "aspect": "square",
+        "orb": 5.59,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Venus",
+        "aspect": "square",
+        "orb": 6.61,
+        "weight": "major",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Jupiter",
+        "aspect": "square",
+        "orb": 0.7,
+        "weight": "minor",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Saturn",
+        "aspect": "sextile",
+        "orb": 1.84,
+        "weight": "minor",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Mercury",
+        "aspect": "square",
+        "orb": 1.92,
+        "weight": "minor",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Saturn",
+        "personB_planet": "Saturn",
+        "aspect": "sextile",
+        "orb": 2.53,
+        "weight": "minor",
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Jupiter",
+        "aspect": "square",
+        "orb": 3.67,
+        "weight": "minor",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "Mercury",
+        "personB_planet": "Mercury",
+        "aspect": "square",
+        "orb": 6.29,
+        "weight": "minor",
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "personA_planet": "North Node",
+        "personB_planet": "North Node",
+        "aspect": "trine",
+        "orb": 6.96,
+        "weight": "minor",
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "personA_planet": "Jupiter",
+        "personB_planet": "Saturn",
+        "aspect": "conjunction",
+        "orb": 7.78,
+        "weight": "minor",
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      }
+    ],
+    "harmony_index": 15,
+    "note": "Harmony index is a coarse heuristic, not a verdict; read the actual aspects \u2014 Sun/Moon/Venus/Mars contacts matter most."
+  },
+  "personA": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "rising": "Scorpio"
+    },
+    "bazi_animal": "Ox"
+  },
+  "personB": {
+    "big_three": {
+      "sun": "Virgo",
+      "moon": "Virgo",
+      "rising": "Taurus"
+    },
+    "bazi_animal": "Goat"
+  }
+}

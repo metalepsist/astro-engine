@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2003-02-26 03:00",
+    "julian_day": 2452696.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2003,
+    "month": 2,
+    "day": 26,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Gemini"
+    }
+  },
+  "mode": "moon_phase",
+  "moon_phase": {
+    "phase": "Last Quarter",
+    "illumination": 24.6,
+    "age_days": 24.66,
+    "elongation_deg": 300.58,
+    "moon_sign": "Capricorn",
+    "moon_degree": 7.684,
+    "cycle_meaning": "release, letting go, restructuring, forgiveness",
+    "note": "The Moon is in Last Quarter phase at 24.6% illumination in Capricorn. release, letting go, restructuring, forgiveness."
+  },
+  "upcoming_moon_phases": []
+}

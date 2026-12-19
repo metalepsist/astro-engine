@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D10 (Dasamsa)",
+    "note": "Career, profession, public status",
+    "varga": "D10",
+    "divisions": 10,
+    "varga_lagna": "Cancer",
+    "planets": {
+      "Sun": {
+        "longitude": 180.672,
+        "sign": "Libra",
+        "degree_in_sign": 0.67
+      },
+      "Moon": {
+        "longitude": 61.229,
+        "sign": "Gemini",
+        "degree_in_sign": 1.23
+      },
+      "Mercury": {
+        "longitude": 30.447,
+        "sign": "Taurus",
+        "degree_in_sign": 0.45
+      },
+      "Venus": {
+        "longitude": 241.383,
+        "sign": "Sagittarius",
+        "degree_in_sign": 1.38
+      },
+      "Mars": {
+        "longitude": 242.511,
+        "sign": "Sagittarius",
+        "degree_in_sign": 2.51
+      },
+      "Jupiter": {
+        "longitude": 31.221,
+        "sign": "Taurus",
+        "degree_in_sign": 1.22
+      },
+      "Saturn": {
+        "longitude": 270.279,
+        "sign": "Capricorn",
+        "degree_in_sign": 0.28
+      },
+      "North Node": {
+        "longitude": 60.959,
+        "sign": "Gemini",
+        "degree_in_sign": 0.96
+      },
+      "South Node": {
+        "longitude": 240.959,
+        "sign": "Sagittarius",
+        "degree_in_sign": 0.96
+      }
+    },
+    "backend": "builtin"
+  }
+}

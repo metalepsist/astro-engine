@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "moon_phase",
+  "moon_phase": {
+    "phase": "Last Quarter",
+    "illumination": 31.9,
+    "age_days": 23.89,
+    "elongation_deg": 291.19,
+    "moon_sign": "Capricorn",
+    "moon_degree": 1.022,
+    "cycle_meaning": "release, letting go, restructuring, forgiveness",
+    "note": "The Moon is in Last Quarter phase at 31.9% illumination in Capricorn. release, letting go, restructuring, forgiveness."
+  },
+  "upcoming_moon_phases": []
+}

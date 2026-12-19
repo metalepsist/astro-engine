@@ -1,0 +1,342 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "transit_natal_aspects",
+  "transit_natal_aspects": {
+    "transit_aspects": [
+      {
+        "transit_planet": "Jupiter",
+        "natal_planet": "Uranus",
+        "aspect": "opposition",
+        "orb": 0.49,
+        "applying": false,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Moon",
+        "natal_planet": "Neptune",
+        "aspect": "square",
+        "orb": 0.58,
+        "applying": false,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Mercury",
+        "natal_planet": "Neptune",
+        "aspect": "square",
+        "orb": 0.71,
+        "applying": true,
+        "impact": "high",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Mars",
+        "natal_planet": "Venus",
+        "aspect": "square",
+        "orb": 1.15,
+        "applying": true,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Neptune",
+        "natal_planet": "Neptune",
+        "aspect": "square",
+        "orb": 1.61,
+        "applying": false,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Moon",
+        "natal_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 1.76,
+        "applying": false,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Moon",
+        "natal_planet": "Mercury",
+        "aspect": "trine",
+        "orb": 0.53,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Venus",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 0.79,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "North Node",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 1.41,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Neptune",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 1.65,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Mercury",
+        "natal_planet": "Mercury",
+        "aspect": "trine",
+        "orb": 1.82,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "Mars",
+        "aspect": "trine",
+        "orb": 1.86,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Venus",
+        "natal_planet": "Neptune",
+        "aspect": "square",
+        "orb": 2.47,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Mercury",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 2.54,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "Pluto",
+        "aspect": "square",
+        "orb": 2.69,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Neptune",
+        "natal_planet": "Mercury",
+        "aspect": "trine",
+        "orb": 2.72,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Sun",
+        "natal_planet": "Moon",
+        "aspect": "square",
+        "orb": 2.94,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Mercury",
+        "natal_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 3.05,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Moon",
+        "natal_planet": "Moon",
+        "aspect": "square",
+        "orb": 3.49,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Venus",
+        "natal_planet": "Mercury",
+        "aspect": "trine",
+        "orb": 3.58,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Uranus",
+        "natal_planet": "Saturn",
+        "aspect": "opposition",
+        "orb": 3.65,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Moon",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 3.84,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Neptune",
+        "natal_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 3.94,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Saturn",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 4.17,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "North Node",
+        "natal_planet": "Neptune",
+        "aspect": "square",
+        "orb": 4.66,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Sun",
+        "natal_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 4.67,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Mercury",
+        "natal_planet": "Moon",
+        "aspect": "square",
+        "orb": 4.78,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Venus",
+        "natal_planet": "Mars",
+        "aspect": "opposition",
+        "orb": 4.8,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": true,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Mars",
+        "natal_planet": "Saturn",
+        "aspect": "trine",
+        "orb": 5.64,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Neptune",
+        "natal_planet": "Moon",
+        "aspect": "square",
+        "orb": 5.68,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      }
+    ],
+    "high_impact_count": 6,
+    "note": "Transit-to-natal aspects show current planetary weather affecting the natal chart. High-impact aspects with tight orbs are most significant."
+  }
+}

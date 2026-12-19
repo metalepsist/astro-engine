@@ -1,0 +1,365 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "panchang",
+  "panchang": {
+    "tithi": {
+      "num": 10,
+      "name": "Dashami",
+      "paksha": "Krishna",
+      "note": "Krishna Paksha, Tithi 10 (Dashami)"
+    },
+    "nakshatra": {
+      "name": "Mula",
+      "lord": "Ketu",
+      "pada": 3
+    },
+    "yoga": {
+      "name": "Siddhi",
+      "nature": "auspicious \u2014 accomplishment, perfection, success",
+      "note": "Sun-Moon combined longitude determines the Yoga"
+    },
+    "karana": {
+      "name": "Vanija",
+      "nature": "auspicious for commerce \u2014 good for trade, business deals",
+      "note": "Half-tithi Karana: Vanija"
+    }
+  },
+  "vedic_brief": {
+    "tithi": "Krishna Paksha, Tithi 10",
+    "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
+    "ayanamsha_deg": 23.8553,
+    "lagna": {
+      "sign": "Pisces",
+      "deg_in_sign": 15.675,
+      "lord": "Jupiter"
+    },
+    "janma_rashi": {
+      "sign": "Sagittarius"
+    },
+    "janma_nakshatra": {
+      "name": "Mula",
+      "lord": "Ketu",
+      "deity": "Nirriti",
+      "pada": 3,
+      "quality": "getting to the root, dissolution, investigation, tearing down to rebuild"
+    },
+    "atmakaraka": {
+      "planet": "Venus",
+      "deg": 19.639,
+      "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
+    },
+    "sade_sati": {
+      "active": false,
+      "phase": null,
+      "note": "Saturn's 7.5-yr transit over natal Moon \u00b11 sign; challenging but transformative"
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Aquarius",
+        "deg_in_sign": 15.977,
+        "abs_lon": 315.977,
+        "house": 12,
+        "retrograde": false,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Shatabhisha",
+        "nakshatra_lord": "Rahu",
+        "pada": 3,
+        "karaka": "Atma (soul), father, authority, vitality, government"
+      },
+      "Moon": {
+        "sign": "Sagittarius",
+        "deg_in_sign": 7.166,
+        "abs_lon": 247.166,
+        "house": 10,
+        "retrograde": false,
+        "rashi_lord": "Jupiter",
+        "nakshatra": "Mula",
+        "nakshatra_lord": "Ketu",
+        "pada": 3,
+        "karaka": "mind, mother, emotions, the public, nourishment"
+      },
+      "Mercury": {
+        "sign": "Aquarius",
+        "deg_in_sign": 19.043,
+        "abs_lon": 319.043,
+        "house": 12,
+        "retrograde": true,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Shatabhisha",
+        "nakshatra_lord": "Rahu",
+        "pada": 4,
+        "karaka": "speech, intellect, business, education"
+      },
+      "Venus": {
+        "sign": "Capricorn",
+        "deg_in_sign": 19.639,
+        "abs_lon": 289.639,
+        "house": 11,
+        "retrograde": false,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Shravana",
+        "nakshatra_lord": "Moon",
+        "pada": 3,
+        "karaka": "spouse, love, luxury, art, vehicles, pleasure"
+      },
+      "Mars": {
+        "sign": "Pisces",
+        "deg_in_sign": 19.093,
+        "abs_lon": 349.093,
+        "house": 1,
+        "retrograde": false,
+        "rashi_lord": "Jupiter",
+        "nakshatra": "Revati",
+        "nakshatra_lord": "Mercury",
+        "pada": 1,
+        "karaka": "energy, siblings, courage, land, conflict"
+      },
+      "Jupiter": {
+        "sign": "Aries",
+        "deg_in_sign": 8.663,
+        "abs_lon": 8.663,
+        "house": 2,
+        "retrograde": false,
+        "rashi_lord": "Mars",
+        "nakshatra": "Ashwini",
+        "nakshatra_lord": "Ketu",
+        "pada": 3,
+        "karaka": "wisdom, children, wealth, dharma, the guru"
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "deg_in_sign": 18.477,
+        "abs_lon": 18.477,
+        "house": 2,
+        "retrograde": false,
+        "rashi_lord": "Mars",
+        "nakshatra": "Bharani",
+        "nakshatra_lord": "Venus",
+        "pada": 2,
+        "karaka": "longevity, discipline, suffering, service, karma",
+        "dignity": "debilitated"
+      },
+      "Rahu": {
+        "sign": "Cancer",
+        "deg_in_sign": 8.084,
+        "abs_lon": 98.084,
+        "house": 5,
+        "retrograde": true,
+        "rashi_lord": "Moon",
+        "nakshatra": "Pushya",
+        "nakshatra_lord": "Saturn",
+        "pada": 2,
+        "karaka": "obsession, foreign things, illusion, sudden gain, ambition"
+      },
+      "Ketu": {
+        "sign": "Capricorn",
+        "deg_in_sign": 8.084,
+        "abs_lon": 278.084,
+        "house": 11,
+        "retrograde": true,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Uttara Ashadha",
+        "nakshatra_lord": "Sun",
+        "pada": 4,
+        "karaka": "liberation, spirituality, loss, past-life skill, moksha"
+      }
+    },
+    "vimshottari_dasha": {
+      "birth_dasha_lord": "Ketu",
+      "current_mahadasha": {
+        "lord": "Sun",
+        "start": "2023-05-26",
+        "end": "2029-05-26",
+        "years": 6,
+        "is_current": true
+      },
+      "current_antardasha": {
+        "lord": "Saturn",
+        "start": "2026-03-31",
+        "end": "2027-03-13",
+        "is_current": true
+      },
+      "maha_timeline": [
+        {
+          "lord": "Ketu",
+          "start": "1996-05-26",
+          "end": "2003-05-26",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2003-05-26",
+          "end": "2023-05-26",
+          "years": 20,
+          "is_current": false
+        },
+        {
+          "lord": "Sun",
+          "start": "2023-05-26",
+          "end": "2029-05-26",
+          "years": 6,
+          "is_current": true
+        },
+        {
+          "lord": "Moon",
+          "start": "2029-05-26",
+          "end": "2039-05-26",
+          "years": 10,
+          "is_current": false
+        },
+        {
+          "lord": "Mars",
+          "start": "2039-05-26",
+          "end": "2046-05-26",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2046-05-26",
+          "end": "2064-05-26",
+          "years": 18,
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2064-05-26",
+          "end": "2080-05-26",
+          "years": 16,
+          "is_current": false
+        },
+        {
+          "lord": "Saturn",
+          "start": "2080-05-26",
+          "end": "2099-05-26",
+          "years": 19,
+          "is_current": false
+        },
+        {
+          "lord": "Mercury",
+          "start": "2099-05-26",
+          "end": "2116-05-27",
+          "years": 17,
+          "is_current": false
+        },
+        {
+          "lord": "Ketu",
+          "start": "2116-05-27",
+          "end": "2123-05-27",
+          "years": 7,
+          "is_current": false
+        }
+      ],
+      "antardasha_in_current_maha": [
+        {
+          "lord": "Sun",
+          "start": "2023-05-26",
+          "end": "2023-09-12",
+          "is_current": false
+        },
+        {
+          "lord": "Moon",
+          "start": "2023-09-12",
+          "end": "2024-03-13",
+          "is_current": false
+        },
+        {
+          "lord": "Mars",
+          "start": "2024-03-13",
+          "end": "2024-07-19",
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2024-07-19",
+          "end": "2025-06-12",
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2025-06-12",
+          "end": "2026-03-31",
+          "is_current": false
+        },
+        {
+          "lord": "Saturn",
+          "start": "2026-03-31",
+          "end": "2027-03-13",
+          "is_current": true
+        },
+        {
+          "lord": "Mercury",
+          "start": "2027-03-13",
+          "end": "2028-01-18",
+          "is_current": false
+        },
+        {
+          "lord": "Ketu",
+          "start": "2028-01-18",
+          "end": "2028-05-25",
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2028-05-25",
+          "end": "2029-05-25",
+          "is_current": false
+        }
+      ]
+    },
+    "yogas": [
+      {
+        "name": "Budha-Aditya Yoga",
+        "rule": "Sun and Mercury conjoined in the same sign",
+        "effect": "sharp intellect, communication skill, administrative talent (weakened if Mercury combust)"
+      }
+    ],
+    "house_meanings": {
+      "1": "Tanu \u2014 self, body, personality, life-direction",
+      "2": "Dhana \u2014 wealth, family, speech, food, early life",
+      "3": "Sahaja \u2014 courage, siblings, effort, skills, communication",
+      "4": "Sukha \u2014 mother, home, happiness, vehicles, heart, schooling",
+      "5": "Putra \u2014 children, intelligence, romance, past-life merit (purva punya)",
+      "6": "Ari \u2014 enemies, debt, disease, service, daily work, obstacles overcome",
+      "7": "Yuvati \u2014 spouse, partnership, business, the public, travel",
+      "8": "Ayur \u2014 longevity, transformation, the hidden, inheritance, sudden events",
+      "9": "Bhagya \u2014 fortune, dharma, father, guru, higher learning, pilgrimage",
+      "10": "Karma \u2014 career, status, reputation, action in the world",
+      "11": "Labha \u2014 gains, income, networks, elder siblings, fulfilment of desire",
+      "12": "Vyaya \u2014 loss, expense, foreign lands, solitude, liberation, the bed"
+    }
+  }
+}
