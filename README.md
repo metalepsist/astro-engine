@@ -115,8 +115,8 @@ The output is JSON. These are the input fields:
 | Field | Meaning |
 |---|---|
 | `year`, `month`, `day` | Date of birth (required) |
-| `hour`, `minute` | Local time. Defaults to noon |
-| `time_known` | Set to `false` if the birth time is unknown (the ascendant and houses are then approximate) |
+| `hour`, `minute` | Local time. Without `hour`, noon is assumed and `time_info.note` says so |
+| `time_known` | Set to `false` if the birth time is unknown. The Western and Vedic charts then count houses from the Sun, and `summary.big_three.ascendant` is `null` |
 | `lat`, `lng` | Latitude and longitude (north and east are positive) |
 | `tz` or `utc_offset` | IANA time zone (`Asia/Seoul`) or offset in hours. Estimated from longitude if both are missing |
 | `systems` | Any of `["western","vedic","bazi","tibetan","ziwei"]` (default: the first three) |
@@ -134,13 +134,13 @@ The output is JSON. These are the input fields:
 | `transit_natal_aspects` | `transit_date` | List of transit-to-natal aspects with their impact |
 | `synastry` / `compatibility` / `composite` | `partner` | Comparison of two people / compatibility score from 0 to 100 / midpoint chart |
 | `solar_return` / `lunar_return` | `target_year` (`target_month`) | Solar or lunar return chart |
-| `planetary_return` | `planet`, `target_year` | Planetary return |
+| `planetary_return` | `planet`, `target_year` | First return on or after 1 January of `target_year` |
 | `progressions` | `target_age` | Secondary progressions (one day = one year) |
 | `navamsa` / `varga` | `varga` (`D2`–`D60`) | Vedic divisional charts |
 | `panchang` | | Tithi, nakshatra, yoga, karana |
 | `moon_phase` | | Moon phase and the next four phases |
-| `planetary_hours` | | Planetary hours |
-| `astrocartography` | | Planetary lines (relocation astrology) |
+| `planetary_hours` | | The 24 planetary hours from sunrise to sunrise around the given moment, and the hour it falls in |
+| `astrocartography` | | Longitudes (0–360, counted east) of the MC and IC lines, and of the ASC and DSC lines at the latitude of birth |
 | `horary` | `question_time` (`YYYY-MM-DD HH:MM`), `question` | Chart for the moment a question was asked |
 | `tibetan` | | Tibetan birth year: five forces, animal sign, gender, mewa |
 | `tibetan_year` | `target_year` (default: the current Tibetan year), `gender` | White and black stones for each force in that year, sign relation, obstacle year, parkha by age |
@@ -321,24 +321,32 @@ make lint       # ruff format/check + mypy
 - The comparison covers every field, with none removed or ignored. The engine uses "today" to determine the current dasha, luck pillar, Sade Sati and age, so the tests freeze it at `2026-11-25 09:30 UTC`.
   Only the raw floats from the ephemeris functions are rounded, to 10 decimal places, to allow for differences between operating systems' math libraries. The engine's own output is already rounded to 2–5 places.
 - Run `python -m tests.golden.generate` to regenerate the fixtures only when you change a calculation **on purpose**.
+- `tests/test_ephemeris.py` checks positions against JPL Horizons (`tests/horizons.json`): 1900–2100 for all bodies, 1700–2100 for Pluto, and the dates on which Pluto entered Aquarius.
+- `tests/test_western.py` checks angles, returns, moon phases, planetary hours and aspect patterns by geometry, by brute force or against published dates. `tests/test_vedic_rules.py` checks every varga against the text of BPHS.
 - `tests/test_bazi.py` checks the solar terms against the Hong Kong Observatory, and late-night hour pillars and luck pillar starts against cases worked by hand.
 - `tests/test_tibetan.py` checks the Tibetan calculations against published data: the 60-year table and 120 Losar dates in Janson's paper, dates from tactus.dk and tibastro.be, and worked examples.
 - `tests/test_ziwei.py` checks every day of the lunar table both ways, and 240 charts in `tests/iztro_charts.json` against [iztro](https://github.com/SylarLong/iztro) 2.7.1. They are a sample of 12,871 charts compared during development, with no differences. Both sides got the same lunar date, on days when the Korean and Chinese calendars agree.
 - `tests/test_fengshui.py` checks 214 flying star charts and 120 years of life numbers in `tests/fengshui_tables.json`, taken from Wikibooks and skillon.com, and the direction and month rules against texts on Wikisource.
 - `tests/test_qimen.py` checks two complete published charts, and the worked hours and rules of 遁甲演義, 協紀辨方書 and 奇門遁甲統宗.
 - `tests/test_mcp_stdio.py` starts the MCP server and checks initialize, tools/list and tools/call with the official client.
-- There is no CI. Run `make lint test` locally. It has passed on Python 3.10, 3.12 and 3.13.
+- There is no CI. Run `make lint test` locally. It has passed on Python 3.10, 3.11, 3.12, 3.14 and 3.15.
 
 ## Behavior notes
 
 - The engine reads the current time on every request and uses that same time throughout the calculation, so the date stays current on a long-running server.
 - MCP tool schemas declare arguments that default to `None` as `integer or null`.
 - `geocode_city` has a 10-second timeout. In stdio mode, logs go only to stderr.
-- Passing both `--json` and `--file` on the command line is an error.
+- Passing both `--json` and `--file` on the command line is an error. Bad input prints one line to stderr and exits with status 2.
 - The `mcp` package is pinned to 1.x (`mcp>=1.10,<2`) because 2.x changed the `FastMCP` name and API.
 
 Some calculation rules and their sources:
 
+- **Positions**: P. Schlyter's formulas with their perturbation terms, and a fitted orbit for Chiron. The largest differences from JPL Horizons in 1900–2100 are 0.1° for the Moon, 0.8° for Chiron and 0.06° for the Sun and the other planets. Pluto keeps to 0.05° back to 1700. Chiron is not usable before 1900 (up to 20° off).
+- **Returns**: a planetary return is the first time the planet is back at its natal longitude as seen from the Earth. If it turns retrograde there, it passes that point up to three times.
+- **Fixed stars**: J2000 longitudes from the Hipparcos positions, moved by precession to the date of the chart.
+- **Vargas**: D2–D60 follow BPHS chapter 6, verses 5–41. D60 counts from the sign itself. D27 is not included.
+- **Kaalsarpa**: found on either side of the nodes. `direction` tells which: rightward from Rahu to Ketu in the order of the signs, leftward from Ketu to Rahu.
+- **Void-of-course Moon**: no conjunction, sextile, square, trine or opposition to a planet becomes exact before the Moon leaves its sign.
 - **Karana**: half-tithi 0 is Kimstughna, 1–56 cycle through the seven movable karanas (Bava…Vishti), and 57–59 are Shakuni, Chatushpada and Naga. A name is returned even when the Sun–Moon elongation is 336° or more. Source: Wikipedia, "Karaṇa (pañcāṅga)".
 - **Navamsa (D9)**: following the Parashara rule, counting starts from Aries for fire signs, Capricorn for earth, Libra for air and Cancer for water. The navamsa ascendant comes from the sidereal ascendant. If the birth time is unknown, it is returned as `sign: null`, `available: false`. Source: BPHS chapter 6 (movable signs count from the sign itself, fixed signs from the 9th, dual signs from the 5th).
 - **BaZi**: the year and month pillars change when the Sun's apparent longitude reaches the solar term, within 10 minutes of the times published by the Hong Kong Observatory. The hour stem at 23:00–23:59 comes from the next day. The first luck pillar starts after the distance from birth to the solar term, at 3 days = 1 year. See [bazi.md](src/sky_machine/references/bazi.md).
@@ -347,4 +355,6 @@ Some calculation rules and their sources:
 - **Feng shui**: the defaults are the most common ones. The sources, and what could not be checked, are in [fengshui.md](src/sky_machine/references/fengshui.md).
 - **Qimen Dunjia**: the choice of method and its sources are in [qimen.md](src/sky_machine/references/qimen.md).
 
-The weekday rulers used for planetary hours and horary, and the synastry score, are simple heuristics.
+The synastry and compatibility scores are simple heuristics.
+
+Planets are taken to lie on the ecliptic, so the lines of Pluto and the Moon in `astrocartography` can be some degrees off. In `composite`, a person with an unknown birth time is given the ascendant of noon.

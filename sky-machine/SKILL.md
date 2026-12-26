@@ -120,13 +120,13 @@ Other modes — set `"mode"`:
 - `"composite"` + `"partner":{…same fields…}` — midpoint composite chart representing the relationship as a third entity.
 - `"solar_return"` + `"target_year":2026` — annual solar return chart (the moment the Sun returns to its natal position). Powerful for birthday forecasts.
 - `"lunar_return"` + `"target_year":2026` + `"target_month":6` — monthly lunar return chart (the moment the Moon returns to its natal position).
-- `"planetary_return"` + `"planet":"Jupiter"` + `"target_year":2026` — return chart for any planet (Mercury, Venus, Mars, Jupiter, Saturn, etc.).
+- `"planetary_return"` + `"planet":"Jupiter"` + `"target_year":2026` — return chart for any planet (Mercury, Venus, Mars, Jupiter, Saturn, etc.): the first one from 1 January of that year on, which for slow planets can be decades later.
 - `"navamsa"` — Vedic D9 divisional chart with vargottama detection. Reveals soul-level strengths and relationship potential.
-- `"varga"` + `"varga":"D10"` — any Vedic divisional chart (D2 Hora, D3 Drekkana, D7 Saptamsa, D10 Dasamsa, D12 Dwadashamsa, D16–D60).
+- `"varga"` + `"varga":"D10"` — any Vedic divisional chart (D2 Hora, D3 Drekkana, D7 Saptamsa, D9 Navamsa, D10 Dasamsa, D12 Dwadashamsa, D16–D60).
 - `"panchang"` — complete Vedic panchang: Tithi, Nakshatra, Yoga (27 solar yogas), Karana (11 karanas) with nature classifications.
 - `"moon_phase"` — current lunar phase, illumination %, age, and upcoming 4 phase events (new/full moons, quarters).
 - `"progressions"` + `"target_age":35` — secondary progressions (1 day = 1 year). The progressed chart reveals evolving identity, emotional needs, and life direction.
-- `"planetary_hours"` — Chaldean planetary hours for the day. Day/night hours ruled by planets in sequence — useful for electional timing.
+- `"planetary_hours"` — Chaldean planetary hours from sunrise to sunrise at the given place, with the start of each hour in UTC and `current_hour` for the given moment — useful for electional timing.
 - `"transit_natal_aspects"` + `"transit_date":"2026-06-01"` — detailed listing of which transiting planets aspect which natal planets, with impact ratings and applying/separating status.
 - `"tibetan"` — Tibetan birth year: elements of the five forces (life force, body, power, luck, soul), animal sign, gender and birth mewa. Check `boundary` first for December to early March births.
 - `"tibetan_year"` + `"target_year":2027` — the five forces of that year against the birth year (white/black stones), sign relation, obstacle year, parkha by age. Defaults to the current Tibetan year.
@@ -146,7 +146,6 @@ Extra natal options:
 - `"systems": ["tibetan"]` — adds the Tibetan birth year to a natal chart (not included by default).
 - `"bazi_late_zi": "next_day"` — changes the BaZi day at 23:00 instead of keeping the calendar day. Only matters for births at 23:00–23:59; `late_zi` in the output shows the other day pillar.
 - `"tibetan_year_basis": "losar"` — changes the Tibetan year at Losar instead of Tibetan month 11.
-- `"house_system": "equal"` — uses equal house system (30° from Ascendant) instead of whole-sign.
 
 Pick the systems that fit the request. Western for psychology/personality; Vedic for
 timing, karma, and life-events (dashas); BaZi for elemental balance, luck cycles, and
@@ -155,8 +154,9 @@ note where they *agree* — convergence across independent systems is your most
 persuasive, honest signal.
 
 The engine returns `_meta.engine_backend` (always `builtin`, pure Python) and a
-`precision_note`. The builtin ephemeris is exact to the sign / house / nakshatra /
-dasha level (~1-2 arcminutes); it does not offer arcsecond precision or Placidus houses.
+`precision_note`. The builtin ephemeris is within 0.1° of JPL Horizons (Chiron 0.8°) for
+1900-2100, so check a placement that close to the edge of a sign; it does not offer
+arcsecond precision or Placidus houses.
 
 ### 3 — Ground the interpretation
 
@@ -308,6 +308,6 @@ full picture.
 
 Report it honestly; don't paper over a failed calculation with guessed positions
 (that's the exact failure mode you exist to prevent). Common fixes: missing
-date fields, a bad timezone string (use IANA names), or a pre-1800/post-2050 date for
-Pluto (note the reduced precision). Degrade gracefully — e.g. drop to Sun-sign level
+date fields, a bad timezone string (use IANA names), or a date before 1900 or
+after 2100 (Chiron is not reliable there; the result carries a `warning` where it matters). Degrade gracefully — e.g. drop to Sun-sign level
 if birth time is unknown — and say what you did.

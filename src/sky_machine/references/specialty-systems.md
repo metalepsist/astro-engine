@@ -28,8 +28,10 @@ culminating, setting, or on the nadir), you get four "lines" per planet:
 - **DSC line** (planet on the Descendant / western horizon) → partnerships, the "other," the mirror
 
 Living on or near a planet line tends to **activate that planet's themes**.
-The engine returns the **longitude of each line**; reference cities on each
-line come from the built-in `CITIES` table.
+The engine returns **longitudes counted 0-360 eastwards** (286 = 74° W): the MC
+and IC lines run straight from pole to pole, while the ASC and DSC lines curve, so
+their longitude holds only `at_latitude` (the latitude of birth). Name the cities
+near a line yourself, and do not place a city at another latitude on an ASC or DSC line.
 
 ### How to read it
 - **Jupiter / Venus / Sun lines** → generally beneficial (growth, love, visibility)
@@ -619,7 +621,7 @@ When the main 10 planets don't explain a person's pain, astrology looks to aster
 - **Chiron**: The "Wounded Healer" — where we experience a chronic psychosomatic wound that eventually becomes our greatest medicine for others. (Computed by the engine).
 - **Black Moon Lilith**: The lunar apogee, representing repressed rage, raw feminine power, and parts of the psyche rejected by society.
 - **Pallas Athena**: Strategy, pattern recognition, and survival in male-dominated systems.
-- **The honest frame**: The engine computes Chiron. For Lilith, Pallas, Juno, Vesta, or Ceres, the agent must honestly state they are not currently calculated by the deterministic engine, but if the user provides their placements, the agent can interpret them based on the sign/house archetypes.
+- **The honest frame**: The engine computes Chiron and the mean Lilith (`special_points.black_moon_lilith` in the natal output; needs the birth time and the Western system). For Pallas, Juno, Vesta, or Ceres, the agent must honestly state they are not currently calculated by the deterministic engine, but if the user provides their placements, the agent can interpret them based on the sign/house archetypes.
 
 ---
 
@@ -640,6 +642,6 @@ Some branches the skill does **not** support, and the agent should say so:
 - **Nadi astrology** (Tamil palm-leaf reading) — requires physical access to the Nadi libraries in Tamil Nadu; not computable from a birth chart. If a user asks, explain the tradition and direct them to a practitioner.
 - **Astrometeorology** (weather/earthquake prediction from eclipses) — a real historical branch but not a personal reading tool; the engine does not model it.
 - **True automatic rectification** (no candidate-time scan against life events) — the engine does not run progressions or solar arcs; the agent can guide a manual rectification but does not automate it (see §4).
-- **Calculated Asteroids/Dark Points** (Lilith, Pallas, etc. besides Chiron) — the engine calculates Chiron, but not Lilith or the thousands of minor asteroids.
+- **Asteroids** (Pallas, Juno, etc. besides Chiron) — the engine calculates Chiron and the mean Lilith, but none of the thousands of minor asteroids.
 
 For these, the agent's job is to **acknowledge the tradition, explain the method, and refer** to a qualified practitioner or invite the user to provide the data themselves.

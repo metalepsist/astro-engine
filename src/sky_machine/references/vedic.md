@@ -89,7 +89,8 @@ Jyotish gives a detailed health map. The primary indicators:
 ## 8. Sade Sati — Saturn's 7.5-year Moon transit (most-asked Vedic question)
 
 **Sade Sati** = Saturn transiting the sign before the natal Moon, the Moon sign itself, and
-the sign after — three signs × 2.5 years = 7.5 years. The engine detects this in `sade_sati`.
+the sign after — three signs × 2.5 years = 7.5 years. The engine detects this in `sade_sati`,
+by sidereal signs in every mode.
 
 - **Rising phase** (sign before Moon): external pressures begin, responsibilities mount.
 - **Peak phase** (Saturn over Moon sign): the most demanding — emotional weight, health care
