@@ -470,6 +470,11 @@ VARGAS: dict[str, dict[str, Any]] = {
         "name": "Saptamsa",
         "meaning": "Children, progeny, creativity",
     },
+    "D9": {
+        "divisions": 9,
+        "name": "Navamsa",
+        "meaning": "Marriage, dharma, inner strength",
+    },
     "D10": {
         "divisions": 10,
         "name": "Dasamsa",

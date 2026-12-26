@@ -34,6 +34,58 @@
   },
   "mode": "varga",
   "varga": {
-    "error": "Varga D9 not supported. Available: ['D2', 'D3', 'D4', 'D7', 'D10', 'D12', 'D16', 'D20', 'D24', 'D30', 'D40', 'D45', 'D60']"
+    "system": "Varga D9 (Navamsa)",
+    "note": "Marriage, dharma, inner strength",
+    "varga": "D9",
+    "divisions": 9,
+    "varga_lagna": "Cancer",
+    "planets": {
+      "Sun": {
+        "longitude": 330.022,
+        "sign": "Pisces",
+        "degree_in_sign": 0.02
+      },
+      "Moon": {
+        "longitude": 271.968,
+        "sign": "Capricorn",
+        "degree_in_sign": 1.97
+      },
+      "Mercury": {
+        "longitude": 152.342,
+        "sign": "Virgo",
+        "degree_in_sign": 2.34
+      },
+      "Venus": {
+        "longitude": 151.182,
+        "sign": "Virgo",
+        "degree_in_sign": 1.18
+      },
+      "Mars": {
+        "longitude": 0.233,
+        "sign": "Aries",
+        "degree_in_sign": 0.23
+      },
+      "Jupiter": {
+        "longitude": 31.62,
+        "sign": "Taurus",
+        "degree_in_sign": 1.62
+      },
+      "Saturn": {
+        "longitude": 121.332,
+        "sign": "Leo",
+        "degree_in_sign": 1.33
+      },
+      "North Node": {
+        "longitude": 121.968,
+        "sign": "Leo",
+        "degree_in_sign": 1.97
+      },
+      "South Node": {
+        "longitude": 301.968,
+        "sign": "Aquarius",
+        "degree_in_sign": 1.97
+      }
+    },
+    "backend": "builtin"
   }
 }

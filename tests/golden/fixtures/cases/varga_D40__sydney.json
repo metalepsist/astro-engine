@@ -38,41 +38,41 @@
     "note": "Auspicious/inauspicious events",
     "varga": "D40",
     "divisions": 40,
-    "varga_lagna": "Virgo",
+    "varga_lagna": "Sagittarius",
     "planets": {
       "Sun": {
-        "longitude": 120.188,
-        "sign": "Leo",
+        "longitude": 300.188,
+        "sign": "Aquarius",
         "degree_in_sign": 0.19
       },
       "Moon": {
-        "longitude": 270.718,
-        "sign": "Capricorn",
+        "longitude": 90.718,
+        "sign": "Cancer",
         "degree_in_sign": 0.72
       },
       "Mercury": {
-        "longitude": 90.009,
-        "sign": "Cancer",
+        "longitude": 180.009,
+        "sign": "Libra",
         "degree_in_sign": 0.01
       },
       "Venus": {
-        "longitude": 300.098,
-        "sign": "Aquarius",
+        "longitude": 210.098,
+        "sign": "Scorpio",
         "degree_in_sign": 0.1
       },
       "Mars": {
-        "longitude": 300.483,
-        "sign": "Aquarius",
+        "longitude": 210.483,
+        "sign": "Scorpio",
         "degree_in_sign": 0.48
       },
       "Jupiter": {
-        "longitude": 120.704,
-        "sign": "Leo",
+        "longitude": 30.704,
+        "sign": "Taurus",
         "degree_in_sign": 0.7
       },
       "Saturn": {
-        "longitude": 270.166,
-        "sign": "Capricorn",
+        "longitude": 0.166,
+        "sign": "Aries",
         "degree_in_sign": 0.17
       },
       "North Node": {
@@ -81,8 +81,8 @@
         "degree_in_sign": 0.3
       },
       "South Node": {
-        "longitude": 60.301,
-        "sign": "Gemini",
+        "longitude": 240.301,
+        "sign": "Sagittarius",
         "degree_in_sign": 0.3
       }
     },

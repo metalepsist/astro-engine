@@ -39,11 +39,11 @@
     "note": "Career, profession, public status",
     "varga": "D10",
     "divisions": 10,
-    "varga_lagna": "Virgo",
+    "varga_lagna": "Taurus",
     "planets": {
       "Sun": {
-        "longitude": 151.146,
-        "sign": "Virgo",
+        "longitude": 31.146,
+        "sign": "Taurus",
         "degree_in_sign": 1.15
       },
       "Moon": {
@@ -52,8 +52,8 @@
         "degree_in_sign": 2.98
       },
       "Mercury": {
-        "longitude": 61.471,
-        "sign": "Gemini",
+        "longitude": 301.471,
+        "sign": "Aquarius",
         "degree_in_sign": 1.47
       },
       "Venus": {
@@ -62,8 +62,8 @@
         "degree_in_sign": 1.27
       },
       "Mars": {
-        "longitude": 210.832,
-        "sign": "Scorpio",
+        "longitude": 330.832,
+        "sign": "Pisces",
         "degree_in_sign": 0.83
       },
       "Jupiter": {
@@ -77,13 +77,13 @@
         "degree_in_sign": 1.53
       },
       "North Node": {
-        "longitude": 182.21,
-        "sign": "Libra",
+        "longitude": 62.21,
+        "sign": "Gemini",
         "degree_in_sign": 2.21
       },
       "South Node": {
-        "longitude": 2.21,
-        "sign": "Aries",
+        "longitude": 242.21,
+        "sign": "Sagittarius",
         "degree_in_sign": 2.21
       }
     },

@@ -38,7 +38,7 @@
     "note": "Parents, ancestry, lineage",
     "varga": "D12",
     "divisions": 12,
-    "varga_lagna": "Cancer",
+    "varga_lagna": "Scorpio",
     "planets": {
       "Sun": {
         "longitude": 1.688,
@@ -46,23 +46,23 @@
         "degree_in_sign": 1.69
       },
       "Moon": {
-        "longitude": 301.968,
-        "sign": "Aquarius",
+        "longitude": 181.968,
+        "sign": "Libra",
         "degree_in_sign": 1.97
       },
       "Mercury": {
-        "longitude": 181.509,
-        "sign": "Libra",
+        "longitude": 301.509,
+        "sign": "Aquarius",
         "degree_in_sign": 1.51
       },
       "Venus": {
-        "longitude": 240.348,
-        "sign": "Sagittarius",
+        "longitude": 120.348,
+        "sign": "Leo",
         "degree_in_sign": 0.35
       },
       "Mars": {
-        "longitude": 30.233,
-        "sign": "Taurus",
+        "longitude": 270.233,
+        "sign": "Capricorn",
         "degree_in_sign": 0.23
       },
       "Jupiter": {
@@ -71,8 +71,8 @@
         "degree_in_sign": 2.45
       },
       "Saturn": {
-        "longitude": 122.166,
-        "sign": "Leo",
+        "longitude": 242.166,
+        "sign": "Sagittarius",
         "degree_in_sign": 2.17
       },
       "North Node": {

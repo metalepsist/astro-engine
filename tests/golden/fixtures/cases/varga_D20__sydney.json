@@ -38,41 +38,41 @@
     "note": "Spiritual pursuits, devotion",
     "varga": "D20",
     "divisions": 20,
-    "varga_lagna": "Leo",
+    "varga_lagna": "Capricorn",
     "planets": {
       "Sun": {
-        "longitude": 150.188,
-        "sign": "Virgo",
+        "longitude": 330.188,
+        "sign": "Pisces",
         "degree_in_sign": 0.19
       },
       "Moon": {
-        "longitude": 31.468,
-        "sign": "Taurus",
+        "longitude": 331.468,
+        "sign": "Pisces",
         "degree_in_sign": 1.47
       },
       "Mercury": {
-        "longitude": 270.009,
-        "sign": "Capricorn",
+        "longitude": 60.009,
+        "sign": "Gemini",
         "degree_in_sign": 0.01
       },
       "Venus": {
-        "longitude": 90.848,
-        "sign": "Cancer",
+        "longitude": 300.848,
+        "sign": "Aquarius",
         "degree_in_sign": 0.85
       },
       "Mars": {
-        "longitude": 91.233,
-        "sign": "Cancer",
+        "longitude": 301.233,
+        "sign": "Aquarius",
         "degree_in_sign": 1.23
       },
       "Jupiter": {
-        "longitude": 181.454,
-        "sign": "Libra",
+        "longitude": 271.454,
+        "sign": "Capricorn",
         "degree_in_sign": 1.45
       },
       "Saturn": {
-        "longitude": 180.166,
-        "sign": "Libra",
+        "longitude": 330.166,
+        "sign": "Pisces",
         "degree_in_sign": 0.17
       },
       "North Node": {
@@ -81,8 +81,8 @@
         "degree_in_sign": 0.3
       },
       "South Node": {
-        "longitude": 120.301,
-        "sign": "Leo",
+        "longitude": 300.301,
+        "sign": "Aquarius",
         "degree_in_sign": 0.3
       }
     },

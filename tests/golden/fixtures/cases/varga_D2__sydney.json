@@ -41,13 +41,13 @@
     "varga_lagna": "Cancer",
     "planets": {
       "Sun": {
-        "longitude": 211.688,
-        "sign": "Scorpio",
+        "longitude": 91.688,
+        "sign": "Cancer",
         "degree_in_sign": 1.69
       },
       "Moon": {
-        "longitude": 191.968,
-        "sign": "Libra",
+        "longitude": 131.968,
+        "sign": "Leo",
         "degree_in_sign": 11.97
       },
       "Mercury": {
@@ -56,18 +56,18 @@
         "degree_in_sign": 9.01
       },
       "Venus": {
-        "longitude": 312.848,
-        "sign": "Aquarius",
+        "longitude": 132.848,
+        "sign": "Leo",
         "degree_in_sign": 12.85
       },
       "Mars": {
-        "longitude": 280.233,
-        "sign": "Capricorn",
+        "longitude": 100.233,
+        "sign": "Cancer",
         "degree_in_sign": 10.23
       },
       "Jupiter": {
-        "longitude": 284.954,
-        "sign": "Capricorn",
+        "longitude": 104.954,
+        "sign": "Cancer",
         "degree_in_sign": 14.95
       },
       "Saturn": {
@@ -76,13 +76,13 @@
         "degree_in_sign": 4.67
       },
       "North Node": {
-        "longitude": 30.301,
-        "sign": "Taurus",
+        "longitude": 90.301,
+        "sign": "Cancer",
         "degree_in_sign": 0.3
       },
       "South Node": {
-        "longitude": 210.301,
-        "sign": "Scorpio",
+        "longitude": 90.301,
+        "sign": "Cancer",
         "degree_in_sign": 0.3
       }
     },

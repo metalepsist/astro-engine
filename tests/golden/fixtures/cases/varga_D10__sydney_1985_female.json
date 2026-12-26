@@ -46,8 +46,8 @@
         "degree_in_sign": 1.69
       },
       "Moon": {
-        "longitude": 272.968,
-        "sign": "Capricorn",
+        "longitude": 152.968,
+        "sign": "Virgo",
         "degree_in_sign": 2.97
       },
       "Mercury": {
@@ -56,18 +56,18 @@
         "degree_in_sign": 0.01
       },
       "Venus": {
-        "longitude": 180.848,
-        "sign": "Libra",
+        "longitude": 300.848,
+        "sign": "Aquarius",
         "degree_in_sign": 0.85
       },
       "Mars": {
-        "longitude": 1.233,
-        "sign": "Aries",
+        "longitude": 121.233,
+        "sign": "Leo",
         "degree_in_sign": 1.23
       },
       "Jupiter": {
-        "longitude": 32.954,
-        "sign": "Taurus",
+        "longitude": 272.954,
+        "sign": "Capricorn",
         "degree_in_sign": 2.95
       },
       "Saturn": {

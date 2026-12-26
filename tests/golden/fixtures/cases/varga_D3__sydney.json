@@ -38,51 +38,51 @@
     "note": "Siblings, courage, self-effort",
     "varga": "D3",
     "divisions": 3,
-    "varga_lagna": "Cancer",
+    "varga_lagna": "Scorpio",
     "planets": {
       "Sun": {
-        "longitude": 216.688,
-        "sign": "Scorpio",
+        "longitude": 306.688,
+        "sign": "Aquarius",
         "degree_in_sign": 6.69
       },
       "Moon": {
-        "longitude": 211.968,
-        "sign": "Scorpio",
+        "longitude": 181.968,
+        "sign": "Libra",
         "degree_in_sign": 1.97
       },
       "Mercury": {
-        "longitude": 99.009,
-        "sign": "Cancer",
+        "longitude": 219.009,
+        "sign": "Scorpio",
         "degree_in_sign": 9.01
       },
       "Venus": {
-        "longitude": 337.848,
-        "sign": "Pisces",
+        "longitude": 37.848,
+        "sign": "Taurus",
         "degree_in_sign": 7.85
       },
       "Mars": {
-        "longitude": 300.233,
-        "sign": "Aquarius",
+        "longitude": 270.233,
+        "sign": "Capricorn",
         "degree_in_sign": 0.23
       },
       "Jupiter": {
-        "longitude": 304.954,
-        "sign": "Aquarius",
+        "longitude": 34.954,
+        "sign": "Taurus",
         "degree_in_sign": 4.95
       },
       "Saturn": {
-        "longitude": 94.666,
-        "sign": "Cancer",
+        "longitude": 214.666,
+        "sign": "Scorpio",
         "degree_in_sign": 4.67
       },
       "North Node": {
-        "longitude": 35.301,
-        "sign": "Taurus",
+        "longitude": 125.301,
+        "sign": "Leo",
         "degree_in_sign": 5.3
       },
       "South Node": {
-        "longitude": 215.301,
-        "sign": "Scorpio",
+        "longitude": 305.301,
+        "sign": "Aquarius",
         "degree_in_sign": 5.3
       }
     },

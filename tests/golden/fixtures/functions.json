@@ -110542,7 +110542,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110550,7 +110550,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110558,7 +110558,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110566,7 +110566,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110574,7 +110574,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110590,7 +110590,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110598,31 +110598,31 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
-      "has_kaalsarpa": false,
+      "has_kaalsarpa": true,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "direction": "leftward (Viloma)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110638,7 +110638,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110646,54 +110646,14 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": true,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Aquarius",
+      "rahu_sign": "Aries",
       "direction": "leftward (Viloma)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
@@ -110701,16 +110661,64 @@
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
+      "rahu_sign": "Aries",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Pisces",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Capricorn",
       "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110718,15 +110726,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110734,7 +110734,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110742,7 +110742,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110750,23 +110750,23 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110774,7 +110774,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110790,7 +110790,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110806,7 +110806,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110814,7 +110814,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110822,7 +110822,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110830,7 +110830,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110846,7 +110846,191 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Pisces",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Sagittarius",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
       "direction": "rightward (Anulikta)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Libra",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Cancer",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Gemini",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110854,7 +111038,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110862,39 +111046,39 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Capricorn",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110902,7 +111086,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110910,7 +111094,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110918,7 +111102,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110926,7 +111110,567 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": "rightward (Anulikta)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Cancer",
       "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Cancer",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aries",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Scorpio",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Cancer",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Cancer",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Capricorn",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Capricorn",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Sagittarius",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": "leftward (Viloma)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Cancer",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Cancer",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": "rightward (Anulikta)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Pisces",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aquarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Capricorn",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110950,31 +111694,31 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Virgo",
       "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -110982,23 +111726,23 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
+      "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111006,7 +111750,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111014,7 +111758,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111022,38 +111766,14 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": true,
-      "rahu_sign": "Aquarius",
+      "rahu_sign": "Aries",
       "direction": "leftward (Viloma)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
@@ -111061,8 +111781,40 @@
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
       "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111070,47 +111822,39 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Sagittarius",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Sagittarius",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Scorpio",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111118,7 +111862,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111126,7 +111870,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111134,495 +111878,127 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Cancer",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Cancer",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aries",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Pisces",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": true,
       "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "rahu_sign": "Aquarius",
+      "direction": "leftward (Viloma)",
       "severity": "full",
       "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
     },
     {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
       "has_kaalsarpa": true,
       "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
+      "rahu_sign": "Aquarius",
       "direction": "leftward (Viloma)",
       "severity": "full",
       "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
+      "rahu_sign": "Capricorn",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111630,15 +112006,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111646,7 +112014,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111654,7 +112022,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111662,7 +112030,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111670,7 +112038,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111678,7 +112046,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111686,15 +112054,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111708,17 +112068,25 @@
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Virgo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -111726,367 +112094,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112094,15 +112102,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112110,7 +112110,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112118,7 +112118,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112126,23 +112126,23 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112158,7 +112158,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": true,
       "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": "rightward (Anulikta)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
@@ -112166,7 +112166,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": true,
       "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "direction": "rightward (Anulikta)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
@@ -112174,7 +112174,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112182,31 +112182,31 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Capricorn",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Capricorn",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112214,7 +112214,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": true,
       "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
+      "direction": "rightward (Anulikta)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
@@ -112222,23 +112222,23 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Libra",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112246,7 +112246,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112254,7 +112254,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112262,7 +112262,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112278,7 +112278,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112286,7 +112286,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112294,7 +112294,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112302,7 +112302,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112318,7 +112318,7 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
@@ -112326,199 +112326,23 @@
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
       "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
     {
       "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
+      "partial_kaalsarpa": true,
       "rahu_sign": "Pisces",
       "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Aquarius",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": true,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "full",
-      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Capricorn",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Sagittarius",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Scorpio",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Libra",
-      "direction": "leftward (Viloma)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Virgo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Leo",
-      "direction": "rightward (Anulikta)",
-      "severity": "partial",
-      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Cancer",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Gemini",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Taurus",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": false,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
-      "severity": "none",
-      "note": "No Kaalsarpa Dosha detected."
-    },
-    {
-      "has_kaalsarpa": false,
-      "partial_kaalsarpa": true,
-      "rahu_sign": "Aries",
-      "direction": "rightward (Anulikta)",
       "severity": "partial",
       "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     },
@@ -112533,10 +112357,186 @@
     {
       "has_kaalsarpa": false,
       "partial_kaalsarpa": false,
-      "rahu_sign": "Pisces",
-      "direction": "leftward (Viloma)",
+      "rahu_sign": "Aquarius",
+      "direction": null,
       "severity": "none",
       "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aquarius",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": "rightward (Anulikta)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Capricorn",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Sagittarius",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Scorpio",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Libra",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Libra",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Virgo",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Leo",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Leo",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Cancer",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Gemini",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Taurus",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Taurus",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Aries",
+      "direction": null,
+      "severity": "none",
+      "note": "No Kaalsarpa Dosha detected."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Aries",
+      "direction": "rightward (Anulikta)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
+    },
+    {
+      "has_kaalsarpa": true,
+      "partial_kaalsarpa": false,
+      "rahu_sign": "Pisces",
+      "direction": "rightward (Anulikta)",
+      "severity": "full",
+      "note": "Kaalsarpa Dosha: all planets hemmed between Rahu and Ketu, indicating karmic intensity and life obstacles."
+    },
+    {
+      "has_kaalsarpa": false,
+      "partial_kaalsarpa": true,
+      "rahu_sign": "Pisces",
+      "direction": "leftward (Viloma)",
+      "severity": "partial",
+      "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
     }
   ],
   "navamsa_chart": [
@@ -114236,31 +114236,31 @@
     "note": "Siblings, courage, self-effort",
     "varga": "D3",
     "divisions": 3,
-    "varga_lagna": "Taurus",
+    "varga_lagna": "Aries",
     "planets": {
       "Sun": {
-        "longitude": 37.038,
-        "sign": "Taurus",
+        "longitude": 7.038,
+        "sign": "Aries",
         "degree_in_sign": 7.04
       },
       "Moon": {
-        "longitude": 245.486,
-        "sign": "Sagittarius",
+        "longitude": 65.486,
+        "sign": "Gemini",
         "degree_in_sign": 5.49
       },
       "Mercury": {
-        "longitude": 8.833,
-        "sign": "Aries",
+        "longitude": 248.833,
+        "sign": "Sagittarius",
         "degree_in_sign": 8.83
       },
       "Venus": {
-        "longitude": 98.331,
-        "sign": "Cancer",
+        "longitude": 218.331,
+        "sign": "Scorpio",
         "degree_in_sign": 8.33
       },
       "Mars": {
-        "longitude": 184.511,
-        "sign": "Libra",
+        "longitude": 304.511,
+        "sign": "Aquarius",
         "degree_in_sign": 4.51
       },
       "Jupiter": {
@@ -114269,18 +114269,18 @@
         "degree_in_sign": 1.44
       },
       "Saturn": {
-        "longitude": 36.513,
-        "sign": "Taurus",
+        "longitude": 126.513,
+        "sign": "Leo",
         "degree_in_sign": 6.51
       },
       "North Node": {
-        "longitude": 121.164,
-        "sign": "Leo",
+        "longitude": 211.164,
+        "sign": "Scorpio",
         "degree_in_sign": 1.16
       },
       "South Node": {
-        "longitude": 301.164,
-        "sign": "Aquarius",
+        "longitude": 31.164,
+        "sign": "Taurus",
         "degree_in_sign": 1.16
       }
     },

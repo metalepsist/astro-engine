@@ -1301,7 +1301,7 @@
     "has_kaalsarpa": false,
     "partial_kaalsarpa": false,
     "rahu_sign": "Libra",
-    "direction": "leftward (Viloma)",
+    "direction": null,
     "severity": "none",
     "note": "No Kaalsarpa Dosha detected."
   }

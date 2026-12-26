@@ -6,9 +6,20 @@ from datetime import datetime
 
 import pytest
 
-from sky_machine import ascendant_mc, ayanamsha_lahiri, julian_day, navamsa_chart, panchang_elements
+from sky_machine import (
+    ascendant_mc,
+    ayanamsha_lahiri,
+    julian_day,
+    kaalsarpa_dosha,
+    navamsa_chart,
+    panchang_elements,
+    varga_chart,
+)
+from sky_machine.angles import norm360
+from sky_machine.ephemeris import body_longitude
+from sky_machine.planets import SEVEN_PLANETS
 from sky_machine.vedic.panchang import karana_name
-from sky_machine.vedic.vargas import navamsa_lon, navamsa_sign_index
+from sky_machine.vedic.vargas import navamsa_lon, navamsa_sign_index, varga_position
 from sky_machine.zodiac import SIGNS
 
 MOVABLE = ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"]
@@ -92,3 +103,67 @@ def test_d9_lagna_unavailable_without_birth_time() -> None:
     chart = navamsa_chart(julian_day(datetime(2000, 1, 1, 3, 0)), 37.57, 126.98, time_known=False)
     assert chart["navamsa_lagna"]["sign"] is None
     assert chart["navamsa_lagna"]["available"] is False
+
+
+# ── other divisional charts ─────────────────────────────────────────────────
+# Sign of the first part of Aries, Taurus and Gemini (BPHS ch. 6, verses 5-41, tr. Santhanam). Counting
+# runs on from there; the three cover odd and even as well as movable, fixed and dual signs.
+FIRST_PART = {
+    7: ("Aries", "Scorpio", "Gemini"),
+    9: ("Aries", "Capricorn", "Libra"),
+    10: ("Aries", "Capricorn", "Gemini"),
+    12: ("Aries", "Taurus", "Gemini"),
+    16: ("Aries", "Leo", "Sagittarius"),
+    20: ("Aries", "Sagittarius", "Leo"),
+    24: ("Leo", "Cancer", "Leo"),
+    40: ("Aries", "Libra", "Aries"),
+    45: ("Aries", "Leo", "Sagittarius"),
+    60: ("Aries", "Taurus", "Gemini"),
+}
+
+
+@pytest.mark.parametrize("divisions", FIRST_PART)
+def test_varga_first_part_and_count(divisions: int) -> None:
+    arc = 30 / divisions
+    for sign, first in enumerate(FIRST_PART[divisions]):
+        for part in range(divisions):
+            index, deg = varga_position(sign * 30 + (part + 0.5) * arc, divisions)
+            assert index == (SIGNS.index(first) + part) % 12
+            assert deg == pytest.approx(arc / 2)
+
+
+@pytest.mark.parametrize(
+    ("divisions", "lon", "sign"),
+    [
+        (2, 5, "Leo"), (2, 20, "Cancer"), (2, 35, "Cancer"), (2, 50, "Leo"),
+        (3, 5, "Aries"), (3, 15, "Leo"), (3, 25, "Sagittarius"),
+        (4, 1, "Aries"), (4, 8, "Cancer"), (4, 16, "Libra"), (4, 23, "Capricorn"),
+        # Mars 5, Saturn 5, Jupiter 8, Mercury 7, Venus 5 in an odd sign, reversed in an even one
+        (30, 4, "Aries"), (30, 9, "Aquarius"), (30, 17, "Sagittarius"), (30, 24, "Gemini"), (30, 26, "Libra"),
+        (30, 34, "Taurus"), (30, 41, "Virgo"), (30, 49, "Pisces"), (30, 54, "Capricorn"), (30, 59, "Scorpio"),
+    ],
+)  # fmt: skip
+def test_varga_special_rules(divisions: int, lon: float, sign: str) -> None:
+    assert SIGNS[varga_position(lon, divisions)[0]] == sign
+
+
+def test_d9_is_a_varga_too() -> None:
+    jd = julian_day(datetime(1990, 6, 15, 18, 30))
+    d9, navamsa = varga_chart(jd, "D9", 40.7, -74.0), navamsa_chart(jd, 40.7, -74.0)
+    assert d9["varga_lagna"] == navamsa["navamsa_lagna"]["sign"]
+    assert d9["planets"]["Moon"]["sign"] == navamsa["planets"]["Moon"]["sign"]
+
+
+# ── Kaalsarpa ───────────────────────────────────────────────────────────────
+def test_kaalsarpa_on_either_side_of_the_nodes() -> None:
+    directions = set()
+    for i in range(4000):
+        jd = 2440000.5 + i * 9
+        rahu = body_longitude("North Node", jd)
+        ahead = {norm360(body_longitude(p, jd) - rahu) < 180 for p in SEVEN_PLANETS}
+        result = kaalsarpa_dosha(jd, 0, 0)
+        assert result["has_kaalsarpa"] == (len(ahead) == 1)
+        if result["has_kaalsarpa"]:
+            assert result["direction"].startswith("rightward" if ahead == {True} else "leftward")
+            directions.add(result["direction"])
+    assert len(directions) == 2

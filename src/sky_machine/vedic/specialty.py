@@ -59,23 +59,23 @@ def mangal_dosha(jd: float, lat: float, lng: float, time_known: bool = True) -> 
 def kaalsarpa_dosha(jd: float, lat: float, lng: float, time_known: bool = True) -> dict[str, Any]:
     """Kaalsarpa dosha: all seven planets hemmed on one side of the Rahu-Ketu axis.
 
+    ``direction`` is rightward when they lie between Rahu and Ketu in the order of the signs, leftward
+    when they lie between Ketu and Rahu, None without the dosha.
     Sidereal and house-independent, so ``lat``/``lng``/``time_known`` are unused.
     """
     lons, _, _ = body_longitudes(jd)
     ayan = ayanamsha_lahiri(jd)
     rahu_sid = norm360(lons["North Node"] - ayan)
-    ketu_sid = norm360(rahu_sid + 180)
-    between_count = 0
-    for b in SEVEN_PLANETS:
-        b_lon = norm360(lons[b] - ayan)
-        if rahu_sid < ketu_sid:
-            in_arc = rahu_sid < b_lon < ketu_sid
-        else:
-            in_arc = b_lon > rahu_sid or b_lon < ketu_sid
-        between_count += in_arc
-    outside_count = len(SEVEN_PLANETS) - between_count
+    after_rahu = sum(norm360(lons[b] - ayan - rahu_sid) < 180 for b in SEVEN_PLANETS)
+    outside_count = min(after_rahu, len(SEVEN_PLANETS) - after_rahu)
     has_kaalsarpa = outside_count == 0
     partial = outside_count <= 1
+    if not partial:
+        direction = None
+    elif after_rahu > 3:
+        direction = "rightward (Anulikta)"
+    else:
+        direction = "leftward (Viloma)"
     if has_kaalsarpa:
         severity = "full"
         note = (
@@ -92,7 +92,7 @@ def kaalsarpa_dosha(jd: float, lat: float, lng: float, time_known: bool = True) 
         "has_kaalsarpa": has_kaalsarpa,
         "partial_kaalsarpa": partial and not has_kaalsarpa,
         "rahu_sign": SIGNS[int(rahu_sid // 30)],
-        "direction": "rightward (Anulikta)" if rahu_sid < ketu_sid else "leftward (Viloma)",
+        "direction": direction,
         "severity": severity,
         "note": note,
     }

@@ -1335,10 +1335,10 @@
   },
   "kaalsarpa_dosha": {
     "has_kaalsarpa": false,
-    "partial_kaalsarpa": false,
+    "partial_kaalsarpa": true,
     "rahu_sign": "Pisces",
     "direction": "leftward (Viloma)",
-    "severity": "none",
-    "note": "No Kaalsarpa Dosha detected."
+    "severity": "partial",
+    "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
   }
 }

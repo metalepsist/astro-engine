@@ -38,41 +38,41 @@
     "note": "Overall character, conduct",
     "varga": "D45",
     "divisions": 45,
-    "varga_lagna": "Virgo",
+    "varga_lagna": "Libra",
     "planets": {
       "Sun": {
-        "longitude": 210.022,
-        "sign": "Scorpio",
+        "longitude": 30.022,
+        "sign": "Taurus",
         "degree_in_sign": 0.02
       },
       "Moon": {
-        "longitude": 330.635,
-        "sign": "Pisces",
+        "longitude": 30.635,
+        "sign": "Taurus",
         "degree_in_sign": 0.63
       },
       "Mercury": {
-        "longitude": 120.342,
-        "sign": "Leo",
+        "longitude": 150.342,
+        "sign": "Virgo",
         "degree_in_sign": 0.34
       },
       "Venus": {
-        "longitude": 60.515,
-        "sign": "Gemini",
+        "longitude": 30.515,
+        "sign": "Taurus",
         "degree_in_sign": 0.52
       },
       "Mars": {
-        "longitude": 0.233,
-        "sign": "Aries",
+        "longitude": 330.233,
+        "sign": "Pisces",
         "degree_in_sign": 0.23
       },
       "Jupiter": {
-        "longitude": 210.287,
-        "sign": "Scorpio",
+        "longitude": 300.287,
+        "sign": "Aquarius",
         "degree_in_sign": 0.29
       },
       "Saturn": {
-        "longitude": 270.666,
-        "sign": "Capricorn",
+        "longitude": 300.666,
+        "sign": "Aquarius",
         "degree_in_sign": 0.67
       },
       "North Node": {
@@ -81,8 +81,8 @@
         "degree_in_sign": 0.63
       },
       "South Node": {
-        "longitude": 120.634,
-        "sign": "Leo",
+        "longitude": 300.634,
+        "sign": "Aquarius",
         "degree_in_sign": 0.63
       }
     },

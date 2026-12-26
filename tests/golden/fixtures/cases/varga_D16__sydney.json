@@ -38,41 +38,41 @@
     "note": "Vehicles, comforts, luxuries",
     "varga": "D16",
     "divisions": 16,
-    "varga_lagna": "Cancer",
+    "varga_lagna": "Leo",
     "planets": {
       "Sun": {
-        "longitude": 61.688,
-        "sign": "Gemini",
+        "longitude": 241.688,
+        "sign": "Sagittarius",
         "degree_in_sign": 1.69
       },
       "Moon": {
-        "longitude": 0.718,
-        "sign": "Aries",
+        "longitude": 60.718,
+        "sign": "Gemini",
         "degree_in_sign": 0.72
       },
       "Mercury": {
-        "longitude": 211.509,
-        "sign": "Scorpio",
+        "longitude": 241.509,
+        "sign": "Sagittarius",
         "degree_in_sign": 1.51
       },
       "Venus": {
-        "longitude": 331.598,
-        "sign": "Pisces",
+        "longitude": 301.598,
+        "sign": "Aquarius",
         "degree_in_sign": 1.6
       },
       "Mars": {
-        "longitude": 60.858,
-        "sign": "Gemini",
+        "longitude": 30.858,
+        "sign": "Taurus",
         "degree_in_sign": 0.86
       },
       "Jupiter": {
-        "longitude": 121.829,
-        "sign": "Leo",
+        "longitude": 211.829,
+        "sign": "Scorpio",
         "degree_in_sign": 1.83
       },
       "Saturn": {
-        "longitude": 150.916,
-        "sign": "Virgo",
+        "longitude": 180.916,
+        "sign": "Libra",
         "degree_in_sign": 0.92
       },
       "North Node": {
@@ -81,8 +81,8 @@
         "degree_in_sign": 0.3
       },
       "South Node": {
-        "longitude": 60.301,
-        "sign": "Gemini",
+        "longitude": 240.301,
+        "sign": "Sagittarius",
         "degree_in_sign": 0.3
       }
     },

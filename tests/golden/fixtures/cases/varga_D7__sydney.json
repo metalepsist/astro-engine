@@ -38,7 +38,7 @@
     "note": "Children, progeny, creativity",
     "varga": "D7",
     "divisions": 7,
-    "varga_lagna": "Cancer",
+    "varga_lagna": "Taurus",
     "planets": {
       "Sun": {
         "longitude": 273.831,
@@ -46,33 +46,33 @@
         "degree_in_sign": 3.83
       },
       "Moon": {
-        "longitude": 243.397,
-        "sign": "Sagittarius",
+        "longitude": 123.397,
+        "sign": "Leo",
         "degree_in_sign": 3.4
       },
       "Mercury": {
-        "longitude": 150.437,
-        "sign": "Virgo",
+        "longitude": 90.437,
+        "sign": "Cancer",
         "degree_in_sign": 0.44
       },
       "Venus": {
-        "longitude": 92.134,
-        "sign": "Cancer",
+        "longitude": 152.134,
+        "sign": "Virgo",
         "degree_in_sign": 2.13
       },
       "Mars": {
-        "longitude": 331.662,
-        "sign": "Pisces",
+        "longitude": 31.662,
+        "sign": "Taurus",
         "degree_in_sign": 1.66
       },
       "Jupiter": {
-        "longitude": 2.097,
-        "sign": "Aries",
+        "longitude": 182.097,
+        "sign": "Libra",
         "degree_in_sign": 2.1
       },
       "Saturn": {
-        "longitude": 120.38,
-        "sign": "Leo",
+        "longitude": 60.38,
+        "sign": "Gemini",
         "degree_in_sign": 0.38
       },
       "North Node": {

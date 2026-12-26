@@ -1770,7 +1770,7 @@
         "has_kaalsarpa": false,
         "partial_kaalsarpa": true,
         "rahu_sign": "Capricorn",
-        "direction": "leftward (Viloma)",
+        "direction": "rightward (Anulikta)",
         "severity": "partial",
         "note": "Partial Kaalsarpa \u2014 most planets between Rahu and Ketu."
       }
@@ -2886,7 +2886,7 @@
         "has_kaalsarpa": false,
         "partial_kaalsarpa": false,
         "rahu_sign": "Cancer",
-        "direction": "rightward (Anulikta)",
+        "direction": null,
         "severity": "none",
         "note": "No Kaalsarpa Dosha detected."
       }
@@ -5840,21 +5840,21 @@
         "note": "Parents, ancestry, lineage",
         "varga": "D12",
         "divisions": 12,
-        "varga_lagna": "Leo",
+        "varga_lagna": "Aries",
         "planets": {
           "Sun": {
-            "longitude": 180.672,
-            "sign": "Libra",
+            "longitude": 60.672,
+            "sign": "Gemini",
             "degree_in_sign": 0.67
           },
           "Moon": {
-            "longitude": 120.229,
-            "sign": "Leo",
+            "longitude": 240.229,
+            "sign": "Sagittarius",
             "degree_in_sign": 0.23
           },
           "Mercury": {
-            "longitude": 32.447,
-            "sign": "Taurus",
+            "longitude": 152.447,
+            "sign": "Virgo",
             "degree_in_sign": 2.45
           },
           "Venus": {
@@ -5863,13 +5863,13 @@
             "degree_in_sign": 0.38
           },
           "Mars": {
-            "longitude": 300.011,
-            "sign": "Aquarius",
+            "longitude": 180.011,
+            "sign": "Libra",
             "degree_in_sign": 0.01
           },
           "Jupiter": {
-            "longitude": 62.221,
-            "sign": "Gemini",
+            "longitude": 302.221,
+            "sign": "Aquarius",
             "degree_in_sign": 2.22
           },
           "Saturn": {

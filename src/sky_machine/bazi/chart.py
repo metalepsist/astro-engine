@@ -263,7 +263,7 @@ def bazi_chart(
             }
         )
 
-    this_year = now().year
+    this_year = solar_year(julian_day(now()), now())
     year_animal = BRANCHES[yb]["animal"]
     cur_animal = BRANCHES[(this_year - 4) % 12]["animal"]
     return {

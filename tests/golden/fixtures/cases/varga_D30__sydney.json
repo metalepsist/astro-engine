@@ -38,52 +38,52 @@
     "note": "Misfortunes, health challenges",
     "varga": "D30",
     "divisions": 30,
-    "varga_lagna": "Leo",
+    "varga_lagna": "Taurus",
     "planets": {
       "Sun": {
-        "longitude": 300.688,
-        "sign": "Aquarius",
-        "degree_in_sign": 0.69
+        "longitude": 246.688,
+        "sign": "Sagittarius",
+        "degree_in_sign": 6.69
       },
       "Moon": {
-        "longitude": 150.968,
-        "sign": "Virgo",
-        "degree_in_sign": 0.97
+        "longitude": 241.968,
+        "sign": "Sagittarius",
+        "degree_in_sign": 1.97
       },
       "Mercury": {
-        "longitude": 0.009,
-        "sign": "Aries",
-        "degree_in_sign": 0.01
+        "longitude": 154.009,
+        "sign": "Virgo",
+        "degree_in_sign": 4.01
       },
       "Venus": {
-        "longitude": 0.848,
-        "sign": "Aries",
-        "degree_in_sign": 0.85
+        "longitude": 212.848,
+        "sign": "Scorpio",
+        "degree_in_sign": 2.85
       },
       "Mars": {
-        "longitude": 210.233,
-        "sign": "Scorpio",
-        "degree_in_sign": 0.23
+        "longitude": 155.233,
+        "sign": "Virgo",
+        "degree_in_sign": 5.23
       },
       "Jupiter": {
-        "longitude": 330.954,
+        "longitude": 332.954,
         "sign": "Pisces",
-        "degree_in_sign": 0.95
+        "degree_in_sign": 2.95
       },
       "Saturn": {
-        "longitude": 210.666,
-        "sign": "Scorpio",
-        "degree_in_sign": 0.67
+        "longitude": 34.666,
+        "sign": "Taurus",
+        "degree_in_sign": 4.67
       },
       "North Node": {
-        "longitude": 90.301,
-        "sign": "Cancer",
-        "degree_in_sign": 0.3
+        "longitude": 245.301,
+        "sign": "Sagittarius",
+        "degree_in_sign": 5.3
       },
       "South Node": {
-        "longitude": 270.301,
-        "sign": "Capricorn",
-        "degree_in_sign": 0.3
+        "longitude": 245.301,
+        "sign": "Sagittarius",
+        "degree_in_sign": 5.3
       }
     },
     "backend": "builtin"

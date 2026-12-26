@@ -38,7 +38,7 @@
     "note": "Karmic legacy, past life influences",
     "varga": "D60",
     "divisions": 60,
-    "varga_lagna": "Libra",
+    "varga_lagna": "Aquarius",
     "planets": {
       "Sun": {
         "longitude": 90.188,
@@ -46,23 +46,23 @@
         "degree_in_sign": 0.19
       },
       "Moon": {
-        "longitude": 150.468,
-        "sign": "Virgo",
+        "longitude": 30.468,
+        "sign": "Taurus",
         "degree_in_sign": 0.47
       },
       "Mercury": {
-        "longitude": 270.009,
-        "sign": "Capricorn",
+        "longitude": 30.009,
+        "sign": "Taurus",
         "degree_in_sign": 0.01
       },
       "Venus": {
-        "longitude": 120.348,
-        "sign": "Leo",
+        "longitude": 0.348,
+        "sign": "Aries",
         "degree_in_sign": 0.35
       },
       "Mars": {
-        "longitude": 150.233,
-        "sign": "Virgo",
+        "longitude": 30.233,
+        "sign": "Taurus",
         "degree_in_sign": 0.23
       },
       "Jupiter": {
@@ -71,8 +71,8 @@
         "degree_in_sign": 0.45
       },
       "Saturn": {
-        "longitude": 0.166,
-        "sign": "Aries",
+        "longitude": 120.166,
+        "sign": "Leo",
         "degree_in_sign": 0.17
       },
       "North Node": {

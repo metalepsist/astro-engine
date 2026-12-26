@@ -38,51 +38,51 @@
     "note": "Property, fixed assets, fortune",
     "varga": "D4",
     "divisions": 4,
-    "varga_lagna": "Cancer",
+    "varga_lagna": "Scorpio",
     "planets": {
       "Sun": {
-        "longitude": 241.688,
-        "sign": "Sagittarius",
+        "longitude": 1.688,
+        "sign": "Aries",
         "degree_in_sign": 1.69
       },
       "Moon": {
-        "longitude": 214.468,
-        "sign": "Scorpio",
+        "longitude": 154.468,
+        "sign": "Virgo",
         "degree_in_sign": 4.47
       },
       "Mercury": {
-        "longitude": 121.509,
-        "sign": "Leo",
+        "longitude": 301.509,
+        "sign": "Aquarius",
         "degree_in_sign": 1.51
       },
       "Venus": {
-        "longitude": 5.348,
-        "sign": "Aries",
+        "longitude": 65.348,
+        "sign": "Gemini",
         "degree_in_sign": 5.35
       },
       "Mars": {
-        "longitude": 302.733,
-        "sign": "Aquarius",
+        "longitude": 242.733,
+        "sign": "Sagittarius",
         "degree_in_sign": 2.73
       },
       "Jupiter": {
-        "longitude": 307.454,
-        "sign": "Aquarius",
+        "longitude": 7.454,
+        "sign": "Aries",
         "degree_in_sign": 7.45
       },
       "Saturn": {
-        "longitude": 94.666,
-        "sign": "Cancer",
+        "longitude": 214.666,
+        "sign": "Scorpio",
         "degree_in_sign": 4.67
       },
       "North Node": {
-        "longitude": 60.301,
-        "sign": "Gemini",
+        "longitude": 180.301,
+        "sign": "Libra",
         "degree_in_sign": 0.3
       },
       "South Node": {
-        "longitude": 240.301,
-        "sign": "Sagittarius",
+        "longitude": 0.301,
+        "sign": "Aries",
         "degree_in_sign": 0.3
       }
     },

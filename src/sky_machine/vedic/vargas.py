@@ -87,10 +87,49 @@ def navamsa_chart(jd: float, lat: float, lng: float, time_known: bool = True) ->
     }
 
 
-def _varga_sign_index(sid_lon: float, part_arc: float) -> int:
-    """Divisional sign: count parts from the element's starting sign."""
-    start = ELEMENT_START_SIGN[_ELEMENT_CYCLE[int(sid_lon // 30) % 4]]
-    return (start + int((sid_lon % 30) / part_arc)) % 12
+def _trimsamsa(sign: int, deg: float) -> tuple[int, float]:
+    """D30: unequal parts ruled by Mars, Saturn, Jupiter, Mercury and Venus, reversed in even signs."""
+    parts = [(5, 0), (5, 10), (8, 8), (7, 2), (5, 6)]  # odd signs: (degrees, sign)
+    if sign % 2:
+        parts = [(5, 1), (7, 5), (8, 11), (5, 9), (5, 7)]
+    for width, target in parts[:-1]:
+        if deg < width:
+            return target, deg
+        deg -= width
+    return parts[-1][1], deg
+
+
+def varga_position(sid_lon: float, divisions: int) -> tuple[int, float]:
+    """``(sign index, degrees into the part)`` in a divisional chart, after BPHS chapter 6.
+
+    Signs are numbered from Aries = 0, so an even index is what the text calls an odd sign.
+    """
+    sign, deg = int(sid_lon // 30), sid_lon % 30
+    if divisions == 30:
+        return _trimsamsa(sign, deg)
+    arc = 30.0 / divisions
+    part, rest = min(int(deg / arc), divisions - 1), deg % arc
+    even = sign % 2  # 1 for Taurus, Cancer, …
+    mode = sign % 3  # movable, fixed, dual
+    if divisions == 2:  # the Sun's half is Leo, the Moon's Cancer
+        return (4 if part == even else 3), rest
+    if divisions == 3:  # the sign itself, the 5th and the 9th
+        return (sign + 4 * part) % 12, rest
+    if divisions == 4:  # the four kendras
+        return (sign + 3 * part) % 12, rest
+    first = {
+        7: sign + 6 * even,
+        9: sign + (0, 8, 4)[mode],
+        10: sign + 8 * even,
+        12: sign,
+        16: (0, 4, 8)[mode],
+        20: (0, 8, 4)[mode],
+        24: 3 if even else 4,
+        40: 6 * even,
+        45: (0, 4, 8)[mode],
+        60: sign,
+    }[divisions]
+    return (first + part) % 12, rest
 
 
 def varga_chart(
@@ -98,8 +137,7 @@ def varga_chart(
 ) -> dict[str, Any]:
     """Divisional chart ``varga`` (``"D2"`` … ``"D60"``, case-insensitive).
 
-    Every varga uses the same element-based counting; an unsupported name
-    returns ``{"error": ...}``.
+    Signs follow :func:`varga_position`; an unsupported name returns ``{"error": ...}``.
     """
     lons, _, backend = body_longitudes(jd)
     ayan = ayanamsha_lahiri(jd)
@@ -111,12 +149,10 @@ def varga_chart(
     if v not in VARGAS:
         return {"error": f"Varga {v} not supported. Available: {list(VARGAS.keys())}"}
     info = VARGAS[v]
-    part_arc = 30.0 / info["divisions"]
     varga_lons = {}
     for nm in GRAHAS:
         sid_lon = norm360(lons[nm] - ayan)
-        idx = _varga_sign_index(sid_lon, part_arc)
-        deg = (sid_lon % 30) % part_arc
+        idx, deg = varga_position(sid_lon, info["divisions"])
         varga_lons[nm] = {
             "longitude": round(idx * 30 + deg, 3),
             "sign": SIGNS[idx],
@@ -127,7 +163,7 @@ def varga_chart(
         "note": info["meaning"],
         "varga": v,
         "divisions": info["divisions"],
-        "varga_lagna": SIGNS[_varga_sign_index(asc_lon, part_arc)],
+        "varga_lagna": SIGNS[varga_position(asc_lon, info["divisions"])[0]],
         "planets": varga_lons,
         "backend": backend,
     }
