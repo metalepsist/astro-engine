@@ -26,6 +26,8 @@ from .vedic.panchang import panchang_elements
 from .vedic.specialty import kaalsarpa_dosha, mangal_dosha
 from .vedic.vargas import navamsa_chart, varga_chart
 from .western.chart import equal_houses, western_chart
+from .western.firdaria import FIELDS as FIRDARIA_FIELDS
+from .western.firdaria import firdaria
 from .western.native import Native
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
@@ -395,6 +397,7 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
 NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "profections": profections,
     "solar_arc": solar_arc,
+    "firdaria": firdaria,
 }
 
 
@@ -452,6 +455,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "retrogrades": ("start_date", "end_date", "planet"),
     "profections": PROFECTION_FIELDS,
     "solar_arc": SOLAR_ARC_FIELDS,
+    "firdaria": FIRDARIA_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.

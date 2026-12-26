@@ -1,0 +1,200 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "firdaria",
+  "firdaria": {
+    "rules": {
+      "sect": "day",
+      "sect_from": "the Sun above or below the horizon at birth",
+      "nodes": "end",
+      "nodes_are": "after the seven planets, by day and by night",
+      "sub_periods": "seven equal parts, the first of the lord itself, then in descending order of the spheres; the nodes have none",
+      "years": "counted from birthday to birthday"
+    },
+    "target_date": "2026-11-25",
+    "current": {
+      "lord": "Mercury",
+      "years": 13,
+      "from_age": 18,
+      "to_age": 31,
+      "start": "2018-02-28",
+      "end": "2031-02-28",
+      "natal_lord": {
+        "sign": "Pisces",
+        "deg": 12.89,
+        "house": 12,
+        "retrograde": true,
+        "dignity": "detriment"
+      },
+      "sub_period": {
+        "lord": "Mars",
+        "start": "2025-08-03",
+        "end": "2027-06-12",
+        "natal_lord": {
+          "sign": "Aries",
+          "deg": 12.94,
+          "house": 1,
+          "retrograde": false,
+          "dignity": "domicile (rulership)"
+        }
+      },
+      "sub_periods": [
+        {
+          "lord": "Mercury",
+          "start": "2018-02-28",
+          "end": "2020-01-07"
+        },
+        {
+          "lord": "Moon",
+          "start": "2020-01-07",
+          "end": "2021-11-15"
+        },
+        {
+          "lord": "Saturn",
+          "start": "2021-11-15",
+          "end": "2023-09-24"
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2023-09-24",
+          "end": "2025-08-03"
+        },
+        {
+          "lord": "Mars",
+          "start": "2025-08-03",
+          "end": "2027-06-12"
+        },
+        {
+          "lord": "Sun",
+          "start": "2027-06-12",
+          "end": "2029-04-20"
+        },
+        {
+          "lord": "Venus",
+          "start": "2029-04-20",
+          "end": "2031-02-28"
+        }
+      ]
+    },
+    "next": {
+      "lord": "Moon",
+      "years": 9,
+      "from_age": 31,
+      "to_age": 40,
+      "start": "2031-02-28",
+      "end": "2040-02-29"
+    },
+    "periods": [
+      {
+        "lord": "Sun",
+        "years": 10,
+        "from_age": 0,
+        "to_age": 10,
+        "start": "2000-02-29",
+        "end": "2010-02-28"
+      },
+      {
+        "lord": "Venus",
+        "years": 8,
+        "from_age": 10,
+        "to_age": 18,
+        "start": "2010-02-28",
+        "end": "2018-02-28"
+      },
+      {
+        "lord": "Mercury",
+        "years": 13,
+        "from_age": 18,
+        "to_age": 31,
+        "start": "2018-02-28",
+        "end": "2031-02-28"
+      },
+      {
+        "lord": "Moon",
+        "years": 9,
+        "from_age": 31,
+        "to_age": 40,
+        "start": "2031-02-28",
+        "end": "2040-02-29"
+      },
+      {
+        "lord": "Saturn",
+        "years": 11,
+        "from_age": 40,
+        "to_age": 51,
+        "start": "2040-02-29",
+        "end": "2051-02-28"
+      },
+      {
+        "lord": "Jupiter",
+        "years": 12,
+        "from_age": 51,
+        "to_age": 63,
+        "start": "2051-02-28",
+        "end": "2063-02-28"
+      },
+      {
+        "lord": "Mars",
+        "years": 7,
+        "from_age": 63,
+        "to_age": 70,
+        "start": "2063-02-28",
+        "end": "2070-02-28"
+      },
+      {
+        "lord": "North Node",
+        "years": 3,
+        "from_age": 70,
+        "to_age": 73,
+        "start": "2070-02-28",
+        "end": "2073-02-28"
+      },
+      {
+        "lord": "South Node",
+        "years": 2,
+        "from_age": 73,
+        "to_age": 75,
+        "start": "2073-02-28",
+        "end": "2075-02-28"
+      }
+    ],
+    "birth_time_margin": {
+      "minutes_earlier": null,
+      "minutes_later": null,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [],
+    "note": "The lord of the period is the background of these years: read its place in the birth chart. Everyone born by day has the same table, and everyone born by night the other: the chart is what is personal."
+  }
+}

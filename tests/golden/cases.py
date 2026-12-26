@@ -586,6 +586,16 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         end_date="2031-12-31",
     )
 
+    for pid in ["nyc_1990_male", "buenos_aires_1972_late_night", "delhi_2000_leap_day"]:
+        cases[f"firdaria__{pid}"] = _with(pid, mode="firdaria")
+    cases["firdaria__unknown_time_night_second_cycle"] = _with(
+        "seoul_2000_unknown",
+        mode="firdaria",
+        birth_sect="night",
+        firdaria_nodes="after_mars",
+        target_date="2080-06-01",
+    )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -602,6 +612,7 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
     "ziwei_outside_calendar": _with("london_1901_old", mode="ziwei"),
     "flying_stars_without_facing": {"year": 2010, "month": 5, "day": 1, "mode": "flying_stars"},
     "qimen_unknown_time": _with("seoul_2000_unknown", mode="qimen"),
+    "firdaria_unknown_time": _with("seoul_2000_unknown", mode="firdaria"),
     "profections_unknown_time": _with("seoul_2000_unknown", mode="profections"),
     "invalid_date": {"year": 2023, "month": 2, "day": 29},
     "date_search_without_conditions": {
@@ -739,6 +750,7 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
         dict(_NYC, target_date="2026-07-01", profection_houses="equal"),
     ),
     "solar_arc": ("get_solar_arc", dict(_NYC, start_date="2027-01-01", end_date="2027-12-31")),
+    "firdaria": ("get_firdaria", {"year": 2000, "month": 1, "day": 1, "birth_sect": "night"}),
     "profections_unknown_time": ("get_profections", {"year": 2000, "month": 1, "day": 1}),
     "tibetan_error": ("get_tibetan_year", {"year": 1990, "month": 8, "day": 2, "target_year": 1980}),
 }
@@ -815,6 +827,7 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "/chart/solar-arc",
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
     ),
+    "chart_firdaria": ("POST", "/chart/firdaria", dict(_REST_BODY)),
     "chart_profections_unknown_time": ("POST", "/chart/profections", dict(_SEOUL)),
     "chart_generic_profections": ("POST", "/chart", dict(_REST_BODY, mode="profections", target="2030")),
     "astrocartography": ("POST", "/astrocartography", dict(_REST_BODY)),

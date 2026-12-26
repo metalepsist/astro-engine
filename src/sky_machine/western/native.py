@@ -12,8 +12,9 @@ from zoneinfo import ZoneInfo
 
 from .. import clock
 from ..angles import norm180, norm360
-from ..ephemeris import ascendant_mc, body_longitude, jd_to_datetime, julian_day
+from ..ephemeris import ascendant_mc, body_longitude, body_longitudes, jd_to_datetime, julian_day
 from ..inputs import BirthData, InputError, local_datetime, parse_datetime, to_utc
+from ..planets import dignity_western
 from ..zodiac import SIGNS
 from .data import SIGN_DATA
 
@@ -24,6 +25,7 @@ TROPICAL_YEAR = 365.2422
 CLOSE_MINUTES = 15
 _SEARCHED_MINUTES = 60
 
+NODES = ("North Node", "South Node")
 #: Rulers of the signs before the outer planets were found.
 RULERS = {sign: str(data["ruler"]).split("/")[0] for sign, data in SIGN_DATA.items()}
 
@@ -182,3 +184,17 @@ def margin(changes: list[tuple[int, Any]]) -> dict[str, Any]:
 
 def shifted(minutes: int) -> str:
     return f"{abs(minutes)} minute{'s' if abs(minutes) != 1 else ''} {'earlier' if minutes < 0 else 'later'}"
+
+
+def natal_place(native: Native, planet: str) -> dict[str, Any]:
+    """Sign, degree, house and condition of one planet at birth, as far as the birth data allow."""
+    lons, speeds, _ = body_longitudes(native.jd)
+    out = place(lons[planet])
+    if not native.time_known and planet == "Moon":
+        return {"unknown": "the Moon's position needs the birth time"}
+    if native.time_known and native.has_place:
+        out["house"] = (sign_index(lons[planet]) - sign_index(native.angles(native.jd)[0])) % 12 + 1
+    if planet not in NODES:
+        out["retrograde"] = speeds[planet] < 0
+        out["dignity"] = dignity_western(planet, out["sign"])
+    return out

@@ -8,6 +8,7 @@ progressions are in `synastry-and-timing.md`.
 | The person asks | Use | In plain words |
 | --- | --- | --- |
 | "What is this year about?" | `profections`, then `solar_return` | which part of life is in the foreground from this birthday to the next, and which planet to watch |
+| "What kind of period am I in?" | `firdaria` | life is shared out among the planets in blocks of 7 to 13 years; this is the planet of the present block |
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
 
 - **No technique here has a tested hit rate.** We know of no controlled study that confirms one. Give no
@@ -87,3 +88,42 @@ hardly move there, and here they move as far as the rest.
 method, 1° orb and use beside progressions: [D. Coleman, "On Solar Arc Directions"](https://astralvisions.wordpress.com/2024/01/31/on-solar-arc-directions/);
 the hard aspects after N. Tyl, *Solar Arcs* (Llewellyn 2001), as reported by [Astrology Weekly](https://www.astrologyweekly.com/astrological-techniques/solar-arcs.php).
 The books of Tyl and Ebertin themselves were not available to us.
+
+## 3. Firdaria — `mode:"firdaria"`
+
+Seventy-five years are shared out among the seven planets and the two lunar nodes. A birth by day starts
+with the Sun, a birth by night with the Moon; then the planets follow in descending order of their spheres
+(Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon).
+
+| | Sun | Venus | Mercury | Moon | Saturn | Jupiter | Mars | North Node | South Node |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Years | 10 | 8 | 13 | 9 | 11 | 12 | 7 | 3 | 2 |
+| Ages, day | 0–10 | 10–18 | 18–31 | 31–40 | 40–51 | 51–63 | 63–70 | 70–73 | 73–75 |
+| Ages, night | 39–49 | 49–57 | 57–70 | 0–9 | 9–20 | 20–32 | 32–39 | 70–73 | 73–75 |
+
+**How to read it**
+1. The lord of the period is the background of those years. Read it from the birth chart: sign, house,
+   dignity, aspects. The table itself is the same for everyone born by day, so never present it as a
+   personal discovery.
+2. The sub-period lord colours a shorter stretch. If the two are in aspect at birth, that theme comes up.
+3. Name when the period ends and which planet comes next.
+4. It is a backdrop. For a single year use `profections`.
+
+**Beside other systems.** The Vedic dasha has 120 years, starts from the Moon's nakshatra and divides
+its periods by their length. BaZi luck pillars last ten years each and start from a solar term. All three
+answer "what kind of period am I in?"; use the one of the tradition the person asked for, and if several,
+report them side by side without blending.
+
+**Rules used, and why**
+
+| Question | Default | Other |
+| --- | --- | --- |
+| Nodes in a night birth | at the end, ages 70–75. Al-Biruni's table puts them there "whether day or night", and Abu Ma'shar says the same | `"firdaria_nodes"`: `after_mars` (ages 39–44, a reading of Bonatti taught by Zoller), or `none` (70 years) |
+| Sub-periods | seven equal parts, the first of the lord alone. None for the nodes | shares by length of period are a modern variant (2019), not included |
+| Length of a year | birthday to birthday | the texts give no number of days |
+| Day or night | the Sun's centre above the geometric horizon; within 1° of it, or within 15 minutes, there is a warning | `birth_sect` |
+
+**Sources**: al-Biruni, [*Elements of Astrology*](https://archive.org/details/al-birini-elementsof-astrology)
+§395 and the table at §438–439 (Wright), seen in the scan. Some of the days and hours in its last column do not follow
+from the years, so the engine divides the years itself. Abu Ma'shar IV 7 and the dispute about the nodes, as quoted in
+[Stellium, "Firdaria: Sources, Values, and Contested Points"](https://stellium.readthedocs.io/en/stable/methodology/research/firdaria.html).

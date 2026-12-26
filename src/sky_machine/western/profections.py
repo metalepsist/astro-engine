@@ -1,6 +1,6 @@
 """Annual profections: one sign for each year of life, and the ruler of that sign as lord of the year.
 
-Sources and choices are in ```references/western-timing.md```.
+Sources and choices are in ``references/western-timing.md``.
 """
 
 from __future__ import annotations

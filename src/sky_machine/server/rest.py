@@ -53,11 +53,11 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "33 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "34 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
-        "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, "
+        "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -290,6 +290,8 @@ class NativeRequest(BirthData):
     end_date: Optional[str] = Field(None, description="Solar arc: YYYY-MM-DD. Default: three years later")
     solar_arc_rate: Optional[str] = Field(None, description="true (default), naibod or degree")
     solar_arc_aspects: Optional[str] = Field(None, description="hard (default) or major")
+    birth_sect: Optional[str] = Field(None, description="Firdaria: day or night, if the time is unknown")
+    firdaria_nodes: Optional[str] = Field(None, description="end (default), after_mars or none")
 
 
 class ChartRequest(NativeRequest):
@@ -396,6 +398,7 @@ TOOL_PRICING = {
     "qimen": "$0.02",
     "profections": "$0.02",
     "solar_arc": "$0.03",
+    "firdaria": "$0.02",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -508,8 +511,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 32,
-        "endpoints": 41,
+        "tools": 33,
+        "endpoints": 42,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -571,7 +574,7 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (40) ───────────────────────────────────────────────────
+# ── Chart endpoints (41) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
 async def generic_chart(request: ChartRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
@@ -749,6 +752,12 @@ async def solar_arc_dates(request: NativeRequest, response: Response):
     return _chart("solar_arc", request, response)
 
 
+@app.post("/chart/firdaria", dependencies=[Depends(get_api_key)])
+async def firdaria_periods(request: NativeRequest, response: Response):
+    """Firdaria periods. Needs the birth time and place, or `birth_sect`: day or night."""
+    return _chart("firdaria", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -893,6 +902,7 @@ async def get_reference(system: str, response: Response):
 INTENT_KEYWORDS = {
     "profections": ["profection", "lord of the year", "프로펙션"],
     "solar_arc": ["solar arc", "솔라 아크"],
+    "firdaria": ["firdaria", "firdar", "피르다리아"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

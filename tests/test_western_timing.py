@@ -328,3 +328,120 @@ def test_solar_arc_across_0_aries_and_on_a_leap_day() -> None:
 def test_solar_arc_errors(fields: dict[str, Any], message: str) -> None:
     with pytest.raises(InputError, match=message):
         _run("solar_arc", NYC, **fields)
+
+
+# ── Firdaria ────────────────────────────────────────────────────────────────
+#: Al-Biruni, Elements of Astrology § 438-439 (Wright): lord and years by day, by night, and the length of a
+#: seventh in years, months, days of 30-day months (hours left out: the table has misprints there).
+BIRUNI = [
+    ("Sun", 10, "Moon", 9),
+    ("Venus", 8, "Saturn", 11),
+    ("Mercury", 13, "Jupiter", 12),
+    ("Moon", 9, "Mars", 7),
+    ("Saturn", 11, "Sun", 10),
+    ("Jupiter", 12, "Venus", 8),
+    ("Mars", 7, "Mercury", 13),
+    ("North Node", 3, "North Node", 3),
+    ("South Node", 2, "South Node", 2),
+]
+BIRUNI_SEVENTHS = {"Sun": (1, 5, 4), "Moon": (1, 3, 12), "Venus": (1, 1, 21), "Saturn": (1, 6, 25),
+                   "Mercury": (1, 10, 8), "Jupiter": (1, 8, 17), "Mars": (1, 0, 0)}  # fmt: skip
+NIGHT = {**NYC, "hour": 23}
+
+
+@pytest.mark.parametrize(("birth", "column"), [(NYC, 0), (NIGHT, 2)])
+def test_firdaria_table_of_al_biruni(birth: dict[str, Any], column: int) -> None:
+    result = _run("firdaria", birth, target_date="2000-01-01")
+    assert result["rules"]["sect"] == ("day", "night")[column // 2]
+    periods = result["periods"]
+    assert [(p["lord"], p["years"]) for p in periods] == [row[column : column + 2] for row in BIRUNI]
+    age = 0
+    for p in periods:
+        assert p["from_age"] == age and p["start"] == f"{1990 + age}-06-15"
+        age = p["to_age"]
+        current = _run("firdaria", birth, target_date=p["start"])["current"]
+        assert current["lord"] == p["lord"]
+        if "Node" in p["lord"]:
+            assert current["sub_period"] is None and "sub_periods" not in current
+            continue
+        subs = current["sub_periods"]
+        years, months, days = BIRUNI_SEVENTHS[p["lord"]]
+        for s in subs:
+            length = (date.fromisoformat(s["end"]) - date.fromisoformat(s["start"])).days
+            assert length == pytest.approx((years + months / 12 + days / 360) * 365.25, abs=2)
+        assert subs[0]["lord"] == p["lord"] and len({s["lord"] for s in subs}) == 7
+        assert subs[0]["start"] == p["start"] and subs[-1]["end"] == p["end"]
+    assert age == 75
+
+
+def test_firdaria_sub_periods_descend() -> None:
+    """Al-Biruni § 395: "the second to it in partnership with the planet next below it and so on"."""
+    subs = _run("firdaria", NYC, target_date="1995-01-01")["current"]["sub_periods"]
+    assert [s["lord"] for s in subs] == ["Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter", "Mars"]
+    subs = _run("firdaria", NYC, target_date="2035-01-01")["current"]["sub_periods"]
+    assert [s["lord"] for s in subs][:3] == ["Saturn", "Jupiter", "Mars"]
+
+
+def test_firdaria_nodes_after_mars() -> None:
+    """In this reading the nodes have the ages 39-44. By day nothing changes."""
+    periods = _run("firdaria", NIGHT, firdaria_nodes="after_mars")["periods"]
+    assert [(p["lord"], p["to_age"]) for p in periods][3:] == [
+        ("Mars", 39), ("North Node", 42), ("South Node", 44), ("Sun", 54), ("Venus", 62), ("Mercury", 75)
+    ]  # fmt: skip
+    assert _run("firdaria", NYC, firdaria_nodes="after_mars")["periods"] == _run("firdaria", NYC)["periods"]
+    without = _run("firdaria", NIGHT, firdaria_nodes="none", target_date="2060-06-15")
+    assert without["cycle"] == 2 and without["current"]["lord"] == "Moon"
+
+
+def test_firdaria_warns_when_the_node_rule_matters() -> None:
+    result = _run("firdaria", NIGHT, target_date="2030-01-01")
+    assert result["current"]["lord"] == "Sun"
+    assert result["other_node_rule"] == {"firdaria_nodes": "after_mars", "current_lords": "North Node"}
+    assert "schools differ" in result["warnings"][0]
+    assert not _run("firdaria", NIGHT, target_date="2020-01-01")["warnings"]
+
+
+def test_firdaria_starts_again_after_75_years() -> None:
+    result = _run("firdaria", NYC, target_date="2066-01-01")
+    assert result["cycle"] == 2 and result["current"]["lord"] == "Sun"
+    assert result["current"]["start"] == "2065-06-15"
+
+
+@pytest.mark.parametrize(
+    ("birth", "sunrise", "sunset"),
+    [
+        # US Naval Observatory, aa.usno.navy.mil/api/rstt/oneday: upper limb, with refraction
+        ({**NYC, "month": 6, "day": 15}, (5, 24), (20, 29)),
+        ({**SYDNEY, "year": 1990}, (5, 54), (19, 24)),
+    ],
+)
+def test_firdaria_at_sunrise_and_sunset(
+    birth: dict[str, Any], sunrise: tuple[int, int], sunset: tuple[int, int]
+) -> None:
+    for (hour, minute), before, after in ((sunrise, "night", "day"), (sunset, "day", "night")):
+        moment = datetime(2000, 1, 1, hour, minute)
+        for shift, expected in ((-20, before), (20, after)):
+            at = moment + timedelta(minutes=shift)
+            result = _run("firdaria", {**birth, "hour": at.hour, "minute": at.minute})
+            assert result["rules"]["sect"] == expected
+        result = _run("firdaria", {**birth, "hour": hour, "minute": minute})
+        assert "close to sunrise or sunset" in result["warnings"][-1]
+        assert result["if_birth_time_is_off"]["birth_sect"] != result["rules"]["sect"]
+
+
+def test_firdaria_needs_only_day_or_night() -> None:
+    birth = _without_time(NYC)
+    with pytest.raises(InputError, match='birth time: the order.*"birth_sect": "day"'):
+        _run("firdaria", birth)
+    result = _run("firdaria", birth, birth_sect="day", target_date="2027-01-01")
+    timed = _run("firdaria", NYC, target_date="2027-01-01")
+    assert result["periods"] == timed["periods"]
+    assert "unknown" in result["current"]["natal_lord"] and "house" in timed["current"]["natal_lord"]
+    against = _run("firdaria", NYC, birth_sect="night")
+    assert against["rules"]["sect"] == "night" and "it was day" in against["warnings"][-1]
+
+
+def test_firdaria_on_a_leap_day() -> None:
+    periods = _run("firdaria", LEAP)["periods"]
+    assert [p["start"] for p in periods[:3]] == ["2000-02-29", "2010-02-28", "2018-02-28"]
+    assert periods[4]["start"] == "2040-02-29" and periods[-1]["end"] == "2075-02-28"

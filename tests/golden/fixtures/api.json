@@ -10699,6 +10699,211 @@
       }
     }
   },
+  "chart_firdaria": {
+    "status": 200,
+    "price": "$0.02",
+    "tool": "firdaria",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "firdaria",
+      "firdaria": {
+        "rules": {
+          "sect": "day",
+          "sect_from": "the Sun above or below the horizon at birth",
+          "nodes": "end",
+          "nodes_are": "after the seven planets, by day and by night",
+          "sub_periods": "seven equal parts, the first of the lord itself, then in descending order of the spheres; the nodes have none",
+          "years": "counted from birthday to birthday"
+        },
+        "target_date": "2026-11-25",
+        "current": {
+          "lord": "Moon",
+          "years": 9,
+          "from_age": 31,
+          "to_age": 40,
+          "start": "2021-06-15",
+          "end": "2030-06-15",
+          "natal_lord": {
+            "sign": "Pisces",
+            "deg": 18.94,
+            "house": 6,
+            "retrograde": false,
+            "dignity": ""
+          },
+          "sub_period": {
+            "lord": "Sun",
+            "start": "2026-08-06",
+            "end": "2027-11-18",
+            "natal_lord": {
+              "sign": "Gemini",
+              "deg": 24.39,
+              "house": 9,
+              "retrograde": false,
+              "dignity": ""
+            }
+          },
+          "sub_periods": [
+            {
+              "lord": "Moon",
+              "start": "2021-06-15",
+              "end": "2022-09-27"
+            },
+            {
+              "lord": "Saturn",
+              "start": "2022-09-27",
+              "end": "2024-01-10"
+            },
+            {
+              "lord": "Jupiter",
+              "start": "2024-01-10",
+              "end": "2025-04-23"
+            },
+            {
+              "lord": "Mars",
+              "start": "2025-04-23",
+              "end": "2026-08-06"
+            },
+            {
+              "lord": "Sun",
+              "start": "2026-08-06",
+              "end": "2027-11-18"
+            },
+            {
+              "lord": "Venus",
+              "start": "2027-11-18",
+              "end": "2029-03-02"
+            },
+            {
+              "lord": "Mercury",
+              "start": "2029-03-02",
+              "end": "2030-06-15"
+            }
+          ]
+        },
+        "next": {
+          "lord": "Saturn",
+          "years": 11,
+          "from_age": 40,
+          "to_age": 51,
+          "start": "2030-06-15",
+          "end": "2041-06-15"
+        },
+        "periods": [
+          {
+            "lord": "Sun",
+            "years": 10,
+            "from_age": 0,
+            "to_age": 10,
+            "start": "1990-06-15",
+            "end": "2000-06-15"
+          },
+          {
+            "lord": "Venus",
+            "years": 8,
+            "from_age": 10,
+            "to_age": 18,
+            "start": "2000-06-15",
+            "end": "2008-06-15"
+          },
+          {
+            "lord": "Mercury",
+            "years": 13,
+            "from_age": 18,
+            "to_age": 31,
+            "start": "2008-06-15",
+            "end": "2021-06-15"
+          },
+          {
+            "lord": "Moon",
+            "years": 9,
+            "from_age": 31,
+            "to_age": 40,
+            "start": "2021-06-15",
+            "end": "2030-06-15"
+          },
+          {
+            "lord": "Saturn",
+            "years": 11,
+            "from_age": 40,
+            "to_age": 51,
+            "start": "2030-06-15",
+            "end": "2041-06-15"
+          },
+          {
+            "lord": "Jupiter",
+            "years": 12,
+            "from_age": 51,
+            "to_age": 63,
+            "start": "2041-06-15",
+            "end": "2053-06-15"
+          },
+          {
+            "lord": "Mars",
+            "years": 7,
+            "from_age": 63,
+            "to_age": 70,
+            "start": "2053-06-15",
+            "end": "2060-06-15"
+          },
+          {
+            "lord": "North Node",
+            "years": 3,
+            "from_age": 70,
+            "to_age": 73,
+            "start": "2060-06-15",
+            "end": "2063-06-15"
+          },
+          {
+            "lord": "South Node",
+            "years": 2,
+            "from_age": 73,
+            "to_age": 75,
+            "start": "2063-06-15",
+            "end": "2065-06-15"
+          }
+        ],
+        "birth_time_margin": {
+          "minutes_earlier": null,
+          "minutes_later": null,
+          "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+        },
+        "warnings": [],
+        "note": "The lord of the period is the background of these years: read its place in the birth chart. Everyone born by day has the same table, and everyone born by night the other: the chart is what is personal."
+      }
+    }
+  },
   "chart_profections_unknown_time": {
     "status": 400,
     "price": null,
@@ -12183,6 +12388,7 @@
         "qimen": "$0.02",
         "profections": "$0.02",
         "solar_arc": "$0.03",
+        "firdaria": "$0.02",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

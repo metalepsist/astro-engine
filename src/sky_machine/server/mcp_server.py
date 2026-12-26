@@ -1058,6 +1058,35 @@ def get_solar_arc(
     )
 
 
+@mcp.tool()
+def get_firdaria(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    birth_sect: str | None = None,
+    target_date: str | None = None,
+    firdaria_nodes: str = "end",
+) -> str:
+    """
+    Firdaria: which planet is in charge of the present years of life, since when and until when, with the
+    sub-periods. For "what kind of period am I in?". Needs the birth time and place, or only birth_sect
+    "day" or "night" if the person knows whether it was light. target_date is YYYY-MM-DD (default: today).
+    firdaria_nodes places the lunar nodes in a night birth: end, after_mars or none. Relay the warnings.
+    """
+    return _native(
+        "firdaria",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        birth_sect=birth_sect,
+        target_date=target_date,
+        firdaria_nodes=firdaria_nodes,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1066,6 +1095,7 @@ _STRICT_TOOLS = (
     "get_retrogrades",
     "get_profections",
     "get_solar_arc",
+    "get_firdaria",
 )
 
 

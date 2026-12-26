@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "firdaria",
+  "firdaria": {
+    "rules": {
+      "sect": "night",
+      "sect_from": "given in birth_sect",
+      "nodes": "after_mars",
+      "nodes_are": "after Mars, which in a night birth is at the age of 39",
+      "sub_periods": "seven equal parts, the first of the lord itself, then in descending order of the spheres; the nodes have none",
+      "years": "counted from birthday to birthday"
+    },
+    "target_date": "2080-06-01",
+    "current": {
+      "lord": "Moon",
+      "years": 9,
+      "from_age": 75,
+      "to_age": 84,
+      "start": "2075-01-01",
+      "end": "2084-01-01",
+      "natal_lord": {
+        "unknown": "the Moon's position needs the birth time"
+      },
+      "sub_period": {
+        "lord": "Sun",
+        "start": "2080-02-22",
+        "end": "2081-06-05",
+        "natal_lord": {
+          "sign": "Capricorn",
+          "deg": 9.99,
+          "retrograde": false,
+          "dignity": ""
+        }
+      },
+      "sub_periods": [
+        {
+          "lord": "Moon",
+          "start": "2075-01-01",
+          "end": "2076-04-14"
+        },
+        {
+          "lord": "Saturn",
+          "start": "2076-04-14",
+          "end": "2077-07-28"
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2077-07-28",
+          "end": "2078-11-09"
+        },
+        {
+          "lord": "Mars",
+          "start": "2078-11-09",
+          "end": "2080-02-22"
+        },
+        {
+          "lord": "Sun",
+          "start": "2080-02-22",
+          "end": "2081-06-05"
+        },
+        {
+          "lord": "Venus",
+          "start": "2081-06-05",
+          "end": "2082-09-18"
+        },
+        {
+          "lord": "Mercury",
+          "start": "2082-09-18",
+          "end": "2084-01-01"
+        }
+      ]
+    },
+    "next": {
+      "lord": "Saturn",
+      "years": 11,
+      "from_age": 84,
+      "to_age": 95,
+      "start": "2084-01-01",
+      "end": "2095-01-01"
+    },
+    "periods": [
+      {
+        "lord": "Moon",
+        "years": 9,
+        "from_age": 75,
+        "to_age": 84,
+        "start": "2075-01-01",
+        "end": "2084-01-01"
+      },
+      {
+        "lord": "Saturn",
+        "years": 11,
+        "from_age": 84,
+        "to_age": 95,
+        "start": "2084-01-01",
+        "end": "2095-01-01"
+      },
+      {
+        "lord": "Jupiter",
+        "years": 12,
+        "from_age": 95,
+        "to_age": 107,
+        "start": "2095-01-01",
+        "end": "2107-01-01"
+      },
+      {
+        "lord": "Mars",
+        "years": 7,
+        "from_age": 107,
+        "to_age": 114,
+        "start": "2107-01-01",
+        "end": "2114-01-01"
+      },
+      {
+        "lord": "North Node",
+        "years": 3,
+        "from_age": 114,
+        "to_age": 117,
+        "start": "2114-01-01",
+        "end": "2117-01-01"
+      },
+      {
+        "lord": "South Node",
+        "years": 2,
+        "from_age": 117,
+        "to_age": 119,
+        "start": "2117-01-01",
+        "end": "2119-01-01"
+      },
+      {
+        "lord": "Sun",
+        "years": 10,
+        "from_age": 119,
+        "to_age": 129,
+        "start": "2119-01-01",
+        "end": "2129-01-01"
+      },
+      {
+        "lord": "Venus",
+        "years": 8,
+        "from_age": 129,
+        "to_age": 137,
+        "start": "2129-01-01",
+        "end": "2137-01-01"
+      },
+      {
+        "lord": "Mercury",
+        "years": 13,
+        "from_age": 137,
+        "to_age": 150,
+        "start": "2137-01-01",
+        "end": "2150-01-01"
+      }
+    ],
+    "cycle": 2,
+    "other_node_rule": {
+      "firdaria_nodes": "end",
+      "current_lords": "Moon / Sun"
+    },
+    "warnings": [
+      "without a birth time, houses are not given; the dates themselves do not need it"
+    ],
+    "note": "The lord of the period is the background of these years: read its place in the birth chart. Everyone born by day has the same table, and everyone born by night the other: the chart is what is personal."
+  }
+}
