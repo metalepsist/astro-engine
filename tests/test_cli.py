@@ -55,7 +55,7 @@ def test_example_file_matches_fixture() -> None:
     "cmd",
     [
         [sys.executable, "-m", "sky_machine"],
-        [sys.executable, str(ROOT / "astrology" / "scripts" / "sky_machine.py")],
+        [sys.executable, str(ROOT / "sky-machine" / "scripts" / "sky_machine.py")],
     ],
     ids=["python -m sky_machine", "skill script"],
 )

@@ -61,7 +61,7 @@ src/sky_machine/             engine package (standard library only)
     ├── mcp_server.py        MCP server (27 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
     └── common.py            references, profiles and geocoding shared by both servers
-astrology/                   Claude skill bundle (SKILL.md, consultation rules)
+sky-machine/                 Claude skill bundle (SKILL.md, consultation rules)
 ├── SKILL.md, README.md, assets/
 ├── references -> ../src/sky_machine/references
 └── scripts/sky_machine.py   thin wrapper so the commands in SKILL.md work as written
@@ -91,6 +91,15 @@ pip install -e .              # engine + sky-machine command (no dependencies)
 pip install -e ".[mcp]"       # + MCP server
 pip install -e ".[api]"       # + REST server
 ```
+
+To use it as a Claude Code skill, link the skill folder from your clone, then call it with `/sky-machine`.
+
+```sh
+mkdir -p ~/.claude/skills
+ln -s "$(pwd)/sky-machine" ~/.claude/skills/sky-machine
+```
+
+If you installed the skill under its old name, `astrology`, remove `~/.claude/skills/astrology` and link it again as above.
 
 ## Command line
 
@@ -145,7 +154,7 @@ The output is JSON. These are the input fields:
 | `qimen` | | Qimen Dunjia hour chart for the given moment: chart number, chief star and gate, eight palaces, patterns. Needs the time |
 | `event` | `subject`, `kind`, `place` | Chart for the moment something began, such as a company founding or an event |
 
-For the interpretation rules, see [astrology/SKILL.md](astrology/SKILL.md) and `src/sky_machine/references/`.
+For the interpretation rules, see [sky-machine/SKILL.md](sky-machine/SKILL.md) and `src/sky_machine/references/`.
 
 ### Tibetan elemental astrology
 

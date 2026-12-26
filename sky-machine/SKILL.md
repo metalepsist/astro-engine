@@ -1,5 +1,5 @@
 ---
-name: astrology
+name: sky-machine
 description: >-
   Trustworthy multi-tradition astrology. Casts mathematically real charts
   (Western tropical, Vedic/Jyotish sidereal, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu,
@@ -34,7 +34,7 @@ allowed-tools: Bash(python3 *)
 argument-hint: "[birth details, or a question like 'am I compatible with…']"
 metadata:
   author: getbamboo
-  version: "3.0.1"
+  version: "4.0.0"
   category: divination
 ---
 

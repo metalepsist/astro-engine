@@ -35,7 +35,7 @@ To recompute: run `scripts/sky_machine.py` with the birth data above.
 
 ## MEMORY.md pointer line
 ```
-- [Astrology profile — <name>](astro-profile-<person-kebab>.md) — <Sun>/<Moon>/<Rising>, DM <pinyin>; recompute via astrology skill
+- [Astrology profile — <name>](astro-profile-<person-kebab>.md) — <Sun>/<Moon>/<Rising>, DM <pinyin>; recompute via sky-machine skill
 ```
 
 ## Why cache the anchors

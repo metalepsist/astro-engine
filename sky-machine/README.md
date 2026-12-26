@@ -1,4 +1,4 @@
-# astrology: Claude skill bundle
+# sky-machine: Claude skill bundle
 
 This folder is the part of the project an agent reads. [SKILL.md](SKILL.md) tells the
 agent how to gather birth data, run the engine and base its reading on the
@@ -7,7 +7,7 @@ rulesets. The engine itself is the `sky_machine` package
 for layout, install, CLI, MCP and REST usage.
 
 ```
-astrology/
+sky-machine/
 ├── SKILL.md                  # orchestration + trust discipline
 ├── assets/profile-template.md
 ├── references -> ../src/sky_machine/references   # interpretation rulesets (shipped in the package)
