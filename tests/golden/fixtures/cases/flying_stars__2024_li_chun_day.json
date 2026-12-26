@@ -22,6 +22,7 @@
   },
   "time_info": {
     "time_known": true,
+    "note": "no hour given \u2014 noon was assumed; if the birth time is unknown, pass time_known: false, otherwise the ascendant and houses are arbitrary",
     "tz_used": "Asia/Seoul",
     "utc_offset_applied": 9.0
   },

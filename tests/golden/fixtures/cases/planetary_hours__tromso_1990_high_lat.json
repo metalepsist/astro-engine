@@ -35,156 +35,187 @@
   "mode": "planetary_hours",
   "planetary_hours": {
     "date_utc": "1990-06-21",
-    "weekday_ruler": "Sun",
-    "sunrise_approx_utc": "00:00",
+    "planetary_day": "1990-06-21",
+    "weekday_ruler": "Jupiter",
+    "sunrise_approx_utc": "22:45",
+    "sunset_approx_utc": "22:45",
     "day_length": "24h 0m",
     "night_length": "0h 0m",
+    "current_hour": {
+      "hour": 6,
+      "ruler": "Moon"
+    },
     "hours": [
       {
         "hour": 1,
-        "ruler": "Sun",
+        "ruler": "Jupiter",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-20 22:45"
       },
       {
         "hour": 2,
-        "ruler": "Venus",
+        "ruler": "Mars",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 00:45"
       },
       {
         "hour": 3,
-        "ruler": "Mercury",
+        "ruler": "Sun",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 02:45"
       },
       {
         "hour": 4,
-        "ruler": "Moon",
+        "ruler": "Venus",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 04:45"
       },
       {
         "hour": 5,
-        "ruler": "Saturn",
+        "ruler": "Mercury",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 06:45"
       },
       {
         "hour": 6,
-        "ruler": "Jupiter",
+        "ruler": "Moon",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 08:45"
       },
       {
         "hour": 7,
-        "ruler": "Mars",
+        "ruler": "Saturn",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 10:45"
       },
       {
         "hour": 8,
-        "ruler": "Sun",
+        "ruler": "Jupiter",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 12:45"
       },
       {
         "hour": 9,
-        "ruler": "Venus",
+        "ruler": "Mars",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 14:45"
       },
       {
         "hour": 10,
-        "ruler": "Mercury",
+        "ruler": "Sun",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 16:45"
       },
       {
         "hour": 11,
-        "ruler": "Moon",
+        "ruler": "Venus",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 18:45"
       },
       {
         "hour": 12,
-        "ruler": "Saturn",
+        "ruler": "Mercury",
         "is_daytime": true,
-        "approx_duration_min": 120
+        "approx_duration_min": 120,
+        "start_utc": "1990-06-21 20:45"
       },
       {
         "hour": 13,
-        "ruler": "Jupiter",
+        "ruler": "Moon",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 14,
-        "ruler": "Mars",
+        "ruler": "Saturn",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 15,
-        "ruler": "Sun",
+        "ruler": "Jupiter",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 16,
-        "ruler": "Venus",
+        "ruler": "Mars",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 17,
-        "ruler": "Mercury",
+        "ruler": "Sun",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 18,
-        "ruler": "Moon",
+        "ruler": "Venus",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 19,
-        "ruler": "Saturn",
+        "ruler": "Mercury",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 20,
-        "ruler": "Jupiter",
+        "ruler": "Moon",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 21,
-        "ruler": "Mars",
+        "ruler": "Saturn",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 22,
-        "ruler": "Sun",
+        "ruler": "Jupiter",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 23,
-        "ruler": "Venus",
+        "ruler": "Mars",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       },
       {
         "hour": 24,
-        "ruler": "Mercury",
+        "ruler": "Sun",
         "is_daytime": false,
-        "approx_duration_min": 0
+        "approx_duration_min": 0,
+        "start_utc": "1990-06-21 22:45"
       }
     ],
-    "note": "Planetary hours follow the Chaldean sequence. Day hours run sunrise-to-sunset, night hours sunset-to-sunrise. The hour ruler colors the energy of actions taken in that hour."
+    "note": "Planetary hours follow the Chaldean sequence. Day hours run sunrise-to-sunset, night hours sunset-to-sunrise. The hour ruler colors the energy of actions taken in that hour.",
+    "warning": "the Sun does not rise or set here on this date, so planetary hours are not defined; the times are only nominal"
   }
 }

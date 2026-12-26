@@ -28,12 +28,10 @@ def detect_aspect_patterns(lons: dict[str, float], ayan: float = 0.0) -> list[di
     aspects_list = compute_aspects(lons, ayan, bodies)
     patterns: list[dict[str, Any]] = []
 
-    def has_aspect(a: str, b: str, asp_type: str | None = None) -> dict[str, Any] | None:
-        for asp in aspects_list:
-            if (asp["a"] == a and asp["b"] == b) or (asp["a"] == b and asp["b"] == a):
-                if asp_type is None or asp["aspect"] == asp_type:
-                    return asp
-        return None
+    by_pair = {(frozenset((asp["a"], asp["b"])), asp["aspect"]): asp for asp in aspects_list}
+
+    def has_aspect(a: str, b: str, asp_type: str) -> dict[str, Any] | None:
+        return by_pair.get((frozenset((a, b)), asp_type))
 
     def tightness(avg_orb: float, max_orb: float = 8.0) -> int:
         return max(0, min(100, round(100 * (1 - avg_orb / max_orb))))
@@ -140,7 +138,7 @@ def detect_aspect_patterns(lons: dict[str, float], ayan: float = 0.0) -> list[di
                             continue
                         ex_sq1 = has_aspect(extra, bodies[i], "square")
                         ex_sq2 = has_aspect(extra, bodies[j], "square")
-                        if ex_sq1 and ex_sq2:
+                        if ex_sq1 and ex_sq2 and has_aspect(extra, bodies[k], "opposition"):
                             avg2 = (opp["orb"] + sq1["orb"] + sq2["orb"] + ex_sq1["orb"] + ex_sq2["orb"]) / 5
                             patterns.append(
                                 {
@@ -174,7 +172,7 @@ def detect_aspect_patterns(lons: dict[str, float], ayan: float = 0.0) -> list[di
                     )
 
     for i in range(len(bodies)):
-        for j in range(i + 1, len(bodies)):
+        for j in [*range(i + 1, len(bodies)), *range(i)]:
             q1 = has_aspect(bodies[i], bodies[j], "quincunx")
             if not q1:
                 continue
@@ -199,7 +197,6 @@ def detect_aspect_patterns(lons: dict[str, float], ayan: float = 0.0) -> list[di
                             ),
                         }
                     )
-                    break
 
     for s_idx in range(12):
         sign_start = s_idx * 30
@@ -240,20 +237,18 @@ def detect_aspect_patterns(lons: dict[str, float], ayan: float = 0.0) -> list[di
                     opp2 = has_aspect(bodies[k], bodies[m_idx], "opposition")
                     if not opp2:
                         continue
-                    sext1a = has_aspect(bodies[i], bodies[k], "sextile")
-                    sext1b = has_aspect(bodies[j], bodies[m_idx], "sextile")
-                    sext2a = has_aspect(bodies[i], bodies[m_idx], "sextile")
-                    sext2b = has_aspect(bodies[j], bodies[k], "sextile")
-                    tr1a = has_aspect(bodies[i], bodies[k], "trine")
-                    tr1b = has_aspect(bodies[j], bodies[m_idx], "trine")
-                    tr2a = has_aspect(bodies[i], bodies[m_idx], "trine")
-                    tr2b = has_aspect(bodies[j], bodies[k], "trine")
-                    if (sext1a and tr1b and sext2b and tr2a) or (sext2a and tr2b and sext1b and tr1a):
-                        avg = (opp1["orb"] + opp2["orb"]) / 2
-                        if sext1a:
-                            avg = (avg + sext1a["orb"]) / 2
-                        if tr1b:
-                            avg = (avg + tr1b["orb"]) / 2
+                    ik, jm = (bodies[i], bodies[k]), (bodies[j], bodies[m_idx])
+                    im, jk = (bodies[i], bodies[m_idx]), (bodies[j], bodies[k])
+                    # facing sides of the rectangle: one pair of sextiles, one of trines
+                    sides = [
+                        [has_aspect(*pair, "sextile") for pair in short]
+                        + [has_aspect(*pair, "trine") for pair in long]
+                        for short, long in (((ik, jm), (im, jk)), ((im, jk), (ik, jm)))
+                    ]
+                    found = next((asps for asps in sides if all(asps)), None)
+                    if found:
+                        orbs = [asp["orb"] for asp in (opp1, opp2, *found) if asp]
+                        avg = sum(orbs) / len(orbs)
                         patterns.append(
                             {
                                 "kind": "MYSTIC_RECTANGLE",

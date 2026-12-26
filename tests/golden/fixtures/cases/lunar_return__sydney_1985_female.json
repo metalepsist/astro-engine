@@ -48,23 +48,23 @@
       },
       "ascendant": {
         "sign": "Gemini",
-        "deg_in_sign": 4.313,
-        "abs_lon": 64.313
+        "deg_in_sign": 4.317,
+        "abs_lon": 64.317
       },
       "midheaven": {
         "sign": "Pisces",
-        "deg_in_sign": 16.165,
-        "abs_lon": 346.165
+        "deg_in_sign": 16.17,
+        "abs_lon": 346.17
       },
       "descendant": {
         "sign": "Sagittarius",
-        "deg_in_sign": 4.31,
-        "abs_lon": 244.313
+        "deg_in_sign": 4.32,
+        "abs_lon": 244.317
       },
       "imum_coeli": {
         "sign": "Virgo",
-        "deg_in_sign": 16.16,
-        "abs_lon": 166.165
+        "deg_in_sign": 16.17,
+        "abs_lon": 166.17
       },
       "chart_ruler": "Mercury",
       "planets": {

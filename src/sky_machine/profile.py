@@ -4,14 +4,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from . import clock
-from .angles import norm360
 from .bazi.chart import bazi_chart
-from .ephemeris import ascendant_mc, body_longitudes, julian_day
+from .ephemeris import ascendant_mc, body_longitudes, is_day_chart, julian_day
 from .fengshui.bazhai import bazhai_chart
 from .fengshui.common import Facing, Moment
 from .fengshui.flying_stars import flying_star_chart
@@ -68,6 +67,7 @@ _INPUT_ECHO = (
 )
 
 
+#: Measured against JPL Horizons, see tests/test_ephemeris.py.
 _PRECISION_NOTE = (
     "largest error against JPL Horizons, 1900-2100: Moon 0.1°, Chiron 0.8°, Sun and other planets 0.06°; "
     "a sign, house or nakshatra can differ within that distance of its edge"
@@ -208,13 +208,15 @@ def _mode_astrocartography(b: _Birth, result: dict[str, Any]) -> None:
 
 def _mode_horary(b: _Birth, result: dict[str, Any]) -> None:
     qtime = b.data.get("question_time")
-    qdt = parse_datetime("question_time", qtime, with_time=True) if qtime else clock.now()
-    qdt_utc = qdt
-    if b.data.get("tz"):
+    qdt_utc = parse_datetime("question_time", qtime, with_time=True) if qtime else clock.now()
+    if qtime and b.data.get("tz"):  # the current time is UTC already
         try:
-            qdt_utc = qdt.replace(tzinfo=ZoneInfo(b.data["tz"])).astimezone(timezone.utc).replace(tzinfo=None)
+            local = qdt_utc.replace(tzinfo=ZoneInfo(b.data["tz"]))
+            qdt_utc = local.astimezone(timezone.utc).replace(tzinfo=None)
         except Exception:
             pass  # unknown zone: treat the question time as UTC
+    elif qtime and b.data.get("utc_offset") is not None:
+        qdt_utc -= timedelta(hours=b.data["utc_offset"])
     result["horary"] = horary(qdt_utc, b.lat, b.lng, b.data.get("question", ""))
 
 
@@ -223,7 +225,8 @@ def _mode_event(b: _Birth, result: dict[str, Any]) -> None:
 
 
 def _mode_solar_return(b: _Birth, result: dict[str, Any]) -> None:
-    result["solar_return"] = solar_return(b.jd, b.data.get("target_year", b.local.year + 1), b.lat, b.lng)
+    year = b.data.get("target_year", b.local.year + 1)
+    result["solar_return"] = solar_return(b.jd, year, b.lat, b.lng, b.local.year)
     result["natal_sun_sign"] = sign_of(body_longitudes(b.jd)[0]["Sun"])[0]
 
 
@@ -347,7 +350,7 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
     """Charts per ``systems`` plus every auto-included extra.
 
     The extras are best effort: if one raises, it and the extras after it in
-    the same group are silently left out.
+    the same group are left out and ``extras_errors`` says why.
     """
     result["charts"] = _systems_charts(b.data, b.jd, b.lat, b.lng, b.time_known, b.local)
     result["life_phase"] = life_phase(b.local)
@@ -357,7 +360,7 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
             lons, _, _ = body_longitudes(b.jd)
             asc_lon, _ = ascendant_mc(b.jd, b.lat, b.lng)
             sun_lon = lons["Sun"]
-            is_day = 90 <= norm360(asc_lon - sun_lon) <= 270
+            is_day = is_day_chart(sun_lon, asc_lon)
             result["special_points"] = {
                 "part_of_fortune": part_of_fortune(sun_lon, lons["Moon"], asc_lon, is_day),
                 "vertex": vertex(b.jd, b.lat, b.lng),
@@ -366,10 +369,10 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
             }
             result["arabic_parts"] = compute_arabic_parts(lons, asc_lon, is_day)
             result["aspect_patterns"] = detect_aspect_patterns(lons)
-            result["fixed_star_conjunctions"] = fixed_star_conjunctions(lons)
+            result["fixed_star_conjunctions"] = fixed_star_conjunctions(lons, jd=b.jd)
             result["equal_houses"] = equal_houses(asc_lon)
-        except Exception:
-            pass
+        except Exception as e:
+            result.setdefault("extras_errors", {})["western"] = repr(e)
 
     if "vedic" in b.systems:
         try:
@@ -377,8 +380,8 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
             result["navamsa"] = navamsa_chart(b.jd, b.lat, b.lng, b.time_known)
             result["mangal_dosha"] = mangal_dosha(b.jd, b.lat, b.lng, b.time_known)
             result["kaalsarpa_dosha"] = kaalsarpa_dosha(b.jd, b.lat, b.lng, b.time_known)
-        except Exception:
-            pass
+        except Exception as e:
+            result.setdefault("extras_errors", {})["vedic"] = repr(e)
 
 
 MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
@@ -429,6 +432,8 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
         lng = data.get("lng", 0.0)
         b = _Birth(data, jd, lat, lng, tinfo.get("time_known", True), local_datetime(data))
         lons, _, backend = body_longitudes(jd)
+        # without a birth time the ascendant could be any sign
+        ascendant = sign_of(ascendant_mc(jd, lat, lng)[0])[0] if b.time_known else None
         result: dict[str, Any] = {
             "_meta": {
                 "engine_backend": backend,
@@ -445,7 +450,7 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
                 "big_three": {
                     "sun": sign_of(lons["Sun"])[0],
                     "moon": sign_of(lons["Moon"])[0],
-                    "ascendant": sign_of(ascendant_mc(jd, lat, lng)[0])[0],
+                    "ascendant": ascendant,
                 }
             },
             "mode": mode,

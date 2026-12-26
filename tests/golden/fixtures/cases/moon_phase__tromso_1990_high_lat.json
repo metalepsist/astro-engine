@@ -43,5 +43,26 @@
     "cycle_meaning": "surrender, rest, reflection, preparation for renewal",
     "note": "The Moon is in Waning Crescent phase at 2.8% illumination in Gemini. surrender, rest, reflection, preparation for renewal."
   },
-  "upcoming_moon_phases": []
+  "upcoming_moon_phases": [
+    {
+      "phase": "New Moon",
+      "date_utc": "1990-06-22 18:56",
+      "julian_day": 2448065.2889
+    },
+    {
+      "phase": "First Quarter",
+      "date_utc": "1990-06-29 22:12",
+      "julian_day": 2448072.4251
+    },
+    {
+      "phase": "Full Moon",
+      "date_utc": "1990-07-08 01:25",
+      "julian_day": 2448080.5592
+    },
+    {
+      "phase": "Last Quarter",
+      "date_utc": "1990-07-15 11:09",
+      "julian_day": 2448087.9647
+    }
+  ]
 }

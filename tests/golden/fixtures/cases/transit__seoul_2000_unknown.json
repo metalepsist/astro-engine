@@ -30,7 +30,7 @@
     "big_three": {
       "sun": "Capricorn",
       "moon": "Scorpio",
-      "ascendant": "Aries"
+      "ascendant": null
     }
   },
   "mode": "transit",
@@ -272,8 +272,8 @@
     ],
     "sade_sati": {
       "active": false,
-      "saturn_sign": "Aries",
-      "moon_sign": "Scorpio"
+      "saturn_sign": "Pisces",
+      "moon_sign": "Libra"
     }
   },
   "life_phase": {

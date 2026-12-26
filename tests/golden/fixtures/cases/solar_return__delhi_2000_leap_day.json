@@ -36,8 +36,8 @@
   "solar_return": {
     "system": "Solar Return (Western Tropical)",
     "target_year": 2026,
-    "return_moment_utc": "2026-02-28 10:05",
-    "julian_day": 2461099.92082,
+    "return_moment_utc": "2026-02-28 10:06",
+    "julian_day": 2461099.92104,
     "natal_sun_lon": 339.832,
     "return_sun_lon": 339.832,
     "precision": "~1 arcmin",
@@ -50,23 +50,23 @@
       },
       "ascendant": {
         "sign": "Leo",
-        "deg_in_sign": 5.369,
-        "abs_lon": 125.369
+        "deg_in_sign": 5.436,
+        "abs_lon": 125.436
       },
       "midheaven": {
         "sign": "Aries",
-        "deg_in_sign": 28.991,
-        "abs_lon": 28.991
+        "deg_in_sign": 29.074,
+        "abs_lon": 29.074
       },
       "descendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 5.37,
-        "abs_lon": 305.369
+        "deg_in_sign": 5.44,
+        "abs_lon": 305.436
       },
       "imum_coeli": {
         "sign": "Libra",
-        "deg_in_sign": 28.99,
-        "abs_lon": 208.991
+        "deg_in_sign": 29.07,
+        "abs_lon": 209.074
       },
       "chart_ruler": "Sun",
       "planets": {
@@ -81,8 +81,8 @@
         },
         "Moon": {
           "sign": "Leo",
-          "deg_in_sign": 1.003,
-          "abs_lon": 121.003,
+          "deg_in_sign": 1.006,
+          "abs_lon": 121.006,
           "house": 1,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",

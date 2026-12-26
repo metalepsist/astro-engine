@@ -48,23 +48,23 @@
       },
       "ascendant": {
         "sign": "Leo",
-        "deg_in_sign": 8.919,
-        "abs_lon": 128.919
+        "deg_in_sign": 8.93,
+        "abs_lon": 128.93
       },
       "midheaven": {
         "sign": "Pisces",
-        "deg_in_sign": 8.392,
-        "abs_lon": 338.392
+        "deg_in_sign": 8.423,
+        "abs_lon": 338.423
       },
       "descendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 8.92,
-        "abs_lon": 308.919
+        "deg_in_sign": 8.93,
+        "abs_lon": 308.93
       },
       "imum_coeli": {
         "sign": "Virgo",
-        "deg_in_sign": 8.39,
-        "abs_lon": 158.392
+        "deg_in_sign": 8.42,
+        "abs_lon": 158.423
       },
       "chart_ruler": "Sun",
       "planets": {
@@ -79,8 +79,8 @@
         },
         "Moon": {
           "sign": "Gemini",
-          "deg_in_sign": 10.518,
-          "abs_lon": 70.518,
+          "deg_in_sign": 10.519,
+          "abs_lon": 70.519,
           "house": 11,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -334,8 +334,8 @@
           "a": "Moon",
           "b": "Saturn",
           "aspect": "sextile",
-          "orb": 2.46,
-          "exact_sep": 62.46,
+          "orb": 2.47,
+          "exact_sep": 62.47,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },

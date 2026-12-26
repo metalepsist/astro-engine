@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..angles import atan2d, cosd, norm180, norm360, sind, tand
+from ..angles import atan2d, cosd, norm180, norm360, sind
 from ..ephemeris import (
     best_longitudes,
     body_longitudes,
@@ -16,6 +16,7 @@ from ..zodiac import sign_of
 from .data import ARABIC_PARTS, FIXED_STARS
 
 SYNODIC_MONTH = 29.53059
+_PRECESSION_PER_DAY = 50.29 / 3600 / 365.25  # degrees
 
 # (upper elongation bound, phase name), in order
 _PHASES = [
@@ -73,10 +74,14 @@ def vertex(jd: float, lat: float, lng: float) -> dict[str, Any]:
     """The Vertex: western intersection of the prime vertical and the ecliptic."""
     eps = obliquity(jd - 2451543.5)
     ramc = norm360(gmst_deg(jd) + lng)
-    # arctan(-cos RAMC / (sin ε · tan φ + cos ε · sin RAMC))
-    num = -cosd(ramc)
-    den = sind(eps) * tand(lat) + cosd(eps) * sind(ramc)
+    # tan λ = -cos RAMC / (cos ε · sin RAMC - sin ε · cot φ), multiplied through by sin φ
+    num = -cosd(ramc) * sind(lat)
+    den = cosd(eps) * sind(ramc) * sind(lat) - sind(eps) * cosd(lat)
     v_lon = norm360(atan2d(num, den))
+    # of the two opposite points, the one west of the meridian
+    right_ascension = atan2d(sind(v_lon) * cosd(eps), cosd(v_lon))
+    if sind(ramc - right_ascension) < 0:
+        v_lon = norm360(v_lon + 180)
     sign, _, deg = sign_of(v_lon)
     return {
         "longitude": round(v_lon, 3),
@@ -91,8 +96,9 @@ def vertex(jd: float, lat: float, lng: float) -> dict[str, Any]:
 
 def black_moon_lilith(jd: float) -> dict[str, Any]:
     """Mean Black Moon Lilith (lunar apogee, ~8.85-year cycle)."""
+    # Meeus, Astronomical Algorithms, ch. 50: mean longitude of the lunar perigee, plus 180°
     T = (jd - 2451545.0) / 36525.0
-    lilith_lon = norm360(119.0524 + 406.6057 * T + 0.0107 * T * T)
+    lilith_lon = norm360(83.3532465 + 4069.0137287 * T - 0.0103200 * T * T + 180)
     sign, _, deg = sign_of(lilith_lon)
     return {
         "longitude": round(lilith_lon, 3),
@@ -137,14 +143,20 @@ def compute_arabic_parts(
     return results
 
 
-def fixed_star_conjunctions(lons: dict[str, float], max_orb: float = 2.0) -> list[dict[str, Any]]:
-    """Planets within ``max_orb`` degrees of one of the 23 fixed stars, tightest first."""
+def fixed_star_conjunctions(
+    lons: dict[str, float], max_orb: float = 2.0, jd: float | None = None
+) -> list[dict[str, Any]]:
+    """Planets within ``max_orb`` degrees of one of the 23 fixed stars, tightest first.
+
+    ``jd`` moves the stars by precession to the date of the chart; without it they stand at J2000.
+    """
     results: list[dict[str, Any]] = []
+    moved = 0.0 if jd is None else (jd - 2451545.0) * _PRECESSION_PER_DAY
     for star, data in FIXED_STARS.items():
         for planet, p_lon in lons.items():
             if planet in ("North Node", "South Node", "Chiron"):
                 continue
-            diff = abs(norm180(data["lon"] - p_lon))
+            diff = abs(norm180(data["lon"] + moved - p_lon))
             if diff <= max_orb:
                 results.append(
                     {
@@ -186,30 +198,28 @@ def moon_phase(jd: float) -> dict[str, Any]:
 
 
 def upcoming_moon_phases(jd: float, count: int = 4) -> list[dict[str, Any]]:
-    """Coarse scan (7-day steps) for the next ``count`` quarter phases after ``jd``.
+    """The next ``count`` new moons, quarters and full moons after ``jd``, in order."""
 
-    A phase is reported when a sample lands within 0.5° of it, so some cycles
-    are skipped; each phase name appears at most once.
-    """
+    def elongation(at: float) -> float:
+        lons = best_longitudes(at)
+        return norm360(lons["Moon"] - lons["Sun"])
+
     results: list[dict[str, Any]] = []
-    current_jd = jd
-    for _ in range(count * 3):
-        if len(results) >= count:
-            break
-        lons = best_longitudes(current_jd)
-        elong = norm360(lons["Moon"] - lons["Sun"])
-        for target, name in _MAJOR_PHASES.items():
-            diff = norm360(target - elong)
-            if diff < 0.5 or diff > 359.5:
-                if not any(r["phase"] == name for r in results):
-                    results.append(
-                        {
-                            "phase": name,
-                            "date_utc": jd_to_datetime(current_jd).strftime("%Y-%m-%d %H:%M"),
-                            "julian_day": round(current_jd, 4),
-                        }
-                    )
-                    break
-        current_jd += 7.0
-    results.sort(key=lambda x: x["julian_day"])
-    return results[:count]
+    quarter = int(elongation(jd) // 90) + 1
+    at = jd
+    for step in range(count):
+        target = (quarter + step) % 4 * 90.0
+        at += norm360(target - elongation(at)) * SYNODIC_MONTH / 360
+        for _ in range(20):  # the Moon's speed varies by 15%, so this settles quickly
+            error = norm180(target - elongation(at))
+            at += error * SYNODIC_MONTH / 360
+            if abs(error) < 1e-5:
+                break
+        results.append(
+            {
+                "phase": _MAJOR_PHASES[target],
+                "date_utc": jd_to_datetime(at).strftime("%Y-%m-%d %H:%M"),
+                "julian_day": round(at, 4),
+            }
+        )
+    return results

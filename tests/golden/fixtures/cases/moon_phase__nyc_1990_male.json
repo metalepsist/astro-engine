@@ -45,9 +45,24 @@
   },
   "upcoming_moon_phases": [
     {
+      "phase": "Last Quarter",
+      "date_utc": "1990-06-16 04:53",
+      "julian_day": 2448058.7036
+    },
+    {
       "phase": "New Moon",
-      "date_utc": "1990-06-22 18:30",
-      "julian_day": 2448065.2708
+      "date_utc": "1990-06-22 18:56",
+      "julian_day": 2448065.2889
+    },
+    {
+      "phase": "First Quarter",
+      "date_utc": "1990-06-29 22:12",
+      "julian_day": 2448072.4251
+    },
+    {
+      "phase": "Full Moon",
+      "date_utc": "1990-07-08 01:25",
+      "julian_day": 2448080.5592
     }
   ]
 }

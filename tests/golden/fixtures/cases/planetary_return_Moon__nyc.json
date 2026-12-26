@@ -37,7 +37,7 @@
     "system": "Planetary Return (Moon)",
     "planet": "Moon",
     "target_year": 2027,
-    "return_moment_utc": "2027-01-12 23:59",
+    "return_moment_utc": "2027-01-12 23:58",
     "natal_longitude": 348.949,
     "orbital_period_years": 0.0748,
     "chart": {
@@ -49,23 +49,23 @@
       },
       "ascendant": {
         "sign": "Leo",
-        "deg_in_sign": 19.016,
-        "abs_lon": 139.016
+        "deg_in_sign": 19.001,
+        "abs_lon": 139.001
       },
       "midheaven": {
         "sign": "Taurus",
-        "deg_in_sign": 10.411,
-        "abs_lon": 40.411
+        "deg_in_sign": 10.391,
+        "abs_lon": 40.391
       },
       "descendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 19.02,
-        "abs_lon": 319.016
+        "deg_in_sign": 19.0,
+        "abs_lon": 319.001
       },
       "imum_coeli": {
         "sign": "Scorpio",
-        "deg_in_sign": 10.41,
-        "abs_lon": 220.411
+        "deg_in_sign": 10.39,
+        "abs_lon": 220.391
       },
       "chart_ruler": "Sun",
       "planets": {
@@ -80,8 +80,8 @@
         },
         "Moon": {
           "sign": "Pisces",
-          "deg_in_sign": 18.95,
-          "abs_lon": 348.95,
+          "deg_in_sign": 18.949,
+          "abs_lon": 348.949,
           "house": 8,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",

@@ -49,30 +49,30 @@
       },
       "ascendant": {
         "sign": "Capricorn",
-        "deg_in_sign": 21.678,
-        "abs_lon": 291.678
+        "deg_in_sign": 21.872,
+        "abs_lon": 291.872
       },
       "midheaven": {
         "sign": "Scorpio",
-        "deg_in_sign": 15.905,
-        "abs_lon": 225.905
+        "deg_in_sign": 16.079,
+        "abs_lon": 226.079
       },
       "descendant": {
         "sign": "Cancer",
-        "deg_in_sign": 21.68,
-        "abs_lon": 111.678
+        "deg_in_sign": 21.87,
+        "abs_lon": 111.872
       },
       "imum_coeli": {
         "sign": "Taurus",
-        "deg_in_sign": 15.9,
-        "abs_lon": 45.905
+        "deg_in_sign": 16.08,
+        "abs_lon": 46.079
       },
       "chart_ruler": "Saturn",
       "planets": {
         "Sun": {
           "sign": "Aries",
-          "deg_in_sign": 14.055,
-          "abs_lon": 14.055,
+          "deg_in_sign": 14.056,
+          "abs_lon": 14.056,
           "house": 4,
           "retrograde": false,
           "archetype": "identity, ego, vitality, the father, conscious will",
@@ -80,8 +80,8 @@
         },
         "Moon": {
           "sign": "Cancer",
-          "deg_in_sign": 20.276,
-          "abs_lon": 110.276,
+          "deg_in_sign": 20.283,
+          "abs_lon": 110.283,
           "house": 7,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -89,8 +89,8 @@
         },
         "Mercury": {
           "sign": "Aries",
-          "deg_in_sign": 5.22,
-          "abs_lon": 5.22,
+          "deg_in_sign": 5.221,
+          "abs_lon": 5.221,
           "house": 4,
           "retrograde": false,
           "archetype": "mind, communication, intellect, learning, siblings",
@@ -98,8 +98,8 @@
         },
         "Venus": {
           "sign": "Taurus",
-          "deg_in_sign": 29.505,
-          "abs_lon": 59.505,
+          "deg_in_sign": 29.506,
+          "abs_lon": 59.506,
           "house": 5,
           "retrograde": false,
           "archetype": "love, beauty, values, art, money, what we attract",
@@ -107,8 +107,8 @@
         },
         "Mars": {
           "sign": "Aries",
-          "deg_in_sign": 11.23,
-          "abs_lon": 11.23,
+          "deg_in_sign": 11.231,
+          "abs_lon": 11.231,
           "house": 4,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -179,8 +179,8 @@
         },
         "Chiron": {
           "sign": "Taurus",
-          "deg_in_sign": 2.887,
-          "abs_lon": 32.887,
+          "deg_in_sign": 2.888,
+          "abs_lon": 32.888,
           "house": 5,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -263,8 +263,8 @@
           "a": "Moon",
           "b": "Jupiter",
           "aspect": "sextile",
-          "orb": 0.37,
-          "exact_sep": 59.63,
+          "orb": 0.38,
+          "exact_sep": 59.62,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -380,8 +380,8 @@
           "a": "Sun",
           "b": "Moon",
           "aspect": "square",
-          "orb": 6.22,
-          "exact_sep": 96.22,
+          "orb": 6.23,
+          "exact_sep": 96.23,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },

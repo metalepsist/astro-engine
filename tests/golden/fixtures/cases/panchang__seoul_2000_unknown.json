@@ -30,7 +30,7 @@
     "big_three": {
       "sun": "Capricorn",
       "moon": "Scorpio",
-      "ascendant": "Aries"
+      "ascendant": null
     }
   },
   "mode": "panchang",

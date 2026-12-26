@@ -43,5 +43,26 @@
     "cycle_meaning": "release, letting go, restructuring, forgiveness",
     "note": "The Moon is in Last Quarter phase at 31.9% illumination in Capricorn. release, letting go, restructuring, forgiveness."
   },
-  "upcoming_moon_phases": []
+  "upcoming_moon_phases": [
+    {
+      "phase": "New Moon",
+      "date_utc": "2000-03-06 05:20",
+      "julian_day": 2451609.7227
+    },
+    {
+      "phase": "First Quarter",
+      "date_utc": "2000-03-13 07:05",
+      "julian_day": 2451616.7957
+    },
+    {
+      "phase": "Full Moon",
+      "date_utc": "2000-03-20 04:42",
+      "julian_day": 2451623.6965
+    },
+    {
+      "phase": "Last Quarter",
+      "date_utc": "2000-03-28 00:18",
+      "julian_day": 2451631.5131
+    }
+  ]
 }

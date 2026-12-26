@@ -48,23 +48,23 @@
       },
       "ascendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 11.43,
-        "abs_lon": 311.43
+        "deg_in_sign": 11.534,
+        "abs_lon": 311.534
       },
       "midheaven": {
         "sign": "Scorpio",
-        "deg_in_sign": 26.022,
-        "abs_lon": 236.022
+        "deg_in_sign": 26.106,
+        "abs_lon": 236.106
       },
       "descendant": {
         "sign": "Leo",
-        "deg_in_sign": 11.43,
-        "abs_lon": 131.43
+        "deg_in_sign": 11.53,
+        "abs_lon": 131.534
       },
       "imum_coeli": {
         "sign": "Taurus",
-        "deg_in_sign": 26.02,
-        "abs_lon": 56.022
+        "deg_in_sign": 26.11,
+        "abs_lon": 56.106
       },
       "chart_ruler": "Saturn/Uranus",
       "planets": {
@@ -79,8 +79,8 @@
         },
         "Moon": {
           "sign": "Capricorn",
-          "deg_in_sign": 1.019,
-          "abs_lon": 271.019,
+          "deg_in_sign": 1.022,
+          "abs_lon": 271.022,
           "house": 12,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -415,8 +415,8 @@
           "a": "Moon",
           "b": "Jupiter",
           "aspect": "trine",
-          "orb": 4.01,
-          "exact_sep": 124.01,
+          "orb": 4.02,
+          "exact_sep": 124.02,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -424,8 +424,8 @@
           "a": "Moon",
           "b": "Mars",
           "aspect": "trine",
-          "orb": 4.07,
-          "exact_sep": 115.93,
+          "orb": 4.06,
+          "exact_sep": 115.94,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },

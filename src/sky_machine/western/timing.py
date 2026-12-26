@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
 from ..angles import norm180, norm360
 from ..clock import age_in_years
 from ..ephemeris import (
-    best_longitudes,
+    ayanamsha_lahiri,
+    body_longitude,
     body_longitudes,
     jd_to_datetime,
     julian_day,
-    tropical_longitudes,
 )
 from ..inputs import checked_datetime
 from ..planets import ASPECT_BODIES
@@ -24,7 +23,7 @@ from .data import ASPECTS, NODE_RETURN_AGES, SATURN_RETURN_AGES
 #: Saturn's sign relative to the natal Moon sign → Sade Sati phase.
 SADE_SATI_PHASES = {11: "rising", 0: "peak", 1: "setting"}
 
-#: Sidereal periods in years, used to size the return search window.
+#: Sidereal periods in years.
 ORBITAL_PERIODS = {
     "Sun": 1.0,
     "Moon": 0.0748,
@@ -36,37 +35,67 @@ ORBITAL_PERIODS = {
     "Uranus": 84.01,
     "Neptune": 164.8,
     "Pluto": 248.0,
+    "North Node": 18.61,
+    "South Node": 18.61,
+    "Chiron": 50.42,
 }
 
+#: No body moves faster than this (degrees a day, geocentric).
+_MAX_SPEED = {
+    "Sun": 1.03,
+    "Moon": 15.5,
+    "Mercury": 2.3,
+    "Venus": 1.3,
+    "Mars": 0.85,
+    "Jupiter": 0.26,
+    "Saturn": 0.15,
+    "Uranus": 0.08,
+    "Neptune": 0.06,
+    "Pluto": 0.06,
+    "North Node": 0.054,
+    "South Node": 0.054,
+    "Chiron": 0.25,
+}
+#: Years for which the positions of these two can be trusted.
+_VALID_YEARS = {"Pluto": (1700, 2100), "Chiron": (1900, 2100)}
+_TROPICAL_YEAR = 365.2422
 
-def _bisect_return(
-    longitude_at: Callable[[float], float],
-    target: float,
-    low: float,
-    high: float,
-    iterations: int,
-    tolerance: float,
-) -> float:
-    """JD in [low, high] where ``longitude_at`` crosses ``target`` (bisection)."""
-    for _ in range(iterations):
-        mid = (low + high) / 2
-        diff = norm180(longitude_at(mid) - target)
-        if abs(diff) < tolerance:
-            break
-        if diff > 0:
-            high = mid
-        else:
-            low = mid
-    return (low + high) / 2
+
+def _next_return(body: str, target: float, start: float, years: float) -> float | None:
+    """First JD from ``start`` on at which ``body`` stands at longitude ``target``, within ``years``.
+
+    Each step is too short to jump over the target, so no pass is missed, forward or retrograde.
+    """
+
+    def ahead(jd: float) -> float:
+        return norm180(body_longitude(body, jd) - target)
+
+    end = start + years * 365.25
+    low, before = start, ahead(start)
+    while low < end:
+        high = low + max(abs(before) / _MAX_SPEED[body], 0.05 if body == "Moon" else 0.5)
+        after = ahead(high)
+        if before * after <= 0 and abs(before) < 90:
+            for _ in range(40):
+                mid = (low + high) / 2
+                if before * ahead(mid) <= 0:
+                    high = mid
+                else:
+                    low = mid
+            return high
+        low, before = high, after
+    return None
 
 
 def transits(natal_jd: float, natal_lat: float, natal_lng: float, transit_dt_utc: datetime) -> dict[str, Any]:
     """Slow movers' (and Mars') aspects to the natal chart, plus Sade Sati status.
 
-    Orbs are the full aspect orb for Jupiter/Saturn and at most 4° otherwise.
+    Orbs are the full aspect orb for Jupiter/Saturn and at most 4° otherwise. Sade Sati is a Vedic
+    technique, so its Moon and Saturn signs are sidereal (Lahiri), as in the Vedic chart.
     """
     natal_lons, _, _ = body_longitudes(natal_jd)
-    t_lons, t_speed, _ = body_longitudes(julian_day(transit_dt_utc))
+    transit_jd = julian_day(transit_dt_utc)
+    t_lons, t_speed, _ = body_longitudes(transit_jd)
     transiting = [
         "Jupiter",
         "Saturn",
@@ -96,8 +125,8 @@ def transits(natal_jd: float, natal_lat: float, natal_lng: float, transit_dt_utc
                     )
     hits.sort(key=lambda x: x["orb"])
 
-    natal_moon_sign = sign_of(natal_lons["Moon"])[0]
-    sat_sign_idx = SIGNS.index(sign_of(t_lons["Saturn"])[0])
+    natal_moon_sign = sign_of(natal_lons["Moon"] - ayanamsha_lahiri(natal_jd))[0]
+    sat_sign_idx = sign_of(t_lons["Saturn"] - ayanamsha_lahiri(transit_jd))[1]
     phase = SADE_SATI_PHASES.get((sat_sign_idx - SIGNS.index(natal_moon_sign)) % 12)
     sade_sati: dict[str, Any] = {"active": phase is not None}
     if phase is not None:
@@ -181,14 +210,21 @@ def transit_to_natal_aspects(natal_jd: float, transit_jd: float) -> dict[str, An
     }
 
 
-def solar_return(natal_jd: float, target_year: int, lat: float, lng: float) -> dict[str, Any]:
-    """Chart for the moment in ``target_year`` the Sun returns to its natal longitude."""
+def solar_return(
+    natal_jd: float, target_year: int, lat: float, lng: float, birth_year: int | None = None
+) -> dict[str, Any]:
+    """Chart for the Sun's return to its natal longitude around the birthday in ``target_year``.
+
+    ``birth_year`` is the local year of birth, which near 1 January can differ from the UTC year
+    (the default).
+    """
     natal_lons, _, _ = body_longitudes(natal_jd)
     natal_sun_lon = natal_lons["Sun"]
-    approx_jan = julian_day(checked_datetime(target_year, 1, 1, prefix="target_"))
-    sr_jd = _bisect_return(
-        lambda jd: best_longitudes(jd)["Sun"], natal_sun_lon, approx_jan - 2, approx_jan + 367, 60, 0.001
-    )
+    checked_datetime(target_year, 1, 1, prefix="target_")
+    returns = target_year - (jd_to_datetime(natal_jd).year if birth_year is None else birth_year)
+    sr_jd = natal_jd + returns * _TROPICAL_YEAR
+    for _ in range(8):
+        sr_jd += norm180(natal_sun_lon - body_longitude("Sun", sr_jd)) * _TROPICAL_YEAR / 360
     sr_lons, _, _ = body_longitudes(sr_jd)
     return {
         "system": "Solar Return (Western Tropical)",
@@ -210,13 +246,17 @@ def solar_return(natal_jd: float, target_year: int, lat: float, lng: float) -> d
 def lunar_return(
     natal_jd: float, target_year: int, target_month: int, lat: float, lng: float
 ) -> dict[str, Any]:
-    """Chart for the moment in the target month the Moon returns to its natal longitude."""
+    """Chart for the Moon's first return to its natal longitude in the target month (UTC).
+
+    In the month of birth it is the first return after the birth, which can fall in the next month.
+    """
     natal_lons, _, _ = body_longitudes(natal_jd)
     natal_moon_lon = natal_lons["Moon"]
-    approx_start = julian_day(checked_datetime(target_year, target_month, 1, prefix="target_"))
-    lr_jd = _bisect_return(
-        lambda jd: best_longitudes(jd)["Moon"], natal_moon_lon, approx_start - 2, approx_start + 32, 80, 0.005
-    )
+    start = julian_day(checked_datetime(target_year, target_month, 1, prefix="target_"))
+    if start <= natal_jd < start + 31:
+        start = natal_jd + 1
+    lr_jd = _next_return("Moon", natal_moon_lon, start, 1)
+    assert lr_jd is not None  # the Moon is back every 27 days
     return {
         "system": "Lunar Return (Western Tropical)",
         "target_year": target_year,
@@ -234,28 +274,34 @@ def lunar_return(
 def planetary_return(
     natal_jd: float, planet: str, target_year: int, lat: float, lng: float
 ) -> dict[str, Any]:
-    """Chart for when ``planet`` next returns to its natal longitude from ``target_year``."""
+    """Chart for when ``planet`` is next back at its natal longitude, from 1 January of ``target_year``.
+
+    A planet that turns retrograde near that point passes it up to three times; this is the first pass
+    in the period searched. In the year of birth the search starts after the birth.
+    """
     natal_lons, _, _ = body_longitudes(natal_jd)
     if planet not in natal_lons:
         return {"error": f"Planet '{planet}' not available"}
     natal_lon = natal_lons[planet]
-    approx_jan = julian_day(checked_datetime(target_year, 1, 1, prefix="target_"))
-    window = ORBITAL_PERIODS.get(planet, 1.0) * 367
-    ret_jd = _bisect_return(
-        lambda jd: tropical_longitudes(jd)[planet],
-        natal_lon,
-        approx_jan - 2,
-        approx_jan + window + 2,
-        80,
-        0.001,
-    )
+    start = julian_day(checked_datetime(target_year, 1, 1, prefix="target_"))
+    if start <= natal_jd < start + 366:
+        start = natal_jd + 1
+    ret_jd = _next_return(planet, natal_lon, start, max(3.0, 1.3 * ORBITAL_PERIODS[planet]))
+    if ret_jd is None:
+        return {"error": f"no {planet} return found from {target_year} on"}
+    first, last = _VALID_YEARS.get(planet, (1, 9999))
+    when = jd_to_datetime(ret_jd)
+    warning = {}
+    if not (first <= when.year <= last and first <= jd_to_datetime(natal_jd).year <= last):
+        warning["warning"] = f"{planet} positions are only reliable from {first} to {last}"
     return {
         "system": f"Planetary Return ({planet})",
         "planet": planet,
         "target_year": target_year,
-        "return_moment_utc": jd_to_datetime(ret_jd).strftime("%Y-%m-%d %H:%M"),
+        "return_moment_utc": when.strftime("%Y-%m-%d %H:%M"),
         "natal_longitude": round(natal_lon, 3),
-        "orbital_period_years": ORBITAL_PERIODS.get(planet, "?"),
+        "orbital_period_years": ORBITAL_PERIODS[planet],
+        **warning,
         "chart": western_chart(ret_jd, lat, lng, True),
         "note": (
             f"{planet} return: the moment {planet} returns to its natal position, "

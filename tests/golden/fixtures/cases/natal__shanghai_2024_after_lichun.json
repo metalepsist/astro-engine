@@ -980,16 +980,16 @@
   },
   "special_points": {
     "part_of_fortune": {
-      "longitude": 68.802,
-      "sign": "Gemini",
-      "degree": 8.8,
-      "sect": "day",
+      "longitude": 215.184,
+      "sign": "Scorpio",
+      "degree": 5.18,
+      "sect": "night",
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 321.993,
-      "sign": "Aquarius",
-      "degree": 21.99,
+      "longitude": 269.92,
+      "sign": "Sagittarius",
+      "degree": 29.92,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -1003,81 +1003,81 @@
       "note": "The Moon is in Last Quarter phase at 35.5% illumination in Sagittarius. release, letting go, restructuring, forgiveness."
     },
     "black_moon_lilith": {
-      "longitude": 217.016,
-      "sign": "Scorpio",
-      "degree_in_sign": 7.02,
+      "longitude": 163.694,
+      "sign": "Virgo",
+      "degree_in_sign": 13.69,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
   "arabic_parts": {
     "Pars Fortuna": {
-      "longitude": 68.802,
-      "sign": "Gemini",
-      "degree_in_sign": 8.8,
-      "sect_used": "day",
-      "meaning": "Natural prosperity, joy, physical well-being"
-    },
-    "Pars Spiritus": {
       "longitude": 215.184,
       "sign": "Scorpio",
       "degree_in_sign": 5.18,
-      "sect_used": "day",
+      "sect_used": "night",
+      "meaning": "Natural prosperity, joy, physical well-being"
+    },
+    "Pars Spiritus": {
+      "longitude": 68.802,
+      "sign": "Gemini",
+      "degree_in_sign": 8.8,
+      "sect_used": "night",
       "meaning": "The soul's purpose, spiritual calling, inner vision"
     },
     "Pars Amoris": {
-      "longitude": 111.782,
-      "sign": "Cancer",
-      "degree_in_sign": 21.78,
-      "sect_used": "day",
+      "longitude": 172.204,
+      "sign": "Virgo",
+      "degree_in_sign": 22.2,
+      "sect_used": "night",
       "meaning": "Love nature, romantic destiny, capacity for intimacy"
     },
     "Pars Fidei": {
-      "longitude": 47.038,
-      "sign": "Taurus",
-      "degree_in_sign": 17.04,
-      "sect_used": "day",
+      "longitude": 236.948,
+      "sign": "Scorpio",
+      "degree_in_sign": 26.95,
+      "sect_used": "night",
       "meaning": "Faith, religion, philosophical convictions, trust"
     },
     "Pars Valetudinis": {
-      "longitude": 90.642,
-      "sign": "Cancer",
-      "degree_in_sign": 0.64,
-      "sect_used": "day",
+      "longitude": 193.344,
+      "sign": "Libra",
+      "degree_in_sign": 13.34,
+      "sect_used": "night",
       "meaning": "Health vulnerabilities, physical constitution"
     },
     "Pars Magistrix": {
-      "longitude": 224.574,
-      "sign": "Scorpio",
-      "degree_in_sign": 14.57,
-      "sect_used": "day",
+      "longitude": 59.412,
+      "sign": "Taurus",
+      "degree_in_sign": 29.41,
+      "sect_used": "night",
       "meaning": "Career authority, professional recognition, vocation"
     },
     "Pars Victus": {
-      "longitude": 85.085,
-      "sign": "Gemini",
-      "degree_in_sign": 25.09,
-      "sect_used": "day",
+      "longitude": 198.901,
+      "sign": "Libra",
+      "degree_in_sign": 18.9,
+      "sect_used": "night",
       "meaning": "Daily life, livelihood, routine patterns"
     },
     "Pars Sororis": {
-      "longitude": 184.973,
-      "sign": "Libra",
-      "degree_in_sign": 4.97,
-      "sect_used": "day",
+      "longitude": 99.013,
+      "sign": "Cancer",
+      "degree_in_sign": 9.01,
+      "sect_used": "night",
       "meaning": "Sisters, close female friends, feminine bonds"
     },
     "Pars Fratris": {
-      "longitude": 202.81,
-      "sign": "Libra",
-      "degree_in_sign": 22.81,
-      "sect_used": "day",
+      "longitude": 81.176,
+      "sign": "Gemini",
+      "degree_in_sign": 21.18,
+      "sect_used": "night",
       "meaning": "Brothers, close male friends, masculine bonds"
     },
     "Pars Nuptiae": {
-      "longitude": 90.018,
-      "sign": "Cancer",
-      "degree_in_sign": 0.02,
-      "sect_used": "day",
+      "longitude": 193.969,
+      "sign": "Libra",
+      "degree_in_sign": 13.97,
+      "sect_used": "night",
       "meaning": "Marriage, committed partnerships, vows"
     }
   },
@@ -1101,34 +1101,26 @@
     {
       "star": "Vega",
       "planet": "Venus",
-      "orb": 0.14,
+      "orb": 0.79,
       "magnitude": 0.03,
       "nature": "Venus/Mercury",
       "meaning": "Artistic talent, charisma, idealism"
     },
     {
-      "star": "Deneb Algedi",
+      "star": "Deneb",
       "planet": "Saturn",
-      "orb": 0.84,
-      "magnitude": 2.9,
-      "nature": "Saturn/Jupiter",
-      "meaning": "Legal authority, business acumen, but potential for hardship"
-    },
-    {
-      "star": "Rigel",
-      "planet": "Venus",
-      "orb": 1.86,
-      "magnitude": 0.13,
-      "nature": "Jupiter/Saturn",
-      "meaning": "Benevolence, honor, lasting fame through inventive mind"
-    },
-    {
-      "star": "Fomalhaut",
-      "planet": "Neptune",
-      "orb": 1.88,
-      "magnitude": 1.2,
+      "orb": 1.17,
+      "magnitude": 1.25,
       "nature": "Venus/Mercury",
-      "meaning": "Spiritual gifts, fame, idealism, but vulnerability to deceit"
+      "meaning": "Intelligence, artistic talent, changeable fortune"
+    },
+    {
+      "star": "Altair",
+      "planet": "Pluto",
+      "orb": 1.65,
+      "magnitude": 0.77,
+      "nature": "Mars/Jupiter",
+      "meaning": "Boldness, ambition, courage, sudden fortune"
     }
   ],
   "equal_houses": {

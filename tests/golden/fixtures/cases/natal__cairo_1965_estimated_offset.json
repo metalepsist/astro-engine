@@ -1024,9 +1024,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 134.475,
-      "sign": "Leo",
-      "degree": 14.47,
+      "longitude": 159.385,
+      "sign": "Virgo",
+      "degree": 9.38,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -1040,9 +1040,9 @@
       "note": "The Moon is in Waxing Crescent phase at 38.1% illumination in Scorpio. setting intentions, building momentum, taking first steps."
     },
     "black_moon_lilith": {
-      "longitude": 339.457,
-      "sign": "Pisces",
-      "degree_in_sign": 9.46,
+      "longitude": 306.366,
+      "sign": "Aquarius",
+      "degree_in_sign": 6.37,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1152,18 +1152,18 @@
     {
       "star": "Betelgeuse",
       "planet": "Jupiter",
-      "orb": 1.22,
+      "orb": 0.49,
       "magnitude": 0.5,
       "nature": "Mars/Mercury",
       "meaning": "Military honor, ambition, but potential for rashness"
     },
     {
-      "star": "Arcturus",
-      "planet": "Venus",
-      "orb": 1.4,
-      "magnitude": -0.05,
-      "nature": "Jupiter/Venus",
-      "meaning": "Prosperity through travel, honors, self-determination"
+      "star": "Achernar",
+      "planet": "Saturn",
+      "orb": 0.64,
+      "magnitude": 0.5,
+      "nature": "Jupiter",
+      "meaning": "Success in public office, religious authority"
     }
   ],
   "equal_houses": {

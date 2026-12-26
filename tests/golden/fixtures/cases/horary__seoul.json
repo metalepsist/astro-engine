@@ -30,7 +30,7 @@
     "big_three": {
       "sun": "Capricorn",
       "moon": "Scorpio",
-      "ascendant": "Aries"
+      "ascendant": null
     }
   },
   "mode": "horary",
@@ -47,8 +47,8 @@
       "interpretation": "Moon is applying to an aspect \u2014 the matter proceeds."
     },
     "day_chart": true,
-    "weekday_ruler": "Venus",
-    "planetary_hour_ruler": "Mercury",
+    "weekday_ruler": "Sun",
+    "planetary_hour_ruler": "Jupiter",
     "big_six": {
       "Sun": {
         "sign": "Gemini",

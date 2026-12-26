@@ -37,7 +37,7 @@
     "system": "Solar Return (Western Tropical)",
     "target_year": 2026,
     "return_moment_utc": "2026-06-15 11:17",
-    "julian_day": 2461206.97057,
+    "julian_day": 2461206.97025,
     "natal_sun_lon": 84.392,
     "return_sun_lon": 84.392,
     "precision": "~1 arcmin",
@@ -50,23 +50,23 @@
       },
       "ascendant": {
         "sign": "Cancer",
-        "deg_in_sign": 18.2,
-        "abs_lon": 108.2
+        "deg_in_sign": 18.105,
+        "abs_lon": 108.105
       },
       "midheaven": {
         "sign": "Pisces",
-        "deg_in_sign": 29.081,
-        "abs_lon": 359.081
+        "deg_in_sign": 28.955,
+        "abs_lon": 358.955
       },
       "descendant": {
         "sign": "Capricorn",
-        "deg_in_sign": 18.2,
-        "abs_lon": 288.2
+        "deg_in_sign": 18.11,
+        "abs_lon": 288.105
       },
       "imum_coeli": {
         "sign": "Virgo",
-        "deg_in_sign": 29.08,
-        "abs_lon": 179.081
+        "deg_in_sign": 28.95,
+        "abs_lon": 178.955
       },
       "chart_ruler": "Moon",
       "planets": {
@@ -81,8 +81,8 @@
         },
         "Moon": {
           "sign": "Gemini",
-          "deg_in_sign": 29.361,
-          "abs_lon": 89.361,
+          "deg_in_sign": 29.356,
+          "abs_lon": 89.356,
           "house": 12,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -336,8 +336,8 @@
           "a": "Moon",
           "b": "North Node",
           "aspect": "trine",
-          "orb": 4.04,
-          "exact_sep": 115.96,
+          "orb": 4.05,
+          "exact_sep": 115.95,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -345,8 +345,8 @@
           "a": "Moon",
           "b": "Neptune",
           "aspect": "square",
-          "orb": 4.92,
-          "exact_sep": 85.08,
+          "orb": 4.93,
+          "exact_sep": 85.07,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -354,8 +354,8 @@
           "a": "Sun",
           "b": "Moon",
           "aspect": "conjunction",
-          "orb": 4.97,
-          "exact_sep": 4.97,
+          "orb": 4.96,
+          "exact_sep": 4.96,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },

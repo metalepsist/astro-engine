@@ -36,8 +36,8 @@
   "solar_return": {
     "system": "Solar Return (Western Tropical)",
     "target_year": 2026,
-    "return_moment_utc": "2026-11-02 18:18",
-    "julian_day": 2461347.26276,
+    "return_moment_utc": "2026-11-02 18:17",
+    "julian_day": 2461347.26219,
     "natal_sun_lon": 220.344,
     "return_sun_lon": 220.344,
     "precision": "~1 arcmin",
@@ -50,23 +50,23 @@
       },
       "ascendant": {
         "sign": "Libra",
-        "deg_in_sign": 26.797,
-        "abs_lon": 206.797
+        "deg_in_sign": 26.501,
+        "abs_lon": 206.501
       },
       "midheaven": {
         "sign": "Cancer",
-        "deg_in_sign": 16.448,
-        "abs_lon": 106.448
+        "deg_in_sign": 16.257,
+        "abs_lon": 106.257
       },
       "descendant": {
         "sign": "Aries",
-        "deg_in_sign": 26.8,
-        "abs_lon": 26.797
+        "deg_in_sign": 26.5,
+        "abs_lon": 26.501
       },
       "imum_coeli": {
         "sign": "Capricorn",
-        "deg_in_sign": 16.45,
-        "abs_lon": 286.448
+        "deg_in_sign": 16.26,
+        "abs_lon": 286.257
       },
       "chart_ruler": "Venus",
       "planets": {
@@ -81,8 +81,8 @@
         },
         "Moon": {
           "sign": "Leo",
-          "deg_in_sign": 21.975,
-          "abs_lon": 141.975,
+          "deg_in_sign": 21.968,
+          "abs_lon": 141.968,
           "house": 11,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -99,8 +99,8 @@
         },
         "Venus": {
           "sign": "Libra",
-          "deg_in_sign": 25.418,
-          "abs_lon": 205.418,
+          "deg_in_sign": 25.419,
+          "abs_lon": 205.419,
           "house": 1,
           "retrograde": true,
           "archetype": "love, beauty, values, art, money, what we attract",
@@ -108,8 +108,8 @@
         },
         "Mars": {
           "sign": "Leo",
-          "deg_in_sign": 19.506,
-          "abs_lon": 139.506,
+          "deg_in_sign": 19.505,
+          "abs_lon": 139.505,
           "house": 11,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -264,8 +264,8 @@
           "a": "Venus",
           "b": "Jupiter",
           "aspect": "sextile",
-          "orb": 0.88,
-          "exact_sep": 60.88,
+          "orb": 0.89,
+          "exact_sep": 60.89,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -309,8 +309,8 @@
           "a": "Moon",
           "b": "Mars",
           "aspect": "conjunction",
-          "orb": 2.47,
-          "exact_sep": 2.47,
+          "orb": 2.46,
+          "exact_sep": 2.46,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },
@@ -318,8 +318,8 @@
           "a": "Moon",
           "b": "Jupiter",
           "aspect": "conjunction",
-          "orb": 2.56,
-          "exact_sep": 2.56,
+          "orb": 2.57,
+          "exact_sep": 2.57,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },
@@ -336,8 +336,8 @@
           "a": "Moon",
           "b": "Venus",
           "aspect": "sextile",
-          "orb": 3.44,
-          "exact_sep": 63.44,
+          "orb": 3.45,
+          "exact_sep": 63.45,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -345,8 +345,8 @@
           "a": "Moon",
           "b": "North Node",
           "aspect": "opposition",
-          "orb": 4.0,
-          "exact_sep": 176.0,
+          "orb": 4.01,
+          "exact_sep": 175.99,
           "meaning": "tension & awareness through the other; need for balance",
           "applying": null
         },
@@ -354,8 +354,8 @@
           "a": "Sun",
           "b": "Mercury",
           "aspect": "conjunction",
-          "orb": 4.21,
-          "exact_sep": 4.21,
+          "orb": 4.22,
+          "exact_sep": 4.22,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },

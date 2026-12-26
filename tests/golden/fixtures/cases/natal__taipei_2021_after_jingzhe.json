@@ -951,9 +951,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 266.651,
-      "sign": "Sagittarius",
-      "degree": 26.65,
+      "longitude": 221.405,
+      "sign": "Scorpio",
+      "degree": 11.4,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -967,9 +967,9 @@
       "note": "The Moon is in Waning Gibbous phase at 60.1% illumination in Sagittarius. dissemination, sharing wisdom, gratitude."
     },
     "black_moon_lilith": {
-      "longitude": 205.146,
-      "sign": "Libra",
-      "degree_in_sign": 25.15,
+      "longitude": 44.911,
+      "sign": "Taurus",
+      "degree_in_sign": 14.91,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1079,10 +1079,18 @@
     {
       "star": "Alcyone",
       "planet": "Mars",
-      "orb": 0.61,
+      "orb": 0.32,
       "magnitude": 3.0,
       "nature": "Moon/Mars",
       "meaning": "Emotional depth, vision, but potential for blindness or obsession"
+    },
+    {
+      "star": "Achernar",
+      "planet": "Sun",
+      "orb": 0.8,
+      "magnitude": 0.5,
+      "nature": "Jupiter",
+      "meaning": "Success in public office, religious authority"
     }
   ],
   "equal_houses": {

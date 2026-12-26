@@ -30,7 +30,7 @@
     "big_three": {
       "sun": "Capricorn",
       "moon": "Scorpio",
-      "ascendant": "Aries"
+      "ascendant": null
     }
   },
   "mode": "lunar_return",
@@ -49,23 +49,23 @@
       },
       "ascendant": {
         "sign": "Sagittarius",
-        "deg_in_sign": 2.108,
-        "abs_lon": 242.108
+        "deg_in_sign": 2.004,
+        "abs_lon": 242.004
       },
       "midheaven": {
         "sign": "Virgo",
-        "deg_in_sign": 15.668,
-        "abs_lon": 165.668
+        "deg_in_sign": 15.53,
+        "abs_lon": 165.53
       },
       "descendant": {
         "sign": "Gemini",
-        "deg_in_sign": 2.11,
-        "abs_lon": 62.108
+        "deg_in_sign": 2.0,
+        "abs_lon": 62.004
       },
       "imum_coeli": {
         "sign": "Pisces",
-        "deg_in_sign": 15.67,
-        "abs_lon": 345.668
+        "deg_in_sign": 15.53,
+        "abs_lon": 345.53
       },
       "chart_ruler": "Jupiter",
       "planets": {
@@ -80,8 +80,8 @@
         },
         "Moon": {
           "sign": "Scorpio",
-          "deg_in_sign": 8.835,
-          "abs_lon": 218.835,
+          "deg_in_sign": 8.831,
+          "abs_lon": 218.831,
           "house": 12,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -89,8 +89,8 @@
         },
         "Mercury": {
           "sign": "Scorpio",
-          "deg_in_sign": 29.324,
-          "abs_lon": 239.324,
+          "deg_in_sign": 29.323,
+          "abs_lon": 239.323,
           "house": 12,
           "retrograde": false,
           "archetype": "mind, communication, intellect, learning, siblings",
@@ -107,8 +107,8 @@
         },
         "Mars": {
           "sign": "Virgo",
-          "deg_in_sign": 3.68,
-          "abs_lon": 153.68,
+          "deg_in_sign": 3.679,
+          "abs_lon": 153.679,
           "house": 10,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -272,8 +272,8 @@
           "a": "Mars",
           "b": "Uranus",
           "aspect": "square",
-          "orb": 0.41,
-          "exact_sep": 90.41,
+          "orb": 0.4,
+          "exact_sep": 90.4,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -443,8 +443,8 @@
           "a": "Moon",
           "b": "Pluto",
           "aspect": "square",
-          "orb": 5.17,
-          "exact_sep": 84.83,
+          "orb": 5.16,
+          "exact_sep": 84.84,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },

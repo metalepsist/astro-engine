@@ -22,6 +22,7 @@
   },
   "time_info": {
     "time_known": true,
+    "note": "no hour given \u2014 noon was assumed; if the birth time is unknown, pass time_known: false, otherwise the ascendant and houses are arbitrary",
     "tz_note": "no timezone given \u2014 estimated UTC offset +10h from longitude (may be off; ask user for tz)",
     "utc_offset_applied": 10
   },
@@ -45,9 +46,9 @@
       "void_of_course": false,
       "interpretation": "Moon is applying to an aspect \u2014 the matter proceeds."
     },
-    "day_chart": false,
+    "day_chart": true,
     "weekday_ruler": "Jupiter",
-    "planetary_hour_ruler": "Venus",
+    "planetary_hour_ruler": "Jupiter",
     "big_six": {
       "Sun": {
         "sign": "Pisces",

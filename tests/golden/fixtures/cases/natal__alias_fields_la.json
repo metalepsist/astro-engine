@@ -966,9 +966,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 179.189,
+      "longitude": 179.651,
       "sign": "Virgo",
-      "degree": 29.19,
+      "degree": 29.65,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -982,9 +982,9 @@
       "note": "The Moon is in New Moon phase at 3.2% illumination in Aries. initiation, new beginnings, planting seeds."
     },
     "black_moon_lilith": {
-      "longitude": 26.422,
-      "sign": "Aries",
-      "degree_in_sign": 26.42,
+      "longitude": 56.373,
+      "sign": "Taurus",
+      "degree_in_sign": 26.37,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1077,7 +1077,32 @@
       "interpretation": "Stellium of 4 planets in Aries (Sun, Moon, Mercury, Venus): concentrated energy in Fire/Cardinal affairs."
     }
   ],
-  "fixed_star_conjunctions": [],
+  "fixed_star_conjunctions": [
+    {
+      "star": "Algorab",
+      "planet": "Pluto",
+      "orb": 0.03,
+      "magnitude": 3.1,
+      "nature": "Saturn/Mars",
+      "meaning": "Destruction, cunning, deceit, but also forensic intelligence"
+    },
+    {
+      "star": "Alphecca",
+      "planet": "Uranus",
+      "orb": 0.73,
+      "magnitude": 2.2,
+      "nature": "Venus/Mercury",
+      "meaning": "Artistic talent, honor, fame, but shame if dishonorable"
+    },
+    {
+      "star": "Algol",
+      "planet": "Jupiter",
+      "orb": 1.71,
+      "magnitude": 2.1,
+      "nature": "Saturn/Jupiter",
+      "meaning": "Intense passion, confronting the shadow, potential for violence or transformation"
+    }
+  ],
   "equal_houses": {
     "1": {
       "sign": "Pisces",

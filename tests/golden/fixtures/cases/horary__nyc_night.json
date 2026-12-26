@@ -46,8 +46,8 @@
       "interpretation": "Moon is applying to an aspect \u2014 the matter proceeds."
     },
     "day_chart": false,
-    "weekday_ruler": "Jupiter",
-    "planetary_hour_ruler": "Mercury",
+    "weekday_ruler": "Mercury",
+    "planetary_hour_ruler": "Jupiter",
     "big_six": {
       "Sun": {
         "sign": "Capricorn",

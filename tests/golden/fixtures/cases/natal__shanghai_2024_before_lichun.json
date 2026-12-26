@@ -982,9 +982,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 283.928,
-      "sign": "Capricorn",
-      "degree": 13.93,
+      "longitude": 237.011,
+      "sign": "Scorpio",
+      "degree": 27.01,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -998,9 +998,9 @@
       "note": "The Moon is in Last Quarter phase at 36.8% illumination in Sagittarius. release, letting go, restructuring, forgiveness."
     },
     "black_moon_lilith": {
-      "longitude": 217.015,
-      "sign": "Scorpio",
-      "degree_in_sign": 7.01,
+      "longitude": 163.68,
+      "sign": "Virgo",
+      "degree_in_sign": 13.68,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1096,34 +1096,26 @@
     {
       "star": "Vega",
       "planet": "Venus",
-      "orb": 0.29,
+      "orb": 0.95,
       "magnitude": 0.03,
       "nature": "Venus/Mercury",
       "meaning": "Artistic talent, charisma, idealism"
     },
     {
-      "star": "Deneb Algedi",
+      "star": "Deneb",
       "planet": "Saturn",
-      "orb": 0.83,
-      "magnitude": 2.9,
-      "nature": "Saturn/Jupiter",
-      "meaning": "Legal authority, business acumen, but potential for hardship"
-    },
-    {
-      "star": "Rigel",
-      "planet": "Venus",
-      "orb": 1.71,
-      "magnitude": 0.13,
-      "nature": "Jupiter/Saturn",
-      "meaning": "Benevolence, honor, lasting fame through inventive mind"
-    },
-    {
-      "star": "Fomalhaut",
-      "planet": "Neptune",
-      "orb": 1.87,
-      "magnitude": 1.2,
+      "orb": 1.16,
+      "magnitude": 1.25,
       "nature": "Venus/Mercury",
-      "meaning": "Spiritual gifts, fame, idealism, but vulnerability to deceit"
+      "meaning": "Intelligence, artistic talent, changeable fortune"
+    },
+    {
+      "star": "Altair",
+      "planet": "Pluto",
+      "orb": 1.66,
+      "magnitude": 0.77,
+      "nature": "Mars/Jupiter",
+      "meaning": "Boldness, ambition, courage, sudden fortune"
     }
   ],
   "equal_houses": {

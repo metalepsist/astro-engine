@@ -37,7 +37,7 @@
     "system": "Planetary Return (Sun)",
     "planet": "Sun",
     "target_year": 2027,
-    "return_moment_utc": "2027-06-15 17:04",
+    "return_moment_utc": "2027-06-15 17:05",
     "natal_longitude": 84.392,
     "orbital_period_years": 1.0,
     "chart": {
@@ -49,23 +49,23 @@
       },
       "ascendant": {
         "sign": "Virgo",
-        "deg_in_sign": 26.791,
-        "abs_lon": 176.791
+        "deg_in_sign": 26.853,
+        "abs_lon": 176.853
       },
       "midheaven": {
         "sign": "Gemini",
-        "deg_in_sign": 26.29,
-        "abs_lon": 86.29
+        "deg_in_sign": 26.361,
+        "abs_lon": 86.361
       },
       "descendant": {
         "sign": "Pisces",
-        "deg_in_sign": 26.79,
-        "abs_lon": 356.791
+        "deg_in_sign": 26.85,
+        "abs_lon": 356.853
       },
       "imum_coeli": {
         "sign": "Sagittarius",
-        "deg_in_sign": 26.29,
-        "abs_lon": 266.29
+        "deg_in_sign": 26.36,
+        "abs_lon": 266.361
       },
       "chart_ruler": "Mercury",
       "planets": {
@@ -80,8 +80,8 @@
         },
         "Moon": {
           "sign": "Scorpio",
-          "deg_in_sign": 16.465,
-          "abs_lon": 226.465,
+          "deg_in_sign": 16.468,
+          "abs_lon": 226.468,
           "house": 3,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -107,8 +107,8 @@
         },
         "Mars": {
           "sign": "Virgo",
-          "deg_in_sign": 14.146,
-          "abs_lon": 164.146,
+          "deg_in_sign": 14.147,
+          "abs_lon": 164.147,
           "house": 1,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",

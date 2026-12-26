@@ -42,13 +42,15 @@
       "mc_longitude": 239.65,
       "ic_longitude": 59.65,
       "ascendant_band": {
-        "longitude": 239.65,
+        "longitude": 139.35,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -14.92,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 59.65,
-        "latitude_hint_deg": 14.92
+        "longitude": 339.96,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -14.92
       },
       "themes": "identity, vitality, leadership, visibility, the father"
     },
@@ -56,13 +58,15 @@
       "mc_longitude": 117.85,
       "ic_longitude": 297.85,
       "ascendant_band": {
-        "longitude": 117.85,
+        "longitude": 44.67,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": 23.32,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 297.85,
-        "latitude_hint_deg": -23.32
+        "longitude": 191.03,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": 23.32
       },
       "themes": "emotions, home, mother, the public, nurture, fluctuations"
     },
@@ -70,13 +74,15 @@
       "mc_longitude": 262.33,
       "ic_longitude": 82.33,
       "ascendant_band": {
-        "longitude": 262.33,
+        "longitude": 157.64,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -20.69,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 82.33,
-        "latitude_hint_deg": 20.69
+        "longitude": 7.01,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -20.69
       },
       "themes": "communication, learning, commerce, travel, writing"
     },
@@ -84,13 +90,15 @@
       "mc_longitude": 221.6,
       "ic_longitude": 41.6,
       "ascendant_band": {
-        "longitude": 221.6,
+        "longitude": 125.92,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -8.38,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 41.6,
-        "latitude_hint_deg": 8.38
+        "longitude": 317.28,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -8.38
       },
       "themes": "love, art, beauty, money, attraction, partnership"
     },
@@ -98,13 +106,15 @@
       "mc_longitude": 205.29,
       "ic_longitude": 25.29,
       "ascendant_band": {
-        "longitude": 205.29,
+        "longitude": 114.26,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -1.55,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 25.29,
-        "latitude_hint_deg": 1.55
+        "longitude": 296.33,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -1.55
       },
       "themes": "drive, conflict, action, athletic, accidents, sex"
     },
@@ -112,13 +122,15 @@
       "mc_longitude": 332.76,
       "ic_longitude": 152.76,
       "ascendant_band": {
-        "longitude": 332.76,
+        "longitude": 230.08,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -18.11,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 152.76,
-        "latitude_hint_deg": 18.11
+        "longitude": 75.44,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -18.11
       },
       "themes": "expansion, luck, faith, higher learning, travel, opportunity"
     },
@@ -126,13 +138,15 @@
       "mc_longitude": 257.8,
       "ic_longitude": 77.8,
       "ascendant_band": {
-        "longitude": 257.8,
+        "longitude": 153.83,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -19.79,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 77.8,
-        "latitude_hint_deg": 19.79
+        "longitude": 1.77,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -19.79
       },
       "themes": "discipline, restriction, hard work, karma, time, loneliness"
     },
@@ -140,13 +154,15 @@
       "mc_longitude": 276.55,
       "ic_longitude": 96.55,
       "ascendant_band": {
-        "longitude": 276.55,
+        "longitude": 170.23,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -22.71,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 96.55,
-        "latitude_hint_deg": 22.71
+        "longitude": 22.86,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -22.71
       },
       "themes": "sudden change, awakening, freedom, disruption, innovation"
     },
@@ -154,13 +170,15 @@
       "mc_longitude": 293.42,
       "ic_longitude": 113.42,
       "ascendant_band": {
-        "longitude": 293.42,
+        "longitude": 186.51,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -23.43,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 113.42,
-        "latitude_hint_deg": 23.43
+        "longitude": 40.33,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -23.43
       },
       "themes": "dreams, dissolution, spirituality, escapism, confusion"
     },
@@ -168,13 +186,15 @@
       "mc_longitude": 234.35,
       "ic_longitude": 54.35,
       "ascendant_band": {
-        "longitude": 234.35,
+        "longitude": 135.32,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -13.16,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 54.35,
-        "latitude_hint_deg": 13.16
+        "longitude": 333.38,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -13.16
       },
       "themes": "transformation, power, death/rebirth, obsession, shadow"
     },
@@ -182,13 +202,15 @@
       "mc_longitude": 58.29,
       "ic_longitude": 238.29,
       "ascendant_band": {
-        "longitude": 58.29,
+        "longitude": 338.28,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": 14.48,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 238.29,
-        "latitude_hint_deg": -14.48
+        "longitude": 138.31,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": 14.48
       },
       "themes": "destiny, growth edge, the unfamiliar, karmic pull"
     },
@@ -196,13 +218,15 @@
       "mc_longitude": 238.29,
       "ic_longitude": 58.29,
       "ascendant_band": {
-        "longitude": 238.29,
+        "longitude": 138.31,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": -14.48,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 58.29,
-        "latitude_hint_deg": 14.48
+        "longitude": 338.28,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": -14.48
       },
       "themes": "past life, comfort zone, release, innate skill"
     },
@@ -210,13 +234,15 @@
       "mc_longitude": 93.7,
       "ic_longitude": 273.7,
       "ascendant_band": {
-        "longitude": 93.7,
+        "longitude": 19.76,
+        "at_latitude": -33.8688,
         "latitude_hint_deg": 22.41,
-        "note": "ASC line is a curve; latitude shown is the planet's declination"
+        "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 273.7,
-        "latitude_hint_deg": -22.41
+        "longitude": 167.63,
+        "at_latitude": -33.8688,
+        "latitude_hint_deg": 22.41
       },
       "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
     }

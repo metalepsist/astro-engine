@@ -1000,9 +1000,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 165.766,
+      "longitude": 173.946,
       "sign": "Virgo",
-      "degree": 15.77,
+      "degree": 23.95,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -1016,9 +1016,9 @@
       "note": "The Moon is in Waxing Gibbous phase at 99.6% illumination in Libra. refinement, adjustment, perfecting the approach."
     },
     "black_moon_lilith": {
-      "longitude": 34.786,
-      "sign": "Taurus",
-      "degree_in_sign": 4.79,
+      "longitude": 140.076,
+      "sign": "Leo",
+      "degree_in_sign": 20.08,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1097,20 +1097,20 @@
   "aspect_patterns": [],
   "fixed_star_conjunctions": [
     {
-      "star": "Arcturus",
-      "planet": "Pluto",
-      "orb": 0.76,
-      "magnitude": -0.05,
-      "nature": "Jupiter/Venus",
-      "meaning": "Prosperity through travel, honors, self-determination"
+      "star": "Algorab",
+      "planet": "Moon",
+      "orb": 1.03,
+      "magnitude": 3.1,
+      "nature": "Saturn/Mars",
+      "meaning": "Destruction, cunning, deceit, but also forensic intelligence"
     },
     {
-      "star": "Alphecca",
-      "planet": "Uranus",
-      "orb": 1.89,
-      "magnitude": 2.2,
-      "nature": "Venus/Mercury",
-      "meaning": "Artistic talent, honor, fame, but shame if dishonorable"
+      "star": "Achernar",
+      "planet": "Venus",
+      "orb": 1.48,
+      "magnitude": 0.5,
+      "nature": "Jupiter",
+      "meaning": "Success in public office, religious authority"
     }
   ],
   "equal_houses": {

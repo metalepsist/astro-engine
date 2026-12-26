@@ -43,5 +43,26 @@
     "cycle_meaning": "dissemination, sharing wisdom, gratitude",
     "note": "The Moon is in Waning Gibbous phase at 78.5% illumination in Cancer. dissemination, sharing wisdom, gratitude."
   },
-  "upcoming_moon_phases": []
+  "upcoming_moon_phases": [
+    {
+      "phase": "Last Quarter",
+      "date_utc": "1985-11-05 20:14",
+      "julian_day": 2446375.3431
+    },
+    {
+      "phase": "New Moon",
+      "date_utc": "1985-11-12 14:23",
+      "julian_day": 2446382.0999
+    },
+    {
+      "phase": "First Quarter",
+      "date_utc": "1985-11-19 08:59",
+      "julian_day": 2446388.8747
+    },
+    {
+      "phase": "Full Moon",
+      "date_utc": "1985-11-27 12:47",
+      "julian_day": 2446397.0327
+    }
+  ]
 }

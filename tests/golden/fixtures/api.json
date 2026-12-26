@@ -1382,9 +1382,9 @@
           "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
         },
         "vertex": {
-          "longitude": 13.693,
-          "sign": "Aries",
-          "degree": 13.69,
+          "longitude": 35.653,
+          "sign": "Taurus",
+          "degree": 5.65,
           "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
         },
         "moon_phase_at_birth": {
@@ -1398,9 +1398,9 @@
           "note": "The Moon is in Waning Gibbous phase at 54.7% illumination in Pisces. dissemination, sharing wisdom, gratitude."
         },
         "black_moon_lilith": {
-          "longitude": 80.237,
-          "sign": "Gemini",
-          "degree_in_sign": 20.24,
+          "longitude": 234.919,
+          "sign": "Scorpio",
+          "degree_in_sign": 24.92,
           "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
         }
       },
@@ -1496,6 +1496,18 @@
           "interpretation": "Kite pattern with apex Venus: the Grand Trine talent finds directed expression through Venus's focus."
         },
         {
+          "kind": "MYSTIC_RECTANGLE",
+          "name": "Mystic Rectangle",
+          "planets": [
+            "Venus",
+            "Pluto",
+            "Jupiter",
+            "Neptune"
+          ],
+          "tightness": 60,
+          "interpretation": "Mystic Rectangle: two oppositions linked by harmonious aspects, creating tension that finds productive expression through Venus, Pluto, Jupiter, Neptune."
+        },
+        {
           "kind": "T_SQUARE",
           "name": "T-Square",
           "planets": [
@@ -1540,17 +1552,17 @@
       ],
       "fixed_star_conjunctions": [
         {
-          "star": "Rigel",
-          "planet": "Neptune",
-          "orb": 0.7,
-          "magnitude": 0.13,
-          "nature": "Jupiter/Saturn",
-          "meaning": "Benevolence, honor, lasting fame through inventive mind"
+          "star": "Canopus",
+          "planet": "Jupiter",
+          "orb": 1.11,
+          "magnitude": -0.7,
+          "nature": "Saturn/Jupiter",
+          "meaning": "Travel, voyages, positions of authority"
         },
         {
           "star": "Vega",
           "planet": "Neptune",
-          "orb": 1.3,
+          "orb": 1.49,
           "magnitude": 0.03,
           "nature": "Venus/Mercury",
           "meaning": "Artistic talent, charisma, idealism"
@@ -1558,7 +1570,7 @@
         {
           "star": "Sirius",
           "planet": "Jupiter",
-          "orb": 1.94,
+          "orb": 1.99,
           "magnitude": -1.5,
           "nature": "Jupiter/Mars",
           "meaning": "Fame, honor, wealth, loyalty, devotion to duty"
@@ -1812,7 +1824,7 @@
         "big_three": {
           "sun": "Capricorn",
           "moon": "Scorpio",
-          "ascendant": "Aries"
+          "ascendant": null
         }
       },
       "mode": "natal",
@@ -3125,8 +3137,8 @@
         "sade_sati": {
           "active": true,
           "phase": "setting",
-          "saturn_sign": "Aries",
-          "moon_sign": "Pisces"
+          "saturn_sign": "Pisces",
+          "moon_sign": "Aquarius"
         }
       },
       "life_phase": {
@@ -4119,7 +4131,7 @@
         "system": "Solar Return (Western Tropical)",
         "target_year": 2026,
         "return_moment_utc": "2026-06-15 11:17",
-        "julian_day": 2461206.97057,
+        "julian_day": 2461206.97025,
         "natal_sun_lon": 84.392,
         "return_sun_lon": 84.392,
         "precision": "~1 arcmin",
@@ -4132,23 +4144,23 @@
           },
           "ascendant": {
             "sign": "Cancer",
-            "deg_in_sign": 18.2,
-            "abs_lon": 108.2
+            "deg_in_sign": 18.105,
+            "abs_lon": 108.105
           },
           "midheaven": {
             "sign": "Pisces",
-            "deg_in_sign": 29.081,
-            "abs_lon": 359.081
+            "deg_in_sign": 28.955,
+            "abs_lon": 358.955
           },
           "descendant": {
             "sign": "Capricorn",
-            "deg_in_sign": 18.2,
-            "abs_lon": 288.2
+            "deg_in_sign": 18.11,
+            "abs_lon": 288.105
           },
           "imum_coeli": {
             "sign": "Virgo",
-            "deg_in_sign": 29.08,
-            "abs_lon": 179.081
+            "deg_in_sign": 28.95,
+            "abs_lon": 178.955
           },
           "chart_ruler": "Moon",
           "planets": {
@@ -4163,8 +4175,8 @@
             },
             "Moon": {
               "sign": "Gemini",
-              "deg_in_sign": 29.361,
-              "abs_lon": 89.361,
+              "deg_in_sign": 29.356,
+              "abs_lon": 89.356,
               "house": 12,
               "retrograde": false,
               "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -4418,8 +4430,8 @@
               "a": "Moon",
               "b": "North Node",
               "aspect": "trine",
-              "orb": 4.04,
-              "exact_sep": 115.96,
+              "orb": 4.05,
+              "exact_sep": 115.95,
               "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
               "applying": null
             },
@@ -4427,8 +4439,8 @@
               "a": "Moon",
               "b": "Neptune",
               "aspect": "square",
-              "orb": 4.92,
-              "exact_sep": 85.08,
+              "orb": 4.93,
+              "exact_sep": 85.07,
               "meaning": "friction, drive, growth forced through struggle",
               "applying": null
             },
@@ -4436,8 +4448,8 @@
               "a": "Sun",
               "b": "Moon",
               "aspect": "conjunction",
-              "orb": 4.97,
-              "exact_sep": 4.97,
+              "orb": 4.96,
+              "exact_sep": 4.96,
               "meaning": "fusion \u2014 energies merge, amplified, unified",
               "applying": null
             },
@@ -4943,30 +4955,30 @@
           },
           "ascendant": {
             "sign": "Aquarius",
-            "deg_in_sign": 25.936,
-            "abs_lon": 325.936
+            "deg_in_sign": 25.806,
+            "abs_lon": 325.806
           },
           "midheaven": {
             "sign": "Sagittarius",
-            "deg_in_sign": 11.091,
-            "abs_lon": 251.091
+            "deg_in_sign": 11.011,
+            "abs_lon": 251.011
           },
           "descendant": {
             "sign": "Leo",
-            "deg_in_sign": 25.94,
-            "abs_lon": 145.936
+            "deg_in_sign": 25.81,
+            "abs_lon": 145.806
           },
           "imum_coeli": {
             "sign": "Gemini",
-            "deg_in_sign": 11.09,
-            "abs_lon": 71.091
+            "deg_in_sign": 11.01,
+            "abs_lon": 71.011
           },
           "chart_ruler": "Saturn/Uranus",
           "planets": {
             "Sun": {
               "sign": "Taurus",
-              "deg_in_sign": 4.146,
-              "abs_lon": 34.146,
+              "deg_in_sign": 4.145,
+              "abs_lon": 34.145,
               "house": 4,
               "retrograde": false,
               "archetype": "identity, ego, vitality, the father, conscious will",
@@ -4974,8 +4986,8 @@
             },
             "Moon": {
               "sign": "Leo",
-              "deg_in_sign": 6.718,
-              "abs_lon": 126.718,
+              "deg_in_sign": 6.715,
+              "abs_lon": 126.715,
               "house": 7,
               "retrograde": false,
               "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -4992,8 +5004,8 @@
             },
             "Venus": {
               "sign": "Gemini",
-              "deg_in_sign": 0.182,
-              "abs_lon": 60.182,
+              "deg_in_sign": 0.181,
+              "abs_lon": 60.181,
               "house": 5,
               "retrograde": false,
               "archetype": "love, beauty, values, art, money, what we attract",
@@ -5265,8 +5277,8 @@
               "a": "Moon",
               "b": "Neptune",
               "aspect": "trine",
-              "orb": 3.68,
-              "exact_sep": 123.68,
+              "orb": 3.67,
+              "exact_sep": 123.67,
               "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
               "applying": null
             },
@@ -5283,8 +5295,8 @@
               "a": "Moon",
               "b": "Mars",
               "aspect": "trine",
-              "orb": 4.51,
-              "exact_sep": 115.49,
+              "orb": 4.52,
+              "exact_sep": 115.48,
               "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
               "applying": null
             },
@@ -9271,7 +9283,7 @@
         "big_three": {
           "sun": "Taurus",
           "moon": "Sagittarius",
-          "ascendant": "Leo"
+          "ascendant": null
         }
       },
       "mode": "flying_stars",
@@ -9465,7 +9477,7 @@
         "big_three": {
           "sun": "Pisces",
           "moon": "Sagittarius",
-          "ascendant": "Gemini"
+          "ascendant": null
         }
       },
       "mode": "purple_white",
@@ -10282,13 +10294,15 @@
           "mc_longitude": 262.62,
           "ic_longitude": 82.62,
           "ascendant_band": {
-            "longitude": 262.62,
+            "longitude": 150.84,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 23.32,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 82.62,
-            "latitude_hint_deg": -23.32
+            "longitude": 14.39,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 23.32
           },
           "themes": "identity, vitality, leadership, visibility, the father"
         },
@@ -10296,13 +10310,15 @@
           "mc_longitude": 168.57,
           "ic_longitude": 348.57,
           "ascendant_band": {
-            "longitude": 168.57,
+            "longitude": 82.34,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -4.37,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 348.57,
-            "latitude_hint_deg": 4.37
+            "longitude": 254.79,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -4.37
           },
           "themes": "emotions, home, mother, the public, nurture, fluctuations"
         },
@@ -10310,13 +10326,15 @@
           "mc_longitude": 243.01,
           "ic_longitude": 63.01,
           "ascendant_band": {
-            "longitude": 243.01,
+            "longitude": 133.37,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 21.34,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 63.01,
-            "latitude_hint_deg": -21.34
+            "longitude": 352.66,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 21.34
           },
           "themes": "communication, learning, commerce, travel, writing"
         },
@@ -10324,13 +10342,15 @@
           "mc_longitude": 225.37,
           "ic_longitude": 45.37,
           "ascendant_band": {
-            "longitude": 225.37,
+            "longitude": 119.63,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 17.5,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 45.37,
-            "latitude_hint_deg": -17.5
+            "longitude": 331.12,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 17.5
           },
           "themes": "love, art, beauty, money, attraction, partnership"
         },
@@ -10338,13 +10358,15 @@
           "mc_longitude": 189.05,
           "ic_longitude": 9.05,
           "ascendant_band": {
-            "longitude": 189.05,
+            "longitude": 95.22,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 4.44,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 9.05,
-            "latitude_hint_deg": -4.44
+            "longitude": 282.88,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 4.44
           },
           "themes": "drive, conflict, action, athletic, accidents, sex"
         },
@@ -10352,13 +10374,15 @@
           "mc_longitude": 286.02,
           "ic_longitude": 106.02,
           "ascendant_band": {
-            "longitude": 286.02,
+            "longitude": 175.15,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 22.49,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 106.02,
-            "latitude_hint_deg": -22.49
+            "longitude": 36.89,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 22.49
           },
           "themes": "expansion, luck, faith, higher learning, travel, opportunity"
         },
@@ -10366,13 +10390,15 @@
           "mc_longitude": 114.6,
           "ic_longitude": 294.6,
           "ascendant_band": {
-            "longitude": 114.6,
+            "longitude": 44.22,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -21.31,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 294.6,
-            "latitude_hint_deg": 21.31
+            "longitude": 184.99,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -21.31
           },
           "themes": "discipline, restriction, hard work, karma, time, loneliness"
         },
@@ -10380,13 +10406,15 @@
           "mc_longitude": 97.59,
           "ic_longitude": 277.59,
           "ascendant_band": {
-            "longitude": 97.59,
+            "longitude": 29.22,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -23.19,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 277.59,
-            "latitude_hint_deg": 23.19
+            "longitude": 165.96,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -23.19
           },
           "themes": "sudden change, awakening, freedom, disruption, innovation"
         },
@@ -10394,13 +10422,15 @@
           "mc_longitude": 103.61,
           "ic_longitude": 283.61,
           "ascendant_band": {
-            "longitude": 103.61,
+            "longitude": 34.74,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -22.74,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 283.61,
-            "latitude_hint_deg": 22.74
+            "longitude": 172.47,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -22.74
           },
           "themes": "dreams, dissolution, spirituality, escapism, confusion"
         },
@@ -10408,13 +10438,15 @@
           "mc_longitude": 41.65,
           "ic_longitude": 221.65,
           "ascendant_band": {
-            "longitude": 41.65,
+            "longitude": 326.37,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -16.45,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 221.65,
-            "latitude_hint_deg": 16.45
+            "longitude": 116.93,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -16.45
           },
           "themes": "transformation, power, death/rebirth, obsession, shadow"
         },
@@ -10422,13 +10454,15 @@
           "mc_longitude": 130.85,
           "ic_longitude": 310.85,
           "ascendant_band": {
-            "longitude": 130.85,
+            "longitude": 56.91,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": -17.83,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 310.85,
-            "latitude_hint_deg": 17.83
+            "longitude": 204.78,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": -17.83
           },
           "themes": "destiny, growth edge, the unfamiliar, karmic pull"
         },
@@ -10436,13 +10470,15 @@
           "mc_longitude": 310.85,
           "ic_longitude": 130.85,
           "ascendant_band": {
-            "longitude": 310.85,
+            "longitude": 204.78,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 17.83,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 130.85,
-            "latitude_hint_deg": -17.83
+            "longitude": 56.91,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 17.83
           },
           "themes": "past life, comfort zone, release, innate skill"
         },
@@ -10450,13 +10486,15 @@
           "mc_longitude": 285.97,
           "ic_longitude": 105.97,
           "ascendant_band": {
-            "longitude": 285.97,
+            "longitude": 175.1,
+            "at_latitude": 40.7128,
             "latitude_hint_deg": 22.49,
-            "note": "ASC line is a curve; latitude shown is the planet's declination"
+            "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
           },
           "descendant_band": {
-            "longitude": 105.97,
-            "latitude_hint_deg": -22.49
+            "longitude": 36.85,
+            "at_latitude": 40.7128,
+            "latitude_hint_deg": 22.49
           },
           "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
         }
@@ -10504,7 +10542,7 @@
         "big_three": {
           "sun": "Capricorn",
           "moon": "Scorpio",
-          "ascendant": "Aries"
+          "ascendant": null
         }
       },
       "mode": "panchang",
@@ -10875,7 +10913,7 @@
         "big_three": {
           "sun": "Capricorn",
           "moon": "Scorpio",
-          "ascendant": "Aries"
+          "ascendant": null
         }
       },
       "mode": "moon_phase",
@@ -10889,7 +10927,28 @@
         "cycle_meaning": "release, letting go, restructuring, forgiveness",
         "note": "The Moon is in Last Quarter phase at 25.9% illumination in Scorpio. release, letting go, restructuring, forgiveness."
       },
-      "upcoming_moon_phases": []
+      "upcoming_moon_phases": [
+        {
+          "phase": "New Moon",
+          "date_utc": "2000-01-06 18:13",
+          "julian_day": 2451550.2595
+        },
+        {
+          "phase": "First Quarter",
+          "date_utc": "2000-01-14 13:43",
+          "julian_day": 2451558.072
+        },
+        {
+          "phase": "Full Moon",
+          "date_utc": "2000-01-21 04:40",
+          "julian_day": 2451564.6951
+        },
+        {
+          "phase": "Last Quarter",
+          "date_utc": "2000-01-28 07:55",
+          "julian_day": 2451571.8299
+        }
+      ]
     }
   },
   "planetary_hours": {
@@ -10928,160 +10987,190 @@
         "big_three": {
           "sun": "Capricorn",
           "moon": "Scorpio",
-          "ascendant": "Aries"
+          "ascendant": null
         }
       },
       "mode": "planetary_hours",
       "planetary_hours": {
         "date_utc": "2000-01-01",
-        "weekday_ruler": "Mercury",
-        "sunrise_approx_utc": "07:16",
-        "day_length": "9h 27m",
-        "night_length": "14h 32m",
+        "planetary_day": "2000-01-01",
+        "weekday_ruler": "Saturn",
+        "sunrise_approx_utc": "22:46",
+        "sunset_approx_utc": "08:23",
+        "day_length": "9h 37m",
+        "night_length": "14h 23m",
+        "current_hour": {
+          "hour": 6,
+          "ruler": "Mercury"
+        },
         "hours": [
           {
             "hour": 1,
-            "ruler": "Mercury",
+            "ruler": "Saturn",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "1999-12-31 22:46"
           },
           {
             "hour": 2,
-            "ruler": "Moon",
+            "ruler": "Jupiter",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "1999-12-31 23:34"
           },
           {
             "hour": 3,
-            "ruler": "Saturn",
+            "ruler": "Mars",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 00:23"
           },
           {
             "hour": 4,
-            "ruler": "Jupiter",
+            "ruler": "Sun",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 01:11"
           },
           {
             "hour": 5,
-            "ruler": "Mars",
+            "ruler": "Venus",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 01:59"
           },
           {
             "hour": 6,
-            "ruler": "Sun",
+            "ruler": "Mercury",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 02:47"
           },
           {
             "hour": 7,
-            "ruler": "Venus",
+            "ruler": "Moon",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 03:35"
           },
           {
             "hour": 8,
-            "ruler": "Mercury",
+            "ruler": "Saturn",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 04:23"
           },
           {
             "hour": 9,
-            "ruler": "Moon",
+            "ruler": "Jupiter",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 05:11"
           },
           {
             "hour": 10,
-            "ruler": "Saturn",
+            "ruler": "Mars",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 05:59"
           },
           {
             "hour": 11,
-            "ruler": "Jupiter",
+            "ruler": "Sun",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 06:47"
           },
           {
             "hour": 12,
-            "ruler": "Mars",
+            "ruler": "Venus",
             "is_daytime": true,
-            "approx_duration_min": 47
+            "approx_duration_min": 48,
+            "start_utc": "2000-01-01 07:35"
           },
           {
             "hour": 13,
-            "ruler": "Sun",
+            "ruler": "Mercury",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 08:23"
           },
           {
             "hour": 14,
-            "ruler": "Venus",
+            "ruler": "Moon",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 09:35"
           },
           {
             "hour": 15,
-            "ruler": "Mercury",
+            "ruler": "Saturn",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 10:47"
           },
           {
             "hour": 16,
-            "ruler": "Moon",
+            "ruler": "Jupiter",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 11:59"
           },
           {
             "hour": 17,
-            "ruler": "Saturn",
+            "ruler": "Mars",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 13:11"
           },
           {
             "hour": 18,
-            "ruler": "Jupiter",
+            "ruler": "Sun",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 14:23"
           },
           {
             "hour": 19,
-            "ruler": "Mars",
+            "ruler": "Venus",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 15:35"
           },
           {
             "hour": 20,
-            "ruler": "Sun",
+            "ruler": "Mercury",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 16:47"
           },
           {
             "hour": 21,
-            "ruler": "Venus",
+            "ruler": "Moon",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 17:59"
           },
           {
             "hour": 22,
-            "ruler": "Mercury",
+            "ruler": "Saturn",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 19:11"
           },
           {
             "hour": 23,
-            "ruler": "Moon",
+            "ruler": "Jupiter",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 20:23"
           },
           {
             "hour": 24,
-            "ruler": "Saturn",
+            "ruler": "Mars",
             "is_daytime": false,
-            "approx_duration_min": 73
+            "approx_duration_min": 72,
+            "start_utc": "2000-01-01 21:35"
           }
         ],
         "note": "Planetary hours follow the Chaldean sequence. Day hours run sunrise-to-sunset, night hours sunset-to-sunrise. The hour ruler colors the energy of actions taken in that hour."

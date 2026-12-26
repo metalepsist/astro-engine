@@ -48,23 +48,23 @@
       },
       "ascendant": {
         "sign": "Aries",
-        "deg_in_sign": 12.027,
-        "abs_lon": 12.027
+        "deg_in_sign": 12.208,
+        "abs_lon": 12.208
       },
       "midheaven": {
         "sign": "Capricorn",
-        "deg_in_sign": 6.388,
-        "abs_lon": 276.388
+        "deg_in_sign": 6.485,
+        "abs_lon": 276.485
       },
       "descendant": {
         "sign": "Libra",
-        "deg_in_sign": 12.03,
-        "abs_lon": 192.027
+        "deg_in_sign": 12.21,
+        "abs_lon": 192.208
       },
       "imum_coeli": {
         "sign": "Cancer",
-        "deg_in_sign": 6.39,
-        "abs_lon": 96.388
+        "deg_in_sign": 6.49,
+        "abs_lon": 96.485
       },
       "chart_ruler": "Mars",
       "planets": {
@@ -79,8 +79,8 @@
         },
         "Moon": {
           "sign": "Pisces",
-          "deg_in_sign": 18.945,
-          "abs_lon": 348.945,
+          "deg_in_sign": 18.949,
+          "abs_lon": 348.949,
           "house": 12,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -325,8 +325,8 @@
           "a": "Moon",
           "b": "Mercury",
           "aspect": "square",
-          "orb": 3.02,
-          "exact_sep": 93.02,
+          "orb": 3.03,
+          "exact_sep": 93.03,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },

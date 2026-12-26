@@ -37,7 +37,7 @@
     "system": "Planetary Return (Venus)",
     "planet": "Venus",
     "target_year": 2027,
-    "return_moment_utc": "2027-05-30 13:46",
+    "return_moment_utc": "2027-05-30 13:45",
     "natal_longitude": 49.103,
     "orbital_period_years": 0.6152,
     "chart": {
@@ -49,23 +49,23 @@
       },
       "ascendant": {
         "sign": "Leo",
-        "deg_in_sign": 5.286,
-        "abs_lon": 125.286
+        "deg_in_sign": 5.155,
+        "abs_lon": 125.155
       },
       "midheaven": {
         "sign": "Aries",
-        "deg_in_sign": 22.132,
-        "abs_lon": 22.132
+        "deg_in_sign": 21.955,
+        "abs_lon": 21.955
       },
       "descendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 5.29,
-        "abs_lon": 305.286
+        "deg_in_sign": 5.16,
+        "abs_lon": 305.155
       },
       "imum_coeli": {
         "sign": "Libra",
-        "deg_in_sign": 22.13,
-        "abs_lon": 202.132
+        "deg_in_sign": 21.95,
+        "abs_lon": 201.955
       },
       "chart_ruler": "Sun",
       "planets": {
@@ -80,8 +80,8 @@
         },
         "Moon": {
           "sign": "Aries",
-          "deg_in_sign": 1.644,
-          "abs_lon": 1.644,
+          "deg_in_sign": 1.638,
+          "abs_lon": 1.638,
           "house": 9,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -89,8 +89,8 @@
         },
         "Mercury": {
           "sign": "Cancer",
-          "deg_in_sign": 1.657,
-          "abs_lon": 91.657,
+          "deg_in_sign": 1.656,
+          "abs_lon": 91.656,
           "house": 12,
           "retrograde": false,
           "archetype": "mind, communication, intellect, learning, siblings",
@@ -107,8 +107,8 @@
         },
         "Mars": {
           "sign": "Virgo",
-          "deg_in_sign": 6.523,
-          "abs_lon": 156.523,
+          "deg_in_sign": 6.522,
+          "abs_lon": 156.522,
           "house": 2,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -254,8 +254,8 @@
           "a": "Moon",
           "b": "Mercury",
           "aspect": "square",
-          "orb": 0.01,
-          "exact_sep": 90.01,
+          "orb": 0.02,
+          "exact_sep": 90.02,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },

@@ -37,7 +37,7 @@
     "system": "Solar Return (Western Tropical)",
     "target_year": 1986,
     "return_moment_utc": "1986-11-03 01:34",
-    "julian_day": 2446737.5654,
+    "julian_day": 2446737.56534,
     "natal_sun_lon": 220.344,
     "return_sun_lon": 220.344,
     "precision": "~1 arcmin",
@@ -50,23 +50,23 @@
       },
       "ascendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 15.543,
-        "abs_lon": 315.543
+        "deg_in_sign": 15.527,
+        "abs_lon": 315.527
       },
       "midheaven": {
         "sign": "Scorpio",
-        "deg_in_sign": 9.17,
-        "abs_lon": 219.17
+        "deg_in_sign": 9.15,
+        "abs_lon": 219.15
       },
       "descendant": {
         "sign": "Leo",
-        "deg_in_sign": 15.54,
-        "abs_lon": 135.543
+        "deg_in_sign": 15.53,
+        "abs_lon": 135.527
       },
       "imum_coeli": {
         "sign": "Taurus",
-        "deg_in_sign": 9.17,
-        "abs_lon": 39.17
+        "deg_in_sign": 9.15,
+        "abs_lon": 39.15
       },
       "chart_ruler": "Saturn/Uranus",
       "planets": {
@@ -81,8 +81,8 @@
         },
         "Moon": {
           "sign": "Scorpio",
-          "deg_in_sign": 21.472,
-          "abs_lon": 231.472,
+          "deg_in_sign": 21.471,
+          "abs_lon": 231.471,
           "house": 10,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -363,8 +363,8 @@
           "a": "Moon",
           "b": "Mars",
           "aspect": "square",
-          "orb": 6.6,
-          "exact_sep": 83.4,
+          "orb": 6.59,
+          "exact_sep": 83.41,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },

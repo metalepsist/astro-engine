@@ -62,12 +62,16 @@ def to_utc(data: BirthData) -> tuple[datetime, dict[str, Any]]:
     y = data["year"]
     mo = data["month"]
     d = data["day"]
-    h = int(data.get("hour", 12))
-    mi = int(data.get("minute", 0))
+    h, mi = _clock_time(data)
     info: dict[str, Any] = {"time_known": data.get("time_known", True)}
     if not info["time_known"]:
         h, mi = 12, 0
         info["note"] = "birth time unknown — defaulted to local noon; houses/Asc/Moon-degree are approximate"
+    elif data.get("hour") is None:
+        info["note"] = (
+            "no hour given — noon was assumed; if the birth time is unknown, pass time_known: false, "
+            "otherwise the ascendant and houses are arbitrary"
+        )
     tz = data.get("tz")
     off = data.get("utc_offset")
     naive_local = checked_datetime(y, mo, d, h, mi)
@@ -76,18 +80,33 @@ def to_utc(data: BirthData) -> tuple[datetime, dict[str, Any]]:
             local = naive_local.replace(tzinfo=ZoneInfo(tz))
             utc = local.astimezone(timezone.utc).replace(tzinfo=None)
             info["tz_used"] = tz
+            other = naive_local.replace(tzinfo=local.tzinfo, fold=1).utcoffset()
+            if other != local.utcoffset() and info["time_known"]:
+                info["tz_note"] = (
+                    "the clocks changed at this local time, so it happened twice or not at all; "
+                    "the offset from before the change was applied"
+                )
             info["utc_offset_applied"] = local.utcoffset().total_seconds() / 3600  # type: ignore[union-attr]
             return utc, info
-        except Exception:
+        except (KeyError, ValueError, OSError, TypeError):
             pass  # unknown zone name: fall through to offset / estimate
+    problem = f"unknown timezone {tz!r}" if tz else "no timezone given"
+    if tz and off is not None:
+        info["tz_note"] = f"{problem} — used utc_offset instead"
     if off is None:
         off = round(data.get("lng", 0.0) / 15.0)
         info["tz_note"] = (
-            f"no timezone given — estimated UTC offset {off:+d}h from longitude (may be off; ask user for tz)"
+            f"{problem} — estimated UTC offset {off:+d}h from longitude (may be off; ask user for tz)"
         )
     utc = naive_local - timedelta(hours=off)
     info["utc_offset_applied"] = off
     return utc, info
+
+
+def _clock_time(data: BirthData) -> tuple[int, int]:
+    """``(hour, minute)`` as given; noon when ``hour`` is absent or None."""
+    hour, minute = data.get("hour"), data.get("minute")
+    return (12, 0) if hour is None else (int(hour), int(minute or 0))
 
 
 def gender_of(value: Any) -> str | None:
@@ -102,9 +121,7 @@ def gender_of(value: Any) -> str | None:
 
 def local_datetime(data: BirthData) -> datetime:
     """The naive local birth datetime as given (noon when ``hour`` is absent)."""
-    return checked_datetime(
-        data["year"], data["month"], data["day"], int(data.get("hour", 12)), int(data.get("minute", 0))
-    )
+    return checked_datetime(data["year"], data["month"], data["day"], *_clock_time(data))
 
 
 def normalize_birth(d: Any) -> Any:
@@ -125,17 +142,20 @@ def normalize_birth(d: Any) -> Any:
     if "lat" not in d and "latitude" in d:
         d["lat"] = d["latitude"]
     if "year" not in d and isinstance(d.get("date"), str):
-        try:
-            y, mo, dy = d["date"].strip().split("T")[0].split("-")[:3]
-            d["year"], d["month"], d["day"] = int(y), int(mo), int(dy)
-        except Exception:
-            pass
+        m = re.match(r"(\d{1,4})-(\d{1,2})-(\d{1,2})(?:[T ](.+))?$", d["date"].strip())
+        if not m:
+            raise InputError(f"date must be written as YYYY-MM-DD, got {d['date']!r}")
+        d["year"], d["month"], d["day"] = (int(x) for x in m.groups()[:3])
+        if m[4] and "time" not in d:
+            d["time"] = m[4]
     if "hour" not in d and isinstance(d.get("time"), str):
-        try:
-            hh, mm = (d["time"].strip().split(":") + ["0"])[:2]
-            d["hour"], d["minute"] = int(hh), int(mm)
-        except Exception:
-            pass
+        m = re.match(r"(\d{1,2})(?::(\d{1,2})(?::\d{1,2}(?:\.\d+)?)?)?$", d["time"].strip())
+        if not m:
+            raise InputError(
+                f"time must be written as HH:MM on the 24-hour clock, got {d['time']!r}; "
+                "for an unknown time leave it out and pass time_known: false"
+            )
+        d["hour"], d["minute"] = int(m[1]), int(m[2] or 0)
     if isinstance(d.get("partner"), dict):
         normalize_birth(d["partner"])
     return d

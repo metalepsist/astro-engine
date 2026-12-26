@@ -48,23 +48,23 @@
       },
       "ascendant": {
         "sign": "Pisces",
-        "deg_in_sign": 7.424,
-        "abs_lon": 337.424
+        "deg_in_sign": 7.446,
+        "abs_lon": 337.446
       },
       "midheaven": {
         "sign": "Sagittarius",
-        "deg_in_sign": 5.103,
-        "abs_lon": 245.103
+        "deg_in_sign": 5.129,
+        "abs_lon": 245.129
       },
       "descendant": {
         "sign": "Virgo",
-        "deg_in_sign": 7.42,
-        "abs_lon": 157.424
+        "deg_in_sign": 7.45,
+        "abs_lon": 157.446
       },
       "imum_coeli": {
         "sign": "Gemini",
-        "deg_in_sign": 5.1,
-        "abs_lon": 65.103
+        "deg_in_sign": 5.13,
+        "abs_lon": 65.129
       },
       "chart_ruler": "Jupiter/Neptune",
       "planets": {
@@ -79,8 +79,8 @@
         },
         "Moon": {
           "sign": "Cancer",
-          "deg_in_sign": 5.622,
-          "abs_lon": 95.622,
+          "deg_in_sign": 5.623,
+          "abs_lon": 95.623,
           "house": 5,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",

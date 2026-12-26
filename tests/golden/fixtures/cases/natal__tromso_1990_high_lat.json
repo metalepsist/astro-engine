@@ -973,16 +973,16 @@
   },
   "special_points": {
     "part_of_fortune": {
-      "longitude": 193.385,
-      "sign": "Libra",
-      "degree": 13.38,
-      "sect": "night",
+      "longitude": 154.861,
+      "sign": "Virgo",
+      "degree": 4.86,
+      "sect": "day",
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 354.123,
+      "longitude": 344.881,
       "sign": "Pisces",
-      "degree": 24.12,
+      "degree": 14.88,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -996,85 +996,97 @@
       "note": "The Moon is in Waning Crescent phase at 2.8% illumination in Gemini. surrender, rest, reflection, preparation for renewal."
     },
     "black_moon_lilith": {
-      "longitude": 80.3,
-      "sign": "Gemini",
-      "degree_in_sign": 20.3,
+      "longitude": 235.548,
+      "sign": "Scorpio",
+      "degree_in_sign": 25.55,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
   "arabic_parts": {
     "Pars Fortuna": {
-      "longitude": 193.385,
-      "sign": "Libra",
-      "degree_in_sign": 13.38,
-      "sect_used": "night",
-      "meaning": "Natural prosperity, joy, physical well-being"
-    },
-    "Pars Spiritus": {
       "longitude": 154.861,
       "sign": "Virgo",
       "degree_in_sign": 4.86,
-      "sect_used": "night",
+      "sect_used": "day",
+      "meaning": "Natural prosperity, joy, physical well-being"
+    },
+    "Pars Spiritus": {
+      "longitude": 193.385,
+      "sign": "Libra",
+      "degree_in_sign": 13.38,
+      "sect_used": "day",
       "meaning": "The soul's purpose, spiritual calling, inner vision"
     },
     "Pars Amoris": {
-      "longitude": 208.148,
-      "sign": "Libra",
-      "degree_in_sign": 28.15,
-      "sect_used": "night",
+      "longitude": 140.098,
+      "sign": "Leo",
+      "degree_in_sign": 20.1,
+      "sect_used": "day",
       "meaning": "Love nature, romantic destiny, capacity for intimacy"
     },
     "Pars Fidei": {
-      "longitude": 37.252,
-      "sign": "Taurus",
-      "degree_in_sign": 7.25,
-      "sect_used": "night",
+      "longitude": 310.994,
+      "sign": "Aquarius",
+      "degree_in_sign": 10.99,
+      "sect_used": "day",
       "meaning": "Faith, religion, philosophical convictions, trust"
     },
     "Pars Valetudinis": {
-      "longitude": 118.871,
-      "sign": "Cancer",
-      "degree_in_sign": 28.87,
-      "sect_used": "night",
+      "longitude": 229.375,
+      "sign": "Scorpio",
+      "degree_in_sign": 19.38,
+      "sect_used": "day",
       "meaning": "Health vulnerabilities, physical constitution"
     },
     "Pars Magistrix": {
-      "longitude": 156.732,
-      "sign": "Virgo",
-      "degree_in_sign": 6.73,
-      "sect_used": "night",
+      "longitude": 191.514,
+      "sign": "Libra",
+      "degree_in_sign": 11.51,
+      "sect_used": "day",
       "meaning": "Career authority, professional recognition, vocation"
     },
     "Pars Victus": {
-      "longitude": 180.232,
-      "sign": "Libra",
-      "degree_in_sign": 0.23,
-      "sect_used": "night",
+      "longitude": 168.014,
+      "sign": "Virgo",
+      "degree_in_sign": 18.01,
+      "sect_used": "day",
       "meaning": "Daily life, livelihood, routine patterns"
     },
     "Pars Sororis": {
-      "longitude": 188.886,
-      "sign": "Libra",
-      "degree_in_sign": 8.89,
-      "sect_used": "night",
+      "longitude": 159.36,
+      "sign": "Virgo",
+      "degree_in_sign": 9.36,
+      "sect_used": "day",
       "meaning": "Sisters, close female friends, feminine bonds"
     },
     "Pars Fratris": {
-      "longitude": 0.598,
-      "sign": "Aries",
-      "degree_in_sign": 0.6,
-      "sect_used": "night",
+      "longitude": 347.648,
+      "sign": "Pisces",
+      "degree_in_sign": 17.65,
+      "sect_used": "day",
       "meaning": "Brothers, close male friends, masculine bonds"
     },
     "Pars Nuptiae": {
-      "longitude": 52.015,
-      "sign": "Taurus",
-      "degree_in_sign": 22.02,
-      "sect_used": "night",
+      "longitude": 296.231,
+      "sign": "Capricorn",
+      "degree_in_sign": 26.23,
+      "sect_used": "day",
       "meaning": "Marriage, committed partnerships, vows"
     }
   },
   "aspect_patterns": [
+    {
+      "kind": "YOD",
+      "name": "Yod (Finger of Fate)",
+      "planets": [
+        "Pluto",
+        "Mercury",
+        "Mars"
+      ],
+      "apex": "Pluto",
+      "tightness": 77,
+      "interpretation": "Yod with apex Pluto in Scorpio: a fated sense of purpose that requires constant adjustment between Mercury and Mars."
+    },
     {
       "kind": "T_SQUARE",
       "name": "T-Square",
@@ -1120,41 +1132,33 @@
   ],
   "fixed_star_conjunctions": [
     {
-      "star": "Achernar",
-      "planet": "Mars",
-      "orb": 0.27,
-      "magnitude": 0.5,
-      "nature": "Jupiter",
-      "meaning": "Success in public office, religious authority"
-    },
-    {
-      "star": "Aldebaran",
-      "planet": "Moon",
-      "orb": 0.52,
-      "magnitude": 0.85,
-      "nature": "Mars",
-      "meaning": "Honor, integrity, public prominence, but potential for failure"
-    },
-    {
       "star": "Rigel",
-      "planet": "Neptune",
-      "orb": 0.56,
+      "planet": "Mercury",
+      "orb": 0.07,
       "magnitude": 0.13,
       "nature": "Jupiter/Saturn",
       "meaning": "Benevolence, honor, lasting fame through inventive mind"
     },
     {
-      "star": "Canopus",
+      "star": "Algol",
       "planet": "Venus",
-      "orb": 0.76,
-      "magnitude": -0.7,
+      "orb": 0.28,
+      "magnitude": 2.1,
       "nature": "Saturn/Jupiter",
-      "meaning": "Travel, voyages, positions of authority"
+      "meaning": "Intense passion, confronting the shadow, potential for violence or transformation"
+    },
+    {
+      "star": "Aldebaran",
+      "planet": "Moon",
+      "orb": 0.86,
+      "magnitude": 0.85,
+      "nature": "Mars",
+      "meaning": "Honor, integrity, public prominence, but potential for failure"
     },
     {
       "star": "Betelgeuse",
       "planet": "Sun",
-      "orb": 0.78,
+      "orb": 1.16,
       "magnitude": 0.5,
       "nature": "Mars/Mercury",
       "meaning": "Military honor, ambition, but potential for rashness"
@@ -1162,7 +1166,7 @@
     {
       "star": "Vega",
       "planet": "Neptune",
-      "orb": 1.44,
+      "orb": 1.63,
       "magnitude": 0.03,
       "nature": "Venus/Mercury",
       "meaning": "Artistic talent, charisma, idealism"

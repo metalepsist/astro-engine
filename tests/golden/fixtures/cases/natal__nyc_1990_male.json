@@ -1013,9 +1013,9 @@
       "meaning": "The Part of Fortune represents the intersection of spirit (Sun), soul (Moon), and body (Ascendant) \u2014 a point of natural prosperity, joy, and physical well-being in the chart."
     },
     "vertex": {
-      "longitude": 13.693,
-      "sign": "Aries",
-      "degree": 13.69,
+      "longitude": 35.653,
+      "sign": "Taurus",
+      "degree": 5.65,
       "meaning": "The Vertex is the 'electric ascendant' \u2014 a point of fated encounters, significant relationships, and destined events, especially in synastry."
     },
     "moon_phase_at_birth": {
@@ -1029,9 +1029,9 @@
       "note": "The Moon is in Waning Gibbous phase at 54.7% illumination in Pisces. dissemination, sharing wisdom, gratitude."
     },
     "black_moon_lilith": {
-      "longitude": 80.237,
-      "sign": "Gemini",
-      "degree_in_sign": 20.24,
+      "longitude": 234.919,
+      "sign": "Scorpio",
+      "degree_in_sign": 24.92,
       "meaning": "Black Moon Lilith represents the shadow self \u2014 repressed desires, primal instincts, and where one rejects conformity. It reveals where raw authenticity meets social conditioning."
     }
   },
@@ -1127,6 +1127,18 @@
       "interpretation": "Kite pattern with apex Venus: the Grand Trine talent finds directed expression through Venus's focus."
     },
     {
+      "kind": "MYSTIC_RECTANGLE",
+      "name": "Mystic Rectangle",
+      "planets": [
+        "Venus",
+        "Pluto",
+        "Jupiter",
+        "Neptune"
+      ],
+      "tightness": 60,
+      "interpretation": "Mystic Rectangle: two oppositions linked by harmonious aspects, creating tension that finds productive expression through Venus, Pluto, Jupiter, Neptune."
+    },
+    {
       "kind": "T_SQUARE",
       "name": "T-Square",
       "planets": [
@@ -1171,17 +1183,17 @@
   ],
   "fixed_star_conjunctions": [
     {
-      "star": "Rigel",
-      "planet": "Neptune",
-      "orb": 0.7,
-      "magnitude": 0.13,
-      "nature": "Jupiter/Saturn",
-      "meaning": "Benevolence, honor, lasting fame through inventive mind"
+      "star": "Canopus",
+      "planet": "Jupiter",
+      "orb": 1.11,
+      "magnitude": -0.7,
+      "nature": "Saturn/Jupiter",
+      "meaning": "Travel, voyages, positions of authority"
     },
     {
       "star": "Vega",
       "planet": "Neptune",
-      "orb": 1.3,
+      "orb": 1.49,
       "magnitude": 0.03,
       "nature": "Venus/Mercury",
       "meaning": "Artistic talent, charisma, idealism"
@@ -1189,7 +1201,7 @@
     {
       "star": "Sirius",
       "planet": "Jupiter",
-      "orb": 1.94,
+      "orb": 1.99,
       "magnitude": -1.5,
       "nature": "Jupiter/Mars",
       "meaning": "Fame, honor, wealth, loyalty, devotion to duty"

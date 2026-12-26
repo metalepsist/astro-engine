@@ -30,7 +30,7 @@
     "big_three": {
       "sun": "Capricorn",
       "moon": "Scorpio",
-      "ascendant": "Aries"
+      "ascendant": null
     }
   },
   "mode": "moon_phase",
@@ -44,5 +44,26 @@
     "cycle_meaning": "release, letting go, restructuring, forgiveness",
     "note": "The Moon is in Last Quarter phase at 25.9% illumination in Scorpio. release, letting go, restructuring, forgiveness."
   },
-  "upcoming_moon_phases": []
+  "upcoming_moon_phases": [
+    {
+      "phase": "New Moon",
+      "date_utc": "2000-01-06 18:13",
+      "julian_day": 2451550.2595
+    },
+    {
+      "phase": "First Quarter",
+      "date_utc": "2000-01-14 13:43",
+      "julian_day": 2451558.072
+    },
+    {
+      "phase": "Full Moon",
+      "date_utc": "2000-01-21 04:40",
+      "julian_day": 2451564.6951
+    },
+    {
+      "phase": "Last Quarter",
+      "date_utc": "2000-01-28 07:55",
+      "julian_day": 2451571.8299
+    }
+  ]
 }
