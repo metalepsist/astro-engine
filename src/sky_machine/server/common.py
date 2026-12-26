@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import tempfile
 import urllib.parse
 import urllib.request
 from importlib import resources
@@ -26,13 +28,23 @@ def read_reference(name: str) -> str:
 def load_profiles(path: str) -> dict[str, Any]:
     if not os.path.exists(path):
         return {}
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)  # type: ignore[no-any-return]
 
 
 def save_profiles(path: str, profiles: dict[str, Any]) -> None:
-    with open(path, "w") as f:
-        json.dump(profiles, f, indent=2)
+    """Replace the file in one step, so an interrupted write cannot destroy the saved profiles."""
+    path = os.path.realpath(path)
+    fd, temporary = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".astro_profiles.")
+    try:
+        with open(fd, "w", encoding="utf-8") as f:
+            json.dump(profiles, f, indent=2)
+        if os.path.exists(path):
+            shutil.copymode(path, temporary)
+        os.replace(temporary, path)
+    except BaseException:
+        os.unlink(temporary)
+        raise
 
 
 def geocode(city: str, user_agent: str, timeout: float | None = None) -> dict[str, Any] | None:

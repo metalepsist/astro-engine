@@ -34,7 +34,7 @@ from pydantic import BaseModel, Field
 
 from .. import __version__
 from ..inputs import InputError
-from ..profile import calculate_full_profile
+from ..profile import MODES, calculate_full_profile
 from . import mcp_server as _mcp_mod
 from .common import geocode as _geocode
 from .common import load_profiles, read_reference, save_profiles
@@ -204,10 +204,10 @@ async def add_request_context(request: Request, call_next):
 async def get_api_key(api_key_header: str = Security(api_key_header)):
     if not EXPECTED_API_KEY:
         return None  # free mode, no key required
-    if api_key_header and (
-        api_key_header == EXPECTED_API_KEY or api_key_header == f"Bearer {EXPECTED_API_KEY}"
-    ):
-        return api_key_header
+    if api_key_header:
+        sent = api_key_header.removeprefix("Bearer ").encode()
+        if secrets.compare_digest(sent, EXPECTED_API_KEY.encode()):
+            return api_key_header
     raise HTTPException(
         status_code=403,
         detail=(
@@ -244,6 +244,12 @@ class BirthData(BaseModel):
     ziwei_ren: Optional[Literal["zuo_fu", "tian_fu"]] = None
     facing: Optional[float | str] = None
     magnetic_declination: Optional[float] = None
+    utc_offset: Optional[float] = None
+    question: Optional[str] = None
+    question_time: Optional[str] = None
+    subject: Optional[str] = None
+    kind: Optional[str] = None
+    place: Optional[str] = None
 
 
 class PartnerData(BaseModel):
@@ -257,6 +263,7 @@ class PartnerData(BaseModel):
     tz: str = "UTC"
     time_known: bool = True
     gender: Optional[str] = None
+    utc_offset: Optional[float] = None
 
 
 class PartnerRequest(BirthData):
@@ -373,6 +380,28 @@ def _run(data: dict):
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
+def _params(request: BirthData) -> dict:
+    """The fields the client sent, ready for the engine."""
+    params = request.model_dump(exclude_none=True)
+    sent: list[tuple[BaseModel, dict]] = [(request, params)]
+    if isinstance(request, PartnerRequest) and request.partner:
+        sent.append((request.partner, params["partner"]))
+    for model, values in sent:  # the default tz must not override an offset
+        if "utc_offset" in values and "tz" not in model.model_fields_set:
+            values.pop("tz", None)
+    return _drop_default_hour(request, params)
+
+
+def _chart(mode: str, request: BirthData, response: Response, systems: Optional[list[str]] = None):
+    """Run one mode for a chart endpoint, whatever ``mode`` the body names."""
+    params = _params(request)
+    params["mode"] = mode
+    if systems:
+        params["systems"] = systems
+    response.headers.update(_billing_header(mode))
+    return _run(_drop_default_hour(request, params))
+
+
 # ── Routes ──────────────────────────────────────────────────────────────────
 @app.get("/")
 async def root():
@@ -383,7 +412,7 @@ async def root():
         "openapi": "/openapi.json",
         "health": "/health",
         "pricing": "/pricing",
-        "modes": 28,
+        "modes": len(MODES),
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit": f"{RATE_LIMIT}/{RATE_WINDOW_SEC}s" if RATE_LIMIT else "unlimited",
     }
@@ -395,7 +424,7 @@ async def health():
     return {
         "status": "ok",
         "version": VERSION,
-        "modes": 28,
+        "modes": len(MODES),
         "tools": 27,
         "endpoints": 36,
         "auth_required": EXPECTED_API_KEY is not None,
@@ -461,12 +490,12 @@ async def pricing():
 
 # ── Chart endpoints (35) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
-async def generic_chart(request: BirthData, response: Response):
+async def generic_chart(request: PartnerRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
-    params = request.model_dump(exclude_none=True)
+    params = _params(request)
     mode = params.get("mode", "natal")
     response.headers.update(_billing_header(mode))
-    return _run(_drop_default_hour(request, params))
+    return _run(params)
 
 
 @app.post("/chart/natal", dependencies=[Depends(get_api_key)])
@@ -475,111 +504,73 @@ async def natal_chart(request: BirthData, response: Response):
 
     Auto-includes aspect patterns, Arabic Parts, fixed stars, dignities, BML, doshas.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "natal"
-    response.headers.update(_billing_header("natal"))
-    return _run(_drop_default_hour(request, params))
+    return _chart("natal", request, response)
 
 
 @app.post("/chart/transit", dependencies=[Depends(get_api_key)])
 async def transit_chart(request: BirthData, response: Response):
     """Current sky vs natal chart. Set transit_date or defaults to today."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "transit"
-    response.headers.update(_billing_header("transit"))
-    return _run(params)
+    return _chart("transit", request, response)
 
 
 @app.post("/chart/synastry", dependencies=[Depends(get_api_key)])
 async def synastry_chart(request: PartnerRequest, response: Response):
     """Relationship comparison between two charts."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "synastry"
-    response.headers.update(_billing_header("synastry"))
-    return _run(params)
+    return _chart("synastry", request, response)
 
 
 @app.post("/chart/compatibility", dependencies=[Depends(get_api_key)])
 async def compatibility(request: PartnerRequest, response: Response):
     """0-100 compatibility scoring with 5 subscores + synastry aspects."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "compatibility"
-    response.headers.update(_billing_header("compatibility"))
-    return _run(params)
+    return _chart("compatibility", request, response)
 
 
 @app.post("/chart/composite", dependencies=[Depends(get_api_key)])
 async def composite_chart(request: PartnerRequest, response: Response):
     """Midpoint composite chart — the relationship as a third entity."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "composite"
-    response.headers.update(_billing_header("composite"))
-    return _run(params)
+    return _chart("composite", request, response)
 
 
 @app.post("/chart/solar-return", dependencies=[Depends(get_api_key)])
 async def solar_return_chart(request: BirthData, response: Response):
     """Annual solar return chart. Set target_year or defaults to next birthday."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "solar_return"
-    response.headers.update(_billing_header("solar_return"))
-    return _run(params)
+    return _chart("solar_return", request, response)
 
 
 @app.post("/chart/lunar-return", dependencies=[Depends(get_api_key)])
 async def lunar_return_chart(request: BirthData, response: Response):
     """Monthly lunar return chart. Set target_year and target_month."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "lunar_return"
-    response.headers.update(_billing_header("lunar_return"))
-    return _run(params)
+    return _chart("lunar_return", request, response)
 
 
 @app.post("/chart/planetary-return", dependencies=[Depends(get_api_key)])
 async def planetary_return_chart(request: BirthData, response: Response):
     """Return chart for any planet. Set planet (e.g. Jupiter, Saturn) and target_year."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "planetary_return"
-    response.headers.update(_billing_header("planetary_return"))
-    return _run(params)
+    return _chart("planetary_return", request, response)
 
 
 @app.post("/chart/navamsa", dependencies=[Depends(get_api_key)])
 async def navamsa_chart(request: BirthData, response: Response):
     """Vedic D9 Navamsa chart with vargottama detection."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "navamsa"
-    params["systems"] = ["vedic"]
-    response.headers.update(_billing_header("navamsa"))
-    return _run(params)
+    return _chart("navamsa", request, response, systems=["vedic"])
 
 
 @app.post("/chart/varga", dependencies=[Depends(get_api_key)])
 async def varga_chart(request: BirthData, response: Response):
     """Any Vedic divisional chart (D2-D60). Set varga field (e.g. D10, D12)."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "varga"
-    params["systems"] = ["vedic"]
-    response.headers.update(_billing_header("varga"))
-    return _run(params)
+    return _chart("varga", request, response, systems=["vedic"])
 
 
 @app.post("/chart/progressions", dependencies=[Depends(get_api_key)])
 async def progressions_chart(request: BirthData, response: Response):
     """Secondary progressions (1 day = 1 year). Set target_age."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "progressions"
-    response.headers.update(_billing_header("progressions"))
-    return _run(params)
+    return _chart("progressions", request, response)
 
 
 @app.post("/chart/transit-aspects", dependencies=[Depends(get_api_key)])
 async def transit_natal_aspects(request: BirthData, response: Response):
     """Detailed transit-to-natal aspects with impact ratings."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "transit_natal_aspects"
-    response.headers.update(_billing_header("transit_natal_aspects"))
-    return _run(params)
+    return _chart("transit_natal_aspects", request, response)
 
 
 @app.post("/chart/tibetan", dependencies=[Depends(get_api_key)])
@@ -588,28 +579,19 @@ async def tibetan_birth_chart(request: BirthData, response: Response):
 
     The year changes at Tibetan month 11; set tibetan_year_basis to "losar" for the civil New Year.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "tibetan"
-    response.headers.update(_billing_header("tibetan"))
-    return _run(params)
+    return _chart("tibetan", request, response)
 
 
 @app.post("/chart/tibetan-year", dependencies=[Depends(get_api_key)])
 async def tibetan_year_chart(request: BirthData, response: Response):
     """Tibetan yearly reading. Set target_year or defaults to the current Tibetan year."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "tibetan_year"
-    response.headers.update(_billing_header("tibetan_year"))
-    return _run(params)
+    return _chart("tibetan_year", request, response)
 
 
 @app.post("/chart/tibetan-compatibility", dependencies=[Depends(get_api_key)])
 async def tibetan_compatibility_chart(request: PartnerRequest, response: Response):
     """Tibetan marriage comparison in both directions, without a total score."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "tibetan_compatibility"
-    response.headers.update(_billing_header("tibetan_compatibility"))
-    return _run(params)
+    return _chart("tibetan_compatibility", request, response)
 
 
 @app.post("/chart/ziwei", dependencies=[Depends(get_api_key)])
@@ -618,10 +600,7 @@ async def ziwei_birth_chart(request: BirthData, response: Response):
 
     Needs `hour` and `time_known: true`. The `ziwei_*` fields choose between schools.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "ziwei"
-    response.headers.update(_billing_header("ziwei"))
-    return _run(_drop_default_hour(request, params))
+    return _chart("ziwei", request, response)
 
 
 @app.post("/chart/ziwei-year", dependencies=[Depends(get_api_key)])
@@ -630,10 +609,7 @@ async def ziwei_year_chart(request: BirthData, response: Response):
 
     Needs `hour` and `time_known: true`, like the birth chart.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "ziwei_year"
-    response.headers.update(_billing_header("ziwei_year"))
-    return _run(_drop_default_hour(request, params))
+    return _chart("ziwei_year", request, response)
 
 
 @app.post("/chart/ziwei-compatibility", dependencies=[Depends(get_api_key)])
@@ -642,23 +618,13 @@ async def ziwei_compatibility_chart(request: PartnerRequest, response: Response)
 
     Needs the birth time of at least one person.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "ziwei_compatibility"
-    response.headers.update(_billing_header("ziwei_compatibility"))
-    return _run(_drop_default_hour(request, params))
-
-
-def _feng_shui(mode: str, request: BirthData, response: Response):
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = mode
-    response.headers.update(_billing_header(mode))
-    return _run(params)
+    return _chart("ziwei_compatibility", request, response)
 
 
 @app.post("/chart/bazhai", dependencies=[Depends(get_api_key)])
 async def bazhai(request: BirthData, response: Response):
     """Eight Mansions: life trigram and the eight directions. `facing` adds the house trigram."""
-    return _feng_shui("bazhai", request, response)
+    return _chart("bazhai", request, response)
 
 
 @app.post("/chart/flying-stars", dependencies=[Depends(get_api_key)])
@@ -667,13 +633,13 @@ async def flying_stars(request: BirthData, response: Response):
 
     Needs `facing`: compass degrees or one of the 24 mountains. `target_year` sets the yearly stars.
     """
-    return _feng_shui("flying_stars", request, response)
+    return _chart("flying_stars", request, response)
 
 
 @app.post("/chart/purple-white", dependencies=[Depends(get_api_key)])
 async def purple_white_stars(request: BirthData, response: Response):
     """Purple-white stars of the year and solar month in which the given date falls."""
-    return _feng_shui("purple_white", request, response)
+    return _chart("purple_white", request, response)
 
 
 @app.post("/chart/qimen", dependencies=[Depends(get_api_key)])
@@ -682,56 +648,37 @@ async def qimen(request: BirthData, response: Response):
 
     Needs `hour` and `time_known: true`, because the chart changes every two hours.
     """
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "qimen"
-    response.headers.update(_billing_header("qimen"))
-    return _run(_drop_default_hour(request, params))
+    return _chart("qimen", request, response)
 
 
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "astrocartography"
-    response.headers.update(_billing_header("astrocartography"))
-    return _run(params)
+    return _chart("astrocartography", request, response)
 
 
 @app.post("/horary", dependencies=[Depends(get_api_key)])
 async def horary_chart(request: BirthData, response: Response):
-    """Chart of the moment for a specific question."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "horary"
-    response.headers.update(_billing_header("horary"))
-    return _run(params)
+    """Chart of the moment for a specific question. Set `question_time` (local) or defaults to now."""
+    return _chart("horary", request, response)
 
 
 @app.post("/panchang", dependencies=[Depends(get_api_key)])
 async def panchang(request: BirthData, response: Response):
     """Complete Vedic Panchang: Tithi, Nakshatra, Yoga, Karana."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "panchang"
-    params["systems"] = ["vedic"]
-    response.headers.update(_billing_header("panchang"))
-    return _run(params)
+    return _chart("panchang", request, response, systems=["vedic"])
 
 
 @app.post("/moon-phase", dependencies=[Depends(get_api_key)])
 async def moon_phase(request: BirthData, response: Response):
     """Moon phase with illumination %, age, and upcoming phases."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "moon_phase"
-    response.headers.update(_billing_header("moon_phase"))
-    return _run(params)
+    return _chart("moon_phase", request, response)
 
 
 @app.post("/planetary-hours", dependencies=[Depends(get_api_key)])
 async def planetary_hours(request: BirthData, response: Response):
     """Chaldean planetary hours for the day."""
-    params = request.model_dump(exclude_none=True)
-    params["mode"] = "planetary_hours"
-    response.headers.update(_billing_header("planetary_hours"))
-    return _run(params)
+    return _chart("planetary_hours", request, response)
 
 
 @app.post("/profile", dependencies=[Depends(get_api_key)])

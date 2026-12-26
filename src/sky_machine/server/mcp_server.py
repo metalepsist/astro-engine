@@ -92,17 +92,8 @@ def _partner(
     lng: float,
     tz: str,
 ) -> dict[str, Any]:
-    return {
-        "year": year,
-        "month": month,
-        "day": day,
-        "hour": hour,
-        "minute": minute,
-        "lat": lat,
-        "lng": lng,
-        "tz": tz,
-        "time_known": True,
-    }
+    # a missing date is reported by the engine
+    return _birth(year, month, day, hour, minute, lat, lng, tz)  # type: ignore[arg-type]
 
 
 @mcp.tool()

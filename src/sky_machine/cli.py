@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from typing import Any
 
+from .inputs import InputError
 from .profile import MODES, calculate_full_profile
 
 #: Chart computed when no input is given.
@@ -34,15 +36,30 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--json", metavar="JSON", help="birth data as a JSON string")
     src.add_argument("--file", metavar="PATH", help="path to a JSON file with birth data")
     args = ap.parse_args(argv)
-    if args.json:
-        data = json.loads(args.json)
-    elif args.file:
-        with open(args.file, encoding="utf-8") as f:
-            data = json.load(f)
-    else:
-        data = dict(DEMO_INPUT)
-    print(json.dumps(calculate_full_profile(data), indent=2, default=str))
+    try:
+        if args.json is not None:
+            data = json.loads(args.json)
+        elif args.file:
+            with open(args.file, encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            data = dict(DEMO_INPUT)
+        if not isinstance(data, dict):
+            raise InputError("the input must be a JSON object")
+        result = calculate_full_profile(data)
+    except KeyError as e:
+        return _fail(f"missing required field: {e}")
+    except json.JSONDecodeError as e:
+        return _fail(f"the input is not valid JSON: {e}")
+    except (InputError, OSError) as e:
+        return _fail(str(e))
+    print(json.dumps(result, indent=2, default=str))
     return 0
+
+
+def _fail(message: str) -> int:
+    print(f"sky-machine: error: {message}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
