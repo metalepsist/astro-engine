@@ -34,7 +34,7 @@ allowed-tools: Bash(python3 *)
 argument-hint: "[birth details, or a question like 'am I compatible with…']"
 metadata:
   author: getbamboo
-  version: "3.0.0"
+  version: "3.0.1"
   category: divination
 ---
 

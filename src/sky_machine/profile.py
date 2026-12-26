@@ -16,7 +16,7 @@ from .fengshui.bazhai import bazhai_chart
 from .fengshui.common import Facing, Moment
 from .fengshui.flying_stars import flying_star_chart
 from .fengshui.purple_white import purple_white
-from .inputs import BirthData, gender_of, local_datetime, normalize_birth, to_utc
+from .inputs import BirthData, gender_of, local_datetime, normalize_birth, parse_datetime, to_utc
 from .qimen.chart import qimen_chart
 from .tibetan.chart import TibetanBirth, tibetan_chart
 from .tibetan.relationships import tibetan_compatibility
@@ -174,7 +174,7 @@ def _partner_big_three(p: BirthData, jd_b: float) -> dict[str, Any]:
 
 def _transit_date(data: BirthData) -> datetime:
     tdate = data.get("transit_date")
-    return datetime.strptime(tdate, "%Y-%m-%d") if tdate else clock.now()
+    return parse_datetime("transit_date", tdate) if tdate else clock.now()
 
 
 # ── mode handlers: each adds its keys to ``result`` (insertion order is part of the output) ──
@@ -205,7 +205,7 @@ def _mode_astrocartography(b: _Birth, result: dict[str, Any]) -> None:
 
 def _mode_horary(b: _Birth, result: dict[str, Any]) -> None:
     qtime = b.data.get("question_time")
-    qdt = datetime.strptime(qtime, "%Y-%m-%d %H:%M") if qtime else clock.now()
+    qdt = parse_datetime("question_time", qtime, with_time=True) if qtime else clock.now()
     qdt_utc = qdt
     if b.data.get("tz"):
         try:

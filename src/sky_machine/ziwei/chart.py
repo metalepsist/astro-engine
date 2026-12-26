@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from ..inputs import BirthData, InputError, gender_of, local_datetime
+from ..inputs import BirthData, InputError, checked_datetime, gender_of, local_datetime
 from .calendar import FIRST_DAY, LAST_DAY, LunarDate, solar_to_lunar
 from .data import (
     BRANCHES,
@@ -212,7 +212,8 @@ class ZiweiBirth:
     def from_data(cls, data: BirthData) -> ZiweiBirth:
         known = bool(data.get("time_known", True)) and data.get("hour") is not None
         if not known:
-            return cls(date(data["year"], data["month"], data["day"]), None, gender_of(data.get("gender")))
+            day = checked_datetime(data["year"], data["month"], data["day"]).date()
+            return cls(day, None, gender_of(data.get("gender")))
         local = local_datetime(data)
         return cls(local.date(), local.hour, gender_of(data.get("gender")), _daylight_saving(local, data))
 

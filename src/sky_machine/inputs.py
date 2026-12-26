@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from calendar import monthrange
 from datetime import datetime, timedelta, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -11,6 +13,43 @@ BirthData = dict[str, Any]
 
 class InputError(ValueError):
     """The input is well-formed but not usable (the REST server answers 400 instead of 500)."""
+
+
+def checked_datetime(
+    year: int, month: int, day: int, hour: int = 0, minute: int = 0, *, prefix: str = ""
+) -> datetime:
+    """``datetime(...)``, with our own message for a value out of range.
+
+    The standard library words these errors differently from one Python version
+    to the next. ``prefix`` goes before the field name in the message.
+    """
+    try:
+        return datetime(year, month, day, hour, minute)
+    except ValueError:
+        for name, value, low, high in (
+            ("year", year, 1, 9999),
+            ("month", month, 1, 12),
+            ("hour", hour, 0, 23),
+            ("minute", minute, 0, 59),
+        ):
+            if not low <= value <= high:
+                raise InputError(f"{prefix}{name} must be between {low} and {high}, got {value}") from None
+        last = monthrange(year, month)[1]
+        raise InputError(
+            f"{prefix}day must be between 1 and {last} for {year:04d}-{month:02d}, got {day}"
+        ) from None
+
+
+def parse_datetime(name: str, text: str, *, with_time: bool = False) -> datetime:
+    """Read the input field ``name``: ``YYYY-MM-DD``, followed by ``HH:MM`` if ``with_time``."""
+    try:
+        return datetime.strptime(text, "%Y-%m-%d %H:%M" if with_time else "%Y-%m-%d")
+    except ValueError:
+        shape = r"(\d{4})-(\d{1,2})-(\d{1,2})" + (r" (\d{1,2}):(\d{1,2})" if with_time else "")
+        if m := re.fullmatch(shape, text):
+            checked_datetime(*map(int, m.groups()), prefix=f"{name} ")
+        expected = "YYYY-MM-DD HH:MM" if with_time else "YYYY-MM-DD"
+        raise InputError(f"{name} must be written as {expected}, got {text!r}") from None
 
 
 def to_utc(data: BirthData) -> tuple[datetime, dict[str, Any]]:
@@ -31,7 +70,7 @@ def to_utc(data: BirthData) -> tuple[datetime, dict[str, Any]]:
         info["note"] = "birth time unknown — defaulted to local noon; houses/Asc/Moon-degree are approximate"
     tz = data.get("tz")
     off = data.get("utc_offset")
-    naive_local = datetime(y, mo, d, h, mi)
+    naive_local = checked_datetime(y, mo, d, h, mi)
     if tz:
         try:
             local = naive_local.replace(tzinfo=ZoneInfo(tz))
@@ -63,7 +102,7 @@ def gender_of(value: Any) -> str | None:
 
 def local_datetime(data: BirthData) -> datetime:
     """The naive local birth datetime as given (noon when ``hour`` is absent)."""
-    return datetime(
+    return checked_datetime(
         data["year"], data["month"], data["day"], int(data.get("hour", 12)), int(data.get("minute", 0))
     )
 

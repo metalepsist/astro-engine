@@ -6,5 +6,5 @@
   "ziwei_outside_calendar": "InputError: 1901-01-01 is outside the Korean lunar calendar table (1939-12-11 to 2050-12-13)",
   "flying_stars_without_facing": "InputError: facing is required: the direction the building faces, in compass degrees (0-360) or as one of the 24 mountains (for example \u5348)",
   "qimen_unknown_time": "InputError: Qimen Dunjia needs the time of day: pass hour (and time_known true)",
-  "invalid_date": "ValueError: day is out of range for month"
+  "invalid_date": "InputError: day must be between 1 and 28 for 2023-02, got 29"
 }

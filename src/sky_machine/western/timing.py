@@ -15,6 +15,7 @@ from ..ephemeris import (
     julian_day,
     tropical_longitudes,
 )
+from ..inputs import checked_datetime
 from ..planets import ASPECT_BODIES
 from ..zodiac import SIGNS, sign_of
 from .chart import western_chart
@@ -184,7 +185,7 @@ def solar_return(natal_jd: float, target_year: int, lat: float, lng: float) -> d
     """Chart for the moment in ``target_year`` the Sun returns to its natal longitude."""
     natal_lons, _, _ = body_longitudes(natal_jd)
     natal_sun_lon = natal_lons["Sun"]
-    approx_jan = julian_day(datetime(target_year, 1, 1, 0, 0))
+    approx_jan = julian_day(checked_datetime(target_year, 1, 1, prefix="target_"))
     sr_jd = _bisect_return(
         lambda jd: best_longitudes(jd)["Sun"], natal_sun_lon, approx_jan - 2, approx_jan + 367, 60, 0.001
     )
@@ -212,7 +213,7 @@ def lunar_return(
     """Chart for the moment in the target month the Moon returns to its natal longitude."""
     natal_lons, _, _ = body_longitudes(natal_jd)
     natal_moon_lon = natal_lons["Moon"]
-    approx_start = julian_day(datetime(target_year, target_month, 1, 0, 0))
+    approx_start = julian_day(checked_datetime(target_year, target_month, 1, prefix="target_"))
     lr_jd = _bisect_return(
         lambda jd: best_longitudes(jd)["Moon"], natal_moon_lon, approx_start - 2, approx_start + 32, 80, 0.005
     )
@@ -238,7 +239,7 @@ def planetary_return(
     if planet not in natal_lons:
         return {"error": f"Planet '{planet}' not available"}
     natal_lon = natal_lons[planet]
-    approx_jan = julian_day(datetime(target_year, 1, 1, 0, 0))
+    approx_jan = julian_day(checked_datetime(target_year, 1, 1, prefix="target_"))
     window = ORBITAL_PERIODS.get(planet, 1.0) * 367
     ret_jd = _bisect_return(
         lambda jd: tropical_longitudes(jd)[planet],
