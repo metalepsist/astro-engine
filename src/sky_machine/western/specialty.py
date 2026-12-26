@@ -11,11 +11,11 @@ from ..ephemeris import (
     ascendant_mc,
     body_longitude,
     body_longitudes,
-    gmst_deg,
     is_day_chart,
     jd_to_datetime,
     julian_day,
     obliquity,
+    sidereal_time,
     tropical_longitudes,
 )
 from ..planets import SEVEN_PLANETS, TEN_PLANETS
@@ -62,7 +62,7 @@ def _sun_event(day: int, lng: float, lat: float, side: int) -> tuple[float, bool
         happens = -1 <= cos_ha <= 1
         wanted = side * math.degrees(math.acos(max(-1.0, min(1.0, cos_ha))))
         noon = day - lng / 360
-        hour_angle = norm180(gmst_deg(noon) + lng - ra_from_lon(sun, eps))
+        hour_angle = norm180(sidereal_time(noon) + lng - ra_from_lon(sun, eps))
         jd = noon + (wanted - hour_angle) / 360.98564736629
     return jd, happens
 
@@ -143,7 +143,7 @@ def astrocartography(jd: float, lat: float, lng: float) -> dict[str, Any]:
     """
     lons, _, backend = body_longitudes(jd)
     eps = obliquity(jd - 2451543.5)
-    gmst = gmst_deg(jd)
+    gmst = sidereal_time(jd)
     out: dict[str, Any] = {
         "_meta": {
             "backend": backend,

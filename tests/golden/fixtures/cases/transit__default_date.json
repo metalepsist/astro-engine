@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -58,7 +59,7 @@
       },
       "Mars": {
         "sign": "Leo",
-        "deg": 29.77,
+        "deg": 29.76,
         "retrograde": false
       },
       "Jupiter": {
@@ -68,17 +69,17 @@
       },
       "Saturn": {
         "sign": "Aries",
-        "deg": 8.14,
+        "deg": 8.15,
         "retrograde": true
       },
       "Uranus": {
         "sign": "Gemini",
-        "deg": 3.71,
+        "deg": 3.7,
         "retrograde": true
       },
       "Neptune": {
         "sign": "Aries",
-        "deg": 1.69,
+        "deg": 1.7,
         "retrograde": true
       },
       "Pluto": {
@@ -119,7 +120,7 @@
         "transiting": "Saturn",
         "to_natal": "Mercury",
         "aspect": "sextile",
-        "orb": 1.98,
+        "orb": 1.99,
         "transiting_sign": "Aries",
         "retrograde": true,
         "meaning": "opportunity, cooperation if acted on"
@@ -137,7 +138,7 @@
         "transiting": "Uranus",
         "to_natal": "Mercury",
         "aspect": "conjunction",
-        "orb": 2.45,
+        "orb": 2.46,
         "transiting_sign": "Gemini",
         "retrograde": true,
         "meaning": "fusion \u2014 energies merge, amplified, unified"
@@ -146,7 +147,7 @@
         "transiting": "Jupiter",
         "to_natal": "Saturn",
         "aspect": "quincunx",
-        "orb": 2.53,
+        "orb": 2.51,
         "transiting_sign": "Leo",
         "retrograde": false,
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
@@ -155,7 +156,7 @@
         "transiting": "Pluto",
         "to_natal": "Mercury",
         "aspect": "trine",
-        "orb": 2.72,
+        "orb": 2.71,
         "transiting_sign": "Aquarius",
         "retrograde": false,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"

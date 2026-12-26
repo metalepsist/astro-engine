@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -59,11 +60,11 @@
     "lots": {
       "fortune": {
         "sign": "Cancer",
-        "deg": 8.25
+        "deg": 8.29
       },
       "spirit": {
         "sign": "Capricorn",
-        "deg": 19.13
+        "deg": 19.09
       }
     },
     "from_fortune": {
@@ -77,7 +78,7 @@
           "end": "2033-10-27",
           "natal_lord": {
             "sign": "Gemini",
-            "deg": 24.39,
+            "deg": 24.38,
             "house": 9,
             "retrograde": false,
             "dignity": ""
@@ -273,7 +274,7 @@
           "end": "2046-08-20",
           "natal_lord": {
             "sign": "Capricorn",
-            "deg": 23.99,
+            "deg": 24.01,
             "house": 4,
             "retrograde": true,
             "dignity": "domicile (rulership)"
@@ -287,7 +288,7 @@
           "end": "2027-08-30",
           "natal_lord": {
             "sign": "Gemini",
-            "deg": 24.39,
+            "deg": 24.38,
             "house": 9,
             "retrograde": false,
             "dignity": ""
@@ -499,7 +500,7 @@
       ]
     },
     "birth_time_margin": {
-      "minutes_earlier": 40,
+      "minutes_earlier": 41,
       "minutes_later": 58,
       "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
     },

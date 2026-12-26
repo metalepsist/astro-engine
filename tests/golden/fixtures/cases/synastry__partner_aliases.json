@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -39,7 +40,7 @@
         "personA_planet": "Sun",
         "personB_planet": "Jupiter",
         "aspect": "sextile",
-        "orb": 0.08,
+        "orb": 0.1,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -55,7 +56,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Mercury",
         "aspect": "sextile",
-        "orb": 0.34,
+        "orb": 0.35,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -63,7 +64,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Mercury",
         "aspect": "quincunx",
-        "orb": 1.39,
+        "orb": 1.43,
         "weight": "major",
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
@@ -71,7 +72,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "conjunction",
-        "orb": 1.8,
+        "orb": 1.82,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -79,7 +80,7 @@
         "personA_planet": "Sun",
         "personB_planet": "North Node",
         "aspect": "sextile",
-        "orb": 2.34,
+        "orb": 2.36,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -87,7 +88,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Saturn",
         "aspect": "trine",
-        "orb": 2.75,
+        "orb": 2.77,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -95,7 +96,7 @@
         "personA_planet": "Sun",
         "personB_planet": "Sun",
         "aspect": "conjunction",
-        "orb": 4.22,
+        "orb": 4.23,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -111,7 +112,7 @@
         "personA_planet": "Mercury",
         "personB_planet": "Venus",
         "aspect": "sextile",
-        "orb": 4.53,
+        "orb": 4.52,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -119,7 +120,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Jupiter",
         "aspect": "sextile",
-        "orb": 4.8,
+        "orb": 4.78,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -135,7 +136,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Venus",
         "aspect": "conjunction",
-        "orb": 5.76,
+        "orb": 5.74,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -143,7 +144,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Mars",
         "aspect": "opposition",
-        "orb": 5.9,
+        "orb": 5.89,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -159,7 +160,7 @@
         "personA_planet": "Mercury",
         "personB_planet": "Moon",
         "aspect": "conjunction",
-        "orb": 6.15,
+        "orb": 6.14,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -167,7 +168,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Mars",
         "aspect": "square",
-        "orb": 6.25,
+        "orb": 6.23,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -175,7 +176,7 @@
         "personA_planet": "Moon",
         "personB_planet": "North Node",
         "aspect": "opposition",
-        "orb": 7.06,
+        "orb": 7.04,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -183,7 +184,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Jupiter",
         "aspect": "trine",
-        "orb": 1.46,
+        "orb": 1.48,
         "weight": "minor",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -191,7 +192,7 @@
         "personA_planet": "Mercury",
         "personB_planet": "Saturn",
         "aspect": "sextile",
-        "orb": 1.52,
+        "orb": 1.54,
         "weight": "minor",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -207,7 +208,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Jupiter",
         "aspect": "quincunx",
-        "orb": 1.81,
+        "orb": 1.82,
         "weight": "minor",
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
@@ -215,7 +216,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Saturn",
         "aspect": "sextile",
-        "orb": 2.82,
+        "orb": 2.79,
         "weight": "minor",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -223,7 +224,7 @@
         "personA_planet": "North Node",
         "personB_planet": "North Node",
         "aspect": "trine",
-        "orb": 3.73,
+        "orb": 3.74,
         "weight": "minor",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -231,7 +232,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Mercury",
         "aspect": "sextile",
-        "orb": 4.38,
+        "orb": 4.39,
         "weight": "minor",
         "meaning": "opportunity, cooperation if acted on"
       }

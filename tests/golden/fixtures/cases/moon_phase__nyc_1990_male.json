@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -36,33 +37,33 @@
   "moon_phase": {
     "phase": "Waning Gibbous",
     "illumination": 54.7,
-    "age_days": 21.7,
-    "elongation_deg": 264.56,
+    "age_days": 21.71,
+    "elongation_deg": 264.6,
     "moon_sign": "Pisces",
-    "moon_degree": 18.949,
+    "moon_degree": 18.99,
     "cycle_meaning": "dissemination, sharing wisdom, gratitude",
     "note": "The Moon is in Waning Gibbous phase at 54.7% illumination in Pisces. dissemination, sharing wisdom, gratitude."
   },
   "upcoming_moon_phases": [
     {
       "phase": "Last Quarter",
-      "date_utc": "1990-06-16 04:53",
-      "julian_day": 2448058.7036
+      "date_utc": "1990-06-16 04:47",
+      "julian_day": 2448058.6998
     },
     {
       "phase": "New Moon",
-      "date_utc": "1990-06-22 18:56",
-      "julian_day": 2448065.2889
+      "date_utc": "1990-06-22 18:54",
+      "julian_day": 2448065.2879
     },
     {
       "phase": "First Quarter",
-      "date_utc": "1990-06-29 22:12",
-      "julian_day": 2448072.4251
+      "date_utc": "1990-06-29 22:07",
+      "julian_day": 2448072.4217
     },
     {
       "phase": "Full Moon",
-      "date_utc": "1990-07-08 01:25",
-      "julian_day": 2448080.5592
+      "date_utc": "1990-07-08 01:23",
+      "julian_day": 2448080.558
     }
   ]
 }

@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -39,7 +40,8 @@
       "subject": "(unnamed event)",
       "kind": "event",
       "moment_utc": "1990-06-21 10:00",
-      "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      "position_method": "precise",
+      "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
     },
     "subject": "(unnamed event)",
     "moment": {
@@ -61,30 +63,30 @@
       },
       "ascendant": {
         "sign": "Virgo",
-        "deg_in_sign": 24.123,
-        "abs_lon": 174.123
+        "deg_in_sign": 24.125,
+        "abs_lon": 174.125
       },
       "midheaven": {
         "sign": "Gemini",
-        "deg_in_sign": 19.238,
-        "abs_lon": 79.238
+        "deg_in_sign": 19.241,
+        "abs_lon": 79.241
       },
       "descendant": {
         "sign": "Pisces",
         "deg_in_sign": 24.12,
-        "abs_lon": 354.123
+        "abs_lon": 354.125
       },
       "imum_coeli": {
         "sign": "Sagittarius",
         "deg_in_sign": 19.24,
-        "abs_lon": 259.238
+        "abs_lon": 259.241
       },
       "chart_ruler": "Mercury",
       "planets": {
         "Sun": {
           "sign": "Gemini",
-          "deg_in_sign": 29.781,
-          "abs_lon": 89.781,
+          "deg_in_sign": 29.779,
+          "abs_lon": 89.779,
           "house": 10,
           "retrograde": false,
           "archetype": "identity, ego, vitality, the father, conscious will",
@@ -92,8 +94,8 @@
         },
         "Moon": {
           "sign": "Gemini",
-          "deg_in_sign": 10.519,
-          "abs_lon": 70.519,
+          "deg_in_sign": 10.512,
+          "abs_lon": 70.512,
           "house": 10,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -101,8 +103,8 @@
         },
         "Mercury": {
           "sign": "Gemini",
-          "deg_in_sign": 16.628,
-          "abs_lon": 76.628,
+          "deg_in_sign": 16.618,
+          "abs_lon": 76.618,
           "house": 10,
           "retrograde": false,
           "archetype": "mind, communication, intellect, learning, siblings",
@@ -110,8 +112,8 @@
         },
         "Venus": {
           "sign": "Taurus",
-          "deg_in_sign": 25.756,
-          "abs_lon": 55.756,
+          "deg_in_sign": 25.751,
+          "abs_lon": 55.751,
           "house": 9,
           "retrograde": false,
           "archetype": "love, beauty, values, art, money, what we attract",
@@ -119,8 +121,8 @@
         },
         "Mars": {
           "sign": "Aries",
-          "deg_in_sign": 15.267,
-          "abs_lon": 15.267,
+          "deg_in_sign": 15.274,
+          "abs_lon": 15.274,
           "house": 8,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -128,8 +130,8 @@
         },
         "Jupiter": {
           "sign": "Cancer",
-          "deg_in_sign": 17.172,
-          "abs_lon": 107.172,
+          "deg_in_sign": 17.181,
+          "abs_lon": 107.181,
           "house": 11,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -137,8 +139,8 @@
         },
         "Saturn": {
           "sign": "Capricorn",
-          "deg_in_sign": 23.648,
-          "abs_lon": 293.648,
+          "deg_in_sign": 23.668,
+          "abs_lon": 293.668,
           "house": 5,
           "retrograde": true,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -146,8 +148,8 @@
         },
         "Uranus": {
           "sign": "Capricorn",
-          "deg_in_sign": 7.92,
-          "abs_lon": 277.92,
+          "deg_in_sign": 7.931,
+          "abs_lon": 277.931,
           "house": 5,
           "retrograde": true,
           "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -155,8 +157,8 @@
         },
         "Neptune": {
           "sign": "Capricorn",
-          "deg_in_sign": 13.557,
-          "abs_lon": 283.557,
+          "deg_in_sign": 13.566,
+          "abs_lon": 283.566,
           "house": 5,
           "retrograde": true,
           "archetype": "dreams, illusion, spirituality, compassion, dissolution",
@@ -164,8 +166,8 @@
         },
         "Pluto": {
           "sign": "Scorpio",
-          "deg_in_sign": 15.288,
-          "abs_lon": 225.288,
+          "deg_in_sign": 15.289,
+          "abs_lon": 225.289,
           "house": 3,
           "retrograde": true,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -173,8 +175,8 @@
         },
         "North Node": {
           "sign": "Aquarius",
-          "deg_in_sign": 9.38,
-          "abs_lon": 309.38,
+          "deg_in_sign": 9.384,
+          "abs_lon": 309.384,
           "house": 6,
           "retrograde": true,
           "archetype": "soul's growth edge, karmic direction, the unfamiliar",
@@ -182,8 +184,8 @@
         },
         "South Node": {
           "sign": "Leo",
-          "deg_in_sign": 9.38,
-          "abs_lon": 129.38,
+          "deg_in_sign": 9.384,
+          "abs_lon": 129.384,
           "house": 12,
           "retrograde": true,
           "archetype": "karmic past, innate gifts, comfort zone to release",
@@ -275,8 +277,8 @@
           "a": "Moon",
           "b": "North Node",
           "aspect": "trine",
-          "orb": 1.14,
-          "exact_sep": 121.14,
+          "orb": 1.13,
+          "exact_sep": 121.13,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -284,8 +286,8 @@
           "a": "Mercury",
           "b": "Pluto",
           "aspect": "quincunx",
-          "orb": 1.34,
-          "exact_sep": 148.66,
+          "orb": 1.33,
+          "exact_sep": 148.67,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
           "applying": null
         },
@@ -293,8 +295,8 @@
           "a": "Mercury",
           "b": "Mars",
           "aspect": "sextile",
-          "orb": 1.36,
-          "exact_sep": 61.36,
+          "orb": 1.34,
+          "exact_sep": 61.34,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -311,8 +313,8 @@
           "a": "Neptune",
           "b": "Pluto",
           "aspect": "sextile",
-          "orb": 1.73,
-          "exact_sep": 58.27,
+          "orb": 1.72,
+          "exact_sep": 58.28,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -320,8 +322,8 @@
           "a": "Jupiter",
           "b": "Pluto",
           "aspect": "trine",
-          "orb": 1.88,
-          "exact_sep": 118.12,
+          "orb": 1.89,
+          "exact_sep": 118.11,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -338,8 +340,8 @@
           "a": "Venus",
           "b": "Saturn",
           "aspect": "trine",
-          "orb": 2.11,
-          "exact_sep": 122.11,
+          "orb": 2.08,
+          "exact_sep": 122.08,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -347,8 +349,8 @@
           "a": "Moon",
           "b": "Uranus",
           "aspect": "quincunx",
-          "orb": 2.6,
-          "exact_sep": 152.6,
+          "orb": 2.58,
+          "exact_sep": 152.58,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
           "applying": null
         },
@@ -356,8 +358,8 @@
           "a": "Jupiter",
           "b": "Neptune",
           "aspect": "opposition",
-          "orb": 3.62,
-          "exact_sep": 176.38,
+          "orb": 3.61,
+          "exact_sep": 176.39,
           "meaning": "tension & awareness through the other; need for balance",
           "applying": null
         },
@@ -365,8 +367,8 @@
           "a": "Moon",
           "b": "Mars",
           "aspect": "sextile",
-          "orb": 4.75,
-          "exact_sep": 55.25,
+          "orb": 4.76,
+          "exact_sep": 55.24,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -374,8 +376,8 @@
           "a": "Uranus",
           "b": "Neptune",
           "aspect": "conjunction",
-          "orb": 5.64,
-          "exact_sep": 5.64,
+          "orb": 5.63,
+          "exact_sep": 5.63,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },
@@ -401,8 +403,8 @@
           "a": "Jupiter",
           "b": "Saturn",
           "aspect": "opposition",
-          "orb": 6.48,
-          "exact_sep": 173.52,
+          "orb": 6.49,
+          "exact_sep": 173.51,
           "meaning": "tension & awareness through the other; need for balance",
           "applying": null
         }
@@ -424,10 +426,10 @@
     "vedic": {
       "tithi": "Krishna Paksha, Tithi 14",
       "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
-      "ayanamsha_deg": 23.72,
+      "ayanamsha_deg": 23.7275,
       "lagna": {
         "sign": "Virgo",
-        "deg_in_sign": 0.403,
+        "deg_in_sign": 0.397,
         "lord": "Mercury"
       },
       "janma_rashi": {
@@ -442,7 +444,7 @@
       },
       "atmakaraka": {
         "planet": "Saturn",
-        "deg": 29.928,
+        "deg": 29.941,
         "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
       },
       "sade_sati": {
@@ -453,8 +455,8 @@
       "planets": {
         "Sun": {
           "sign": "Gemini",
-          "deg_in_sign": 6.061,
-          "abs_lon": 66.061,
+          "deg_in_sign": 6.052,
+          "abs_lon": 66.052,
           "house": 10,
           "retrograde": false,
           "rashi_lord": "Mercury",
@@ -465,8 +467,8 @@
         },
         "Moon": {
           "sign": "Taurus",
-          "deg_in_sign": 16.799,
-          "abs_lon": 46.799,
+          "deg_in_sign": 16.784,
+          "abs_lon": 46.784,
           "house": 9,
           "retrograde": false,
           "rashi_lord": "Venus",
@@ -478,8 +480,8 @@
         },
         "Mercury": {
           "sign": "Taurus",
-          "deg_in_sign": 22.908,
-          "abs_lon": 52.908,
+          "deg_in_sign": 22.89,
+          "abs_lon": 52.89,
           "house": 9,
           "retrograde": false,
           "rashi_lord": "Venus",
@@ -490,8 +492,8 @@
         },
         "Venus": {
           "sign": "Taurus",
-          "deg_in_sign": 2.036,
-          "abs_lon": 32.036,
+          "deg_in_sign": 2.024,
+          "abs_lon": 32.024,
           "house": 9,
           "retrograde": false,
           "rashi_lord": "Venus",
@@ -503,8 +505,8 @@
         },
         "Mars": {
           "sign": "Pisces",
-          "deg_in_sign": 21.547,
-          "abs_lon": 351.547,
+          "deg_in_sign": 21.546,
+          "abs_lon": 351.546,
           "house": 7,
           "retrograde": false,
           "rashi_lord": "Jupiter",
@@ -515,8 +517,8 @@
         },
         "Jupiter": {
           "sign": "Gemini",
-          "deg_in_sign": 23.452,
-          "abs_lon": 83.452,
+          "deg_in_sign": 23.453,
+          "abs_lon": 83.453,
           "house": 10,
           "retrograde": false,
           "rashi_lord": "Mercury",
@@ -527,8 +529,8 @@
         },
         "Saturn": {
           "sign": "Sagittarius",
-          "deg_in_sign": 29.928,
-          "abs_lon": 269.928,
+          "deg_in_sign": 29.941,
+          "abs_lon": 269.941,
           "house": 4,
           "retrograde": true,
           "rashi_lord": "Jupiter",
@@ -539,8 +541,8 @@
         },
         "Rahu": {
           "sign": "Capricorn",
-          "deg_in_sign": 15.66,
-          "abs_lon": 285.66,
+          "deg_in_sign": 15.656,
+          "abs_lon": 285.656,
           "house": 5,
           "retrograde": true,
           "rashi_lord": "Saturn",
@@ -551,8 +553,8 @@
         },
         "Ketu": {
           "sign": "Cancer",
-          "deg_in_sign": 15.66,
-          "abs_lon": 105.66,
+          "deg_in_sign": 15.656,
+          "abs_lon": 105.656,
           "house": 11,
           "retrograde": true,
           "rashi_lord": "Moon",
@@ -566,85 +568,85 @@
         "birth_dasha_lord": "Moon",
         "current_mahadasha": {
           "lord": "Jupiter",
-          "start": "2020-05-15",
-          "end": "2036-05-15",
+          "start": "2020-05-19",
+          "end": "2036-05-19",
           "years": 16,
           "is_current": true
         },
         "current_antardasha": {
           "lord": "Mercury",
-          "start": "2025-01-13",
-          "end": "2027-04-21",
+          "start": "2025-01-17",
+          "end": "2027-04-25",
           "is_current": true
         },
         "maha_timeline": [
           {
             "lord": "Moon",
-            "start": "1985-05-15",
-            "end": "1995-05-16",
+            "start": "1985-05-20",
+            "end": "1995-05-20",
             "years": 10,
             "is_current": false
           },
           {
             "lord": "Mars",
-            "start": "1995-05-16",
-            "end": "2002-05-16",
+            "start": "1995-05-20",
+            "end": "2002-05-20",
             "years": 7,
             "is_current": false
           },
           {
             "lord": "Rahu",
-            "start": "2002-05-16",
-            "end": "2020-05-15",
+            "start": "2002-05-20",
+            "end": "2020-05-19",
             "years": 18,
             "is_current": false
           },
           {
             "lord": "Jupiter",
-            "start": "2020-05-15",
-            "end": "2036-05-15",
+            "start": "2020-05-19",
+            "end": "2036-05-19",
             "years": 16,
             "is_current": true
           },
           {
             "lord": "Saturn",
-            "start": "2036-05-15",
-            "end": "2055-05-16",
+            "start": "2036-05-19",
+            "end": "2055-05-20",
             "years": 19,
             "is_current": false
           },
           {
             "lord": "Mercury",
-            "start": "2055-05-16",
-            "end": "2072-05-15",
+            "start": "2055-05-20",
+            "end": "2072-05-19",
             "years": 17,
             "is_current": false
           },
           {
             "lord": "Ketu",
-            "start": "2072-05-15",
-            "end": "2079-05-16",
+            "start": "2072-05-19",
+            "end": "2079-05-20",
             "years": 7,
             "is_current": false
           },
           {
             "lord": "Venus",
-            "start": "2079-05-16",
-            "end": "2099-05-16",
+            "start": "2079-05-20",
+            "end": "2099-05-20",
             "years": 20,
             "is_current": false
           },
           {
             "lord": "Sun",
-            "start": "2099-05-16",
-            "end": "2105-05-16",
+            "start": "2099-05-20",
+            "end": "2105-05-21",
             "years": 6,
             "is_current": false
           },
           {
             "lord": "Moon",
-            "start": "2105-05-16",
-            "end": "2115-05-17",
+            "start": "2105-05-21",
+            "end": "2115-05-21",
             "years": 10,
             "is_current": false
           }
@@ -652,56 +654,56 @@
         "antardasha_in_current_maha": [
           {
             "lord": "Jupiter",
-            "start": "2020-05-15",
-            "end": "2022-07-03",
+            "start": "2020-05-19",
+            "end": "2022-07-07",
             "is_current": false
           },
           {
             "lord": "Saturn",
-            "start": "2022-07-03",
-            "end": "2025-01-13",
+            "start": "2022-07-07",
+            "end": "2025-01-17",
             "is_current": false
           },
           {
             "lord": "Mercury",
-            "start": "2025-01-13",
-            "end": "2027-04-21",
+            "start": "2025-01-17",
+            "end": "2027-04-25",
             "is_current": true
           },
           {
             "lord": "Ketu",
-            "start": "2027-04-21",
-            "end": "2028-03-27",
+            "start": "2027-04-25",
+            "end": "2028-03-31",
             "is_current": false
           },
           {
             "lord": "Venus",
-            "start": "2028-03-27",
-            "end": "2030-11-26",
+            "start": "2028-03-31",
+            "end": "2030-11-30",
             "is_current": false
           },
           {
             "lord": "Sun",
-            "start": "2030-11-26",
-            "end": "2031-09-14",
+            "start": "2030-11-30",
+            "end": "2031-09-18",
             "is_current": false
           },
           {
             "lord": "Moon",
-            "start": "2031-09-14",
-            "end": "2033-01-13",
+            "start": "2031-09-18",
+            "end": "2033-01-17",
             "is_current": false
           },
           {
             "lord": "Mars",
-            "start": "2033-01-13",
-            "end": "2033-12-20",
+            "start": "2033-01-17",
+            "end": "2033-12-24",
             "is_current": false
           },
           {
             "lord": "Rahu",
-            "start": "2033-12-20",
-            "end": "2036-05-15",
+            "start": "2033-12-24",
+            "end": "2036-05-19",
             "is_current": false
           }
         ]

@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from . import clock
 from .bazi.chart import bazi_chart
-from .ephemeris import ascendant_mc, body_longitudes, is_day_chart, julian_day
+from .ephemeris import ascendant_mc, body_longitudes, is_day_chart, is_precise, julian_day
 from .fengshui.bazhai import bazhai_chart
 from .fengshui.common import Facing, Moment
 from .fengshui.flying_stars import flying_star_chart
@@ -81,11 +81,25 @@ _INPUT_ECHO = (
 )
 
 
-#: Measured against JPL Horizons, see tests/test_ephemeris.py.
-_PRECISION_NOTE = (
-    "largest error against JPL Horizons, 1900-2100: Moon 0.1°, Chiron 0.8°, Sun and other planets 0.06°; "
-    "a sign, house or nakshatra can differ within that distance of its edge"
-)
+#: Errors against JPL Horizons, see tests/test_ephemeris.py and tests/test_sky.py.
+_PRECISION_NOTES = {
+    "precise": (
+        "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8°, "
+        "1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. "
+        "Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
+    ),
+    "approximate": (
+        "outside 1600-2200 simpler formulas are used. Largest error against JPL Horizons, 1500-1599 and "
+        "2201-2300: Sun to Saturn 0.1°, Uranus and Neptune 0.3°, Pluto 2°, and more further away. Chiron is "
+        "not usable before 1900. A sign, house or nakshatra can differ within that distance of its edge"
+    ),
+}
+
+
+def _precision(jd: float) -> dict[str, str]:
+    """How the positions of the chart for ``jd`` were calculated and how far off they can be."""
+    method = "precise" if is_precise(jd) else "approximate"
+    return {"position_method": method, "precision_note": _PRECISION_NOTES[method]}
 
 
 def _tibetan_basis(data: BirthData) -> str:
@@ -142,7 +156,7 @@ def event_chart(data: BirthData) -> dict[str, Any]:
             "subject": data.get("subject", "(unnamed event)"),
             "kind": data.get("kind", "event"),
             "moment_utc": utc.strftime("%Y-%m-%d %H:%M"),
-            "precision_note": _PRECISION_NOTE,
+            **_precision(jd),
         },
         "subject": data.get("subject", "(unnamed event)"),
         "moment": {
@@ -558,7 +572,7 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
                 "computed_on": today.strftime("%Y-%m-%d"),
                 "house_system": "whole-sign",
                 "node_type": "mean",
-                "precision_note": _PRECISION_NOTE,
+                **_precision(jd),
             },
             "input": {k: data.get(k) for k in _INPUT_ECHO},
             "time_info": tinfo,

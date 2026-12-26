@@ -1,10 +1,11 @@
 """Geocentric ephemeris, sidereal time, ayanamsha and chart angles.
 
-The built-in backend is a zero-dependency implementation of Paul Schlyter's
-algorithms (https://stjarnhimlen.se/comp/ppcomp.html) with their perturbation
-terms, plus a fitted orbit for Chiron. ``tests/test_ephemeris.py`` holds it
-against JPL Horizons for 1900-2100 and states the error of each body. It is the
-only backend; no third-party ephemeris is ever imported.
+From 1600 to 2200 the Sun, the Moon and the planets come from
+:mod:`sky_machine.sky.positions`, the same positions as in the date search.
+Outside those years, and for Chiron always, simpler formulas are used: Paul
+Schlyter's (https://stjarnhimlen.se/comp/ppcomp.html) with their perturbation
+terms, and a fitted orbit for Chiron. ``tests/test_ephemeris.py`` states the
+error of each against JPL Horizons. No third-party ephemeris is ever imported.
 
 Time arguments are Julian days (UT). ``d`` in the private helpers is days
 since 2000 Jan 0.0 (JD 2451543.5), Schlyter's epoch.
@@ -15,9 +16,12 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from datetime import datetime, timedelta
-from functools import partial
+from functools import lru_cache, partial
 
 from .angles import atan2d, cosd, norm180, norm360, sind, tand
+from .sky.positions import BODIES as _PRECISE_BODIES
+from .sky.positions import FIRST_YEAR, LAST_YEAR, nutation, ut_to_tt
+from .sky.positions import longitude as _precise_longitude
 
 Longitudes = dict[str, float]
 
@@ -328,10 +332,44 @@ _BODIES: dict[str, Callable[[float, dict[str, float]], float]] = {
 }
 
 
+#: Moments (UT) for which :mod:`sky_machine.sky.positions` has been measured.
+_PRECISE_FROM, _PRECISE_TO = julian_day(datetime(FIRST_YEAR, 1, 1)), julian_day(datetime(LAST_YEAR + 1, 1, 1))
+#: Half the days over which speeds are measured, as in the search for stations.
+_SPEED_DAYS = 0.05
+
+
+def is_precise(jd: float) -> bool:
+    """Whether the Sun, the Moon and the planets at ``jd`` come from :mod:`sky_machine.sky.positions`."""
+    return _PRECISE_FROM <= jd < _PRECISE_TO
+
+
+def equinox_shift(jd: float) -> float:
+    """Nutation in longitude in degrees, or 0 where the simpler formulas are used.
+
+    Precise positions count from the true equinox. Whatever is counted from the mean equinox needs this
+    added to match them: the nodes, the ayanamsha and sidereal time.
+    """
+    return nutation(ut_to_tt(jd)) if is_precise(jd) else 0.0
+
+
+def _longitude(body: str, jd: float, precise: bool) -> float:
+    if precise and body in _PRECISE_BODIES:
+        return _precise_longitude(body, ut_to_tt(jd))
+    d = jd - _SCHLYTER_EPOCH
+    lon = _BODIES[body](d, _sun(d))
+    if precise and body in ("North Node", "South Node"):
+        lon = norm360(lon + nutation(ut_to_tt(jd)))
+    return lon
+
+
 def body_longitude(body: str, jd: float) -> float:
     """Tropical geocentric longitude of one body (for root finders)."""
-    d = jd - _SCHLYTER_EPOCH
-    return _BODIES[body](d, _sun(d))
+    return _longitude(body, jd, is_precise(jd))
+
+
+@lru_cache(maxsize=256)
+def _table(jd: float, precise: bool) -> tuple[float, ...]:
+    return tuple(_longitude(body, jd, precise) for body in _BODIES)
 
 
 def tropical_longitudes(jd: float) -> Longitudes:
@@ -340,19 +378,20 @@ def tropical_longitudes(jd: float) -> Longitudes:
     Keys, in order: Sun, Moon, Mercury … Neptune, Pluto, North Node,
     South Node, Chiron.
     """
-    d = jd - _SCHLYTER_EPOCH
-    sun = _sun(d)
-    return {body: longitude(d, sun) for body, longitude in _BODIES.items()}
+    return dict(zip(_BODIES, _table(jd, is_precise(jd)), strict=True))
 
 
 def body_longitudes(jd: float) -> tuple[Longitudes, dict[str, float], str]:
     """``(longitudes, daily speeds, backend name)`` from the built-in ephemeris.
 
-    Speeds are a one-day finite difference; negative means retrograde.
+    A negative speed means retrograde. With precise positions the speed is that of the moment itself, so a
+    planet turns when the ``retrogrades`` mode says so; otherwise it is the change over the next day.
     """
+    precise = is_precise(jd)
     lons = tropical_longitudes(jd)
-    lons2 = tropical_longitudes(jd + 1.0)
-    speed = {b: norm180(lons2[b] - lons[b]) for b in lons}
+    before, after = (jd - _SPEED_DAYS, jd + _SPEED_DAYS) if precise else (jd, jd + 1)
+    first, last = _table(before, precise), _table(after, precise)
+    speed = {b: norm180(y - x) / (after - before) for b, x, y in zip(_BODIES, first, last, strict=True)}
     return lons, speed, "builtin"
 
 
@@ -362,7 +401,14 @@ def best_longitudes(jd: float) -> Longitudes:
 
 
 def ayanamsha_lahiri(jd: float) -> float:
-    """Lahiri (Chitrapaksha) ayanamsha in degrees; ~1-2 arcmin built-in."""
+    """Lahiri (Chitrapaksha) ayanamsha in degrees.
+
+    It was set at 23°15'00.658" for 21 March 1956, nutation of 16.8" included, and grows by the general
+    precession (IAU 1976). Counted from the true equinox, like the longitudes it is subtracted from.
+    """
+    if is_precise(jd):
+        T = (jd - _J2000) / 36525
+        return 23.857052 + (5029.0966 + 1.11113 * T) * T / 3600 + equinox_shift(jd)
     # linear fit: 23.853° at J2000, precessing 50.2388"/yr
     t = (jd - _J2000) / 365.25
     return 23.85304 + t * (50.2388 / 3600.0)
@@ -375,10 +421,15 @@ def gmst_deg(jd: float) -> float:
     return norm360(g)
 
 
+def sidereal_time(jd: float) -> float:
+    """Greenwich sidereal time in degrees, from the equinox that the longitudes of :mod:`ephemeris` use."""
+    return norm360(gmst_deg(jd) + equinox_shift(jd) * cosd(obliquity(jd - _SCHLYTER_EPOCH)))
+
+
 def ascendant_mc(jd: float, lat: float, lng: float, ayan: float = 0.0) -> tuple[float, float]:
     """``(ascendant, midheaven)`` longitudes; sidereal when ``ayan`` is given."""
     eps = obliquity(jd - _SCHLYTER_EPOCH)
-    ramc = norm360(gmst_deg(jd) + lng)  # right ascension of the MC
+    ramc = norm360(sidereal_time(jd) + lng)  # right ascension of the MC
     mc = norm360(atan2d(sind(ramc), cosd(ramc) * cosd(eps)))
     asc = norm360(atan2d(cosd(ramc), -(sind(ramc) * cosd(eps) + tand(lat) * sind(eps))))
     # the ascendant is the eastern intersection (≈ RAMC + 90°)

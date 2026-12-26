@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -36,33 +37,33 @@
   "moon_phase": {
     "phase": "Last Quarter",
     "illumination": 31.9,
-    "age_days": 23.89,
-    "elongation_deg": 291.19,
+    "age_days": 23.88,
+    "elongation_deg": 291.16,
     "moon_sign": "Capricorn",
-    "moon_degree": 1.022,
+    "moon_degree": 0.983,
     "cycle_meaning": "release, letting go, restructuring, forgiveness",
     "note": "The Moon is in Last Quarter phase at 31.9% illumination in Capricorn. release, letting go, restructuring, forgiveness."
   },
   "upcoming_moon_phases": [
     {
       "phase": "New Moon",
-      "date_utc": "2000-03-06 05:20",
-      "julian_day": 2451609.7227
+      "date_utc": "2000-03-06 05:16",
+      "julian_day": 2451609.7199
     },
     {
       "phase": "First Quarter",
-      "date_utc": "2000-03-13 07:05",
-      "julian_day": 2451616.7957
+      "date_utc": "2000-03-13 06:58",
+      "julian_day": 2451616.7908
     },
     {
       "phase": "Full Moon",
-      "date_utc": "2000-03-20 04:42",
-      "julian_day": 2451623.6965
+      "date_utc": "2000-03-20 04:44",
+      "julian_day": 2451623.6975
     },
     {
       "phase": "Last Quarter",
-      "date_utc": "2000-03-28 00:18",
-      "julian_day": 2451631.5131
+      "date_utc": "2000-03-28 00:20",
+      "julian_day": 2451631.5144
     }
   ]
 }

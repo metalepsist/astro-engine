@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -57,7 +58,7 @@
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 12.42
+          "deg": 12.41
         },
         "retrograde": false
       },
@@ -65,11 +66,11 @@
         "sign": "Taurus",
         "from": {
           "sign": "Taurus",
-          "deg": 14.13
+          "deg": 14.19
         },
         "to": {
           "sign": "Taurus",
-          "deg": 20.22
+          "deg": 20.28
         },
         "retrograde": false
       },
@@ -77,11 +78,11 @@
         "sign": "Sagittarius",
         "from": {
           "sign": "Sagittarius",
-          "deg": 18.21
+          "deg": 18.19
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 18.99
+          "deg": 18.97
         },
         "retrograde": false
       },
@@ -89,11 +90,11 @@
         "sign": "Capricorn",
         "from": {
           "sign": "Capricorn",
-          "deg": 8.69
+          "deg": 8.68
         },
         "to": {
           "sign": "Capricorn",
-          "deg": 9.31
+          "deg": 9.3
         },
         "retrograde": false
       },
@@ -117,7 +118,7 @@
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 23.35
+          "deg": 23.34
         },
         "retrograde": false
       },
@@ -125,11 +126,11 @@
         "sign": "Pisces",
         "from": {
           "sign": "Pisces",
-          "deg": 18.15
+          "deg": 18.14
         },
         "to": {
           "sign": "Pisces",
-          "deg": 18.16
+          "deg": 18.15
         },
         "retrograde": false
       },
@@ -161,7 +162,7 @@
         "sign": "Sagittarius",
         "from": {
           "sign": "Sagittarius",
-          "deg": 0.93
+          "deg": 0.94
         },
         "to": {
           "sign": "Sagittarius",
@@ -173,7 +174,7 @@
         "sign": "Libra",
         "from": {
           "sign": "Libra",
-          "deg": 23.88
+          "deg": 23.89
         },
         "to": {
           "sign": "Libra",

@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -61,80 +62,80 @@
         },
         "to": {
           "sign": "Virgo",
-          "deg": 5.47
+          "deg": 5.46
         }
       },
       "Moon": {
         "sign": null,
         "from": {
           "sign": "Gemini",
-          "deg": 27.68
+          "deg": 27.65
         },
         "to": {
           "sign": "Cancer",
-          "deg": 9.81
+          "deg": 9.79
         }
       },
       "Mercury": {
         "sign": "Leo",
         "from": {
           "sign": "Leo",
-          "deg": 25.45
+          "deg": 25.44
         },
         "to": {
           "sign": "Leo",
-          "deg": 27.06
+          "deg": 27.05
         }
       },
       "Venus": {
         "sign": "Cancer",
         "from": {
           "sign": "Cancer",
-          "deg": 25.43
+          "deg": 25.42
         },
         "to": {
           "sign": "Cancer",
-          "deg": 26.69
+          "deg": 26.68
         }
       },
       "Mars": {
         "sign": "Libra",
         "from": {
           "sign": "Libra",
-          "deg": 22.2
+          "deg": 22.19
         },
         "to": {
           "sign": "Libra",
-          "deg": 23.03
+          "deg": 23.02
         }
       },
       "Jupiter": {
         "sign": "Sagittarius",
         "from": {
           "sign": "Sagittarius",
-          "deg": 20.14
+          "deg": 20.13
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 20.24
+          "deg": 20.22
         }
       },
       "Saturn": {
         "sign": "Capricorn",
         "from": {
           "sign": "Capricorn",
-          "deg": 5.3
+          "deg": 5.32
         },
         "to": {
           "sign": "Capricorn",
-          "deg": 5.33
+          "deg": 5.36
         }
       },
       "Uranus": {
         "sign": "Libra",
         "from": {
           "sign": "Libra",
-          "deg": 9.68
+          "deg": 9.67
         },
         "to": {
           "sign": "Libra",
@@ -149,7 +150,7 @@
         },
         "to": {
           "sign": "Virgo",
-          "deg": 28.15
+          "deg": 28.16
         }
       },
       "Pluto": {

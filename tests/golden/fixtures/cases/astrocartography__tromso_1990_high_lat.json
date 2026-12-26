@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -55,24 +56,24 @@
       "themes": "identity, vitality, leadership, visibility, the father"
     },
     "Moon": {
-      "mc_longitude": 9.58,
-      "ic_longitude": 189.58,
+      "mc_longitude": 9.56,
+      "ic_longitude": 189.56,
       "ascendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
-        "latitude_hint_deg": 22.03,
+        "latitude_hint_deg": 22.02,
         "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
-        "latitude_hint_deg": 22.03
+        "latitude_hint_deg": 22.02
       },
       "themes": "emotions, home, mother, the public, nurture, fluctuations"
     },
     "Mercury": {
-      "mc_longitude": 16.13,
-      "ic_longitude": 196.13,
+      "mc_longitude": 16.12,
+      "ic_longitude": 196.12,
       "ascendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
@@ -87,8 +88,8 @@
       "themes": "communication, learning, commerce, travel, writing"
     },
     "Venus": {
-      "mc_longitude": 354.09,
-      "ic_longitude": 174.09,
+      "mc_longitude": 354.08,
+      "ic_longitude": 174.08,
       "ascendant_band": {
         "longitude": 194.24,
         "at_latitude": 69.6492,
@@ -96,7 +97,7 @@
         "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 153.93,
+        "longitude": 153.91,
         "at_latitude": 69.6492,
         "latitude_hint_deg": 19.2
       },
@@ -108,19 +109,19 @@
       "ascendant_band": {
         "longitude": 208.22,
         "at_latitude": 69.6492,
-        "latitude_hint_deg": 6.01,
+        "latitude_hint_deg": 6.02,
         "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 61.22,
+        "longitude": 61.23,
         "at_latitude": 69.6492,
-        "latitude_hint_deg": 6.01
+        "latitude_hint_deg": 6.02
       },
       "themes": "drive, conflict, action, athletic, accidents, sex"
     },
     "Jupiter": {
-      "mc_longitude": 49.27,
-      "ic_longitude": 229.27,
+      "mc_longitude": 49.28,
+      "ic_longitude": 229.28,
       "ascendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
@@ -135,8 +136,8 @@
       "themes": "expansion, luck, faith, higher learning, travel, opportunity"
     },
     "Saturn": {
-      "mc_longitude": 236.17,
-      "ic_longitude": 56.17,
+      "mc_longitude": 236.19,
+      "ic_longitude": 56.19,
       "ascendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
@@ -151,8 +152,8 @@
       "themes": "discipline, restriction, hard work, karma, time, loneliness"
     },
     "Uranus": {
-      "mc_longitude": 219.28,
-      "ic_longitude": 39.28,
+      "mc_longitude": 219.29,
+      "ic_longitude": 39.29,
       "ascendant_band": {
         "longitude": null,
         "at_latitude": 69.6492,
@@ -208,7 +209,7 @@
         "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 281.88,
+        "longitude": 281.89,
         "at_latitude": 69.6492,
         "latitude_hint_deg": -17.91
       },
@@ -218,7 +219,7 @@
       "mc_longitude": 72.48,
       "ic_longitude": 252.48,
       "ascendant_band": {
-        "longitude": 281.88,
+        "longitude": 281.89,
         "at_latitude": 69.6492,
         "latitude_hint_deg": 17.91,
         "note": "the ASC line is a curve; longitude is where it crosses at_latitude, latitude_hint_deg is the planet's declination"

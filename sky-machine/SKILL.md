@@ -191,10 +191,12 @@ the second only if it helps:
   year's theme, `solar_return` is a chart of that year. `composite` is made of midpoints, `davison` is a real sky.
 - Several techniques agreeing does not make an event more likely. Give no percentages.
 
-The engine returns `_meta.engine_backend` (always `builtin`, pure Python) and a
-`precision_note`. The builtin ephemeris is within 0.1° of JPL Horizons (Chiron 0.8°) for
-1900-2100, so check a placement that close to the edge of a sign; it does not offer
-arcsecond precision or Placidus houses.
+The engine returns `_meta.engine_backend` (always `builtin`, pure Python), `position_method` and a
+`precision_note`. With `precise` (births 1600–2200) the Sun, Moon and planets are within 10″ of JPL
+Horizons and agree with `date_search`; Chiron is within 0.8° for 1900–2100 only. With `approximate`
+(other years) tell the user that a placement near the edge of a sign is uncertain, and Pluto's
+position too. The birth time matters more: the Moon moves 10″ in 20 seconds and the Ascendant
+in under one. Houses are whole-sign, not Placidus.
 
 ### 3 — Ground the interpretation
 

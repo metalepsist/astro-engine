@@ -1,7 +1,7 @@
 """Solar arc directions: every point of the chart moved forward by the arc of the progressed Sun.
 
-Sources and choices are in ``references/western-timing.md``. Positions of the Sun, Moon and planets are those
-of the sky event modes, not of the charts: 0.1° in a chart is five weeks here.
+Sources and choices are in ``references/western-timing.md``. 0.1° is five weeks
+here, so the dates are limited to the years with precise positions.
 """
 
 from __future__ import annotations

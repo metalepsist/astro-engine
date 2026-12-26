@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -37,8 +38,8 @@
     "system": "Planetary Return (Venus)",
     "planet": "Venus",
     "target_year": 2027,
-    "return_moment_utc": "2027-05-30 13:45",
-    "natal_longitude": 49.103,
+    "return_moment_utc": "2027-05-30 13:46",
+    "natal_longitude": 49.096,
     "orbital_period_years": 0.6152,
     "chart": {
       "system": "Western Tropical (whole-sign houses)",
@@ -49,30 +50,30 @@
       },
       "ascendant": {
         "sign": "Leo",
-        "deg_in_sign": 5.155,
-        "abs_lon": 125.155
+        "deg_in_sign": 5.303,
+        "abs_lon": 125.303
       },
       "midheaven": {
         "sign": "Aries",
-        "deg_in_sign": 21.955,
-        "abs_lon": 21.955
+        "deg_in_sign": 22.155,
+        "abs_lon": 22.155
       },
       "descendant": {
         "sign": "Aquarius",
-        "deg_in_sign": 5.16,
-        "abs_lon": 305.155
+        "deg_in_sign": 5.3,
+        "abs_lon": 305.303
       },
       "imum_coeli": {
         "sign": "Libra",
-        "deg_in_sign": 21.95,
-        "abs_lon": 201.955
+        "deg_in_sign": 22.16,
+        "abs_lon": 202.155
       },
       "chart_ruler": "Sun",
       "planets": {
         "Sun": {
           "sign": "Gemini",
-          "deg_in_sign": 8.948,
-          "abs_lon": 68.948,
+          "deg_in_sign": 8.943,
+          "abs_lon": 68.943,
           "house": 11,
           "retrograde": false,
           "archetype": "identity, ego, vitality, the father, conscious will",
@@ -80,8 +81,8 @@
         },
         "Moon": {
           "sign": "Aries",
-          "deg_in_sign": 1.638,
-          "abs_lon": 1.638,
+          "deg_in_sign": 1.647,
+          "abs_lon": 1.647,
           "house": 9,
           "retrograde": false,
           "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
@@ -89,8 +90,8 @@
         },
         "Mercury": {
           "sign": "Cancer",
-          "deg_in_sign": 1.656,
-          "abs_lon": 91.656,
+          "deg_in_sign": 1.652,
+          "abs_lon": 91.652,
           "house": 12,
           "retrograde": false,
           "archetype": "mind, communication, intellect, learning, siblings",
@@ -98,8 +99,8 @@
         },
         "Venus": {
           "sign": "Taurus",
-          "deg_in_sign": 19.103,
-          "abs_lon": 49.103,
+          "deg_in_sign": 19.096,
+          "abs_lon": 49.096,
           "house": 10,
           "retrograde": false,
           "archetype": "love, beauty, values, art, money, what we attract",
@@ -107,8 +108,8 @@
         },
         "Mars": {
           "sign": "Virgo",
-          "deg_in_sign": 6.522,
-          "abs_lon": 156.522,
+          "deg_in_sign": 6.521,
+          "abs_lon": 156.521,
           "house": 2,
           "retrograde": false,
           "archetype": "drive, desire, action, conflict, sex, the warrior",
@@ -116,8 +117,8 @@
         },
         "Jupiter": {
           "sign": "Leo",
-          "deg_in_sign": 20.226,
-          "abs_lon": 140.226,
+          "deg_in_sign": 20.231,
+          "abs_lon": 140.231,
           "house": 1,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -125,8 +126,8 @@
         },
         "Saturn": {
           "sign": "Aries",
-          "deg_in_sign": 23.882,
-          "abs_lon": 23.882,
+          "deg_in_sign": 23.901,
+          "abs_lon": 23.901,
           "house": 9,
           "retrograde": false,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -134,8 +135,8 @@
         },
         "Uranus": {
           "sign": "Gemini",
-          "deg_in_sign": 5.98,
-          "abs_lon": 65.98,
+          "deg_in_sign": 5.955,
+          "abs_lon": 65.955,
           "house": 11,
           "retrograde": false,
           "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -143,8 +144,8 @@
         },
         "Neptune": {
           "sign": "Aries",
-          "deg_in_sign": 6.222,
-          "abs_lon": 6.222,
+          "deg_in_sign": 6.223,
+          "abs_lon": 6.223,
           "house": 9,
           "retrograde": false,
           "archetype": "dreams, illusion, spirituality, compassion, dissolution",
@@ -152,8 +153,8 @@
         },
         "Pluto": {
           "sign": "Aquarius",
-          "deg_in_sign": 7.07,
-          "abs_lon": 307.07,
+          "deg_in_sign": 7.068,
+          "abs_lon": 307.068,
           "house": 7,
           "retrograde": true,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -161,8 +162,8 @@
         },
         "North Node": {
           "sign": "Aquarius",
-          "deg_in_sign": 14.919,
-          "abs_lon": 314.919,
+          "deg_in_sign": 14.922,
+          "abs_lon": 314.922,
           "house": 7,
           "retrograde": true,
           "archetype": "soul's growth edge, karmic direction, the unfamiliar",
@@ -170,8 +171,8 @@
         },
         "South Node": {
           "sign": "Leo",
-          "deg_in_sign": 14.919,
-          "abs_lon": 134.919,
+          "deg_in_sign": 14.922,
+          "abs_lon": 134.922,
           "house": 1,
           "retrograde": true,
           "archetype": "karmic past, innate gifts, comfort zone to release",
@@ -254,8 +255,8 @@
           "a": "Moon",
           "b": "Mercury",
           "aspect": "square",
-          "orb": 0.02,
-          "exact_sep": 90.02,
+          "orb": 0.0,
+          "exact_sep": 90.0,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -263,8 +264,8 @@
           "a": "Uranus",
           "b": "Neptune",
           "aspect": "sextile",
-          "orb": 0.24,
-          "exact_sep": 59.76,
+          "orb": 0.27,
+          "exact_sep": 59.73,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -279,20 +280,20 @@
         },
         {
           "a": "Mars",
-          "b": "Uranus",
-          "aspect": "square",
-          "orb": 0.54,
-          "exact_sep": 90.54,
-          "meaning": "friction, drive, growth forced through struggle",
-          "applying": null
-        },
-        {
-          "a": "Mars",
           "b": "Pluto",
           "aspect": "quincunx",
           "orb": 0.55,
           "exact_sep": 150.55,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+          "applying": null
+        },
+        {
+          "a": "Mars",
+          "b": "Uranus",
+          "aspect": "square",
+          "orb": 0.57,
+          "exact_sep": 90.57,
+          "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
         {
@@ -308,8 +309,8 @@
           "a": "Uranus",
           "b": "Pluto",
           "aspect": "trine",
-          "orb": 1.09,
-          "exact_sep": 118.91,
+          "orb": 1.11,
+          "exact_sep": 118.89,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -317,8 +318,8 @@
           "a": "Venus",
           "b": "Jupiter",
           "aspect": "square",
-          "orb": 1.12,
-          "exact_sep": 91.12,
+          "orb": 1.13,
+          "exact_sep": 91.13,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -326,8 +327,8 @@
           "a": "Sun",
           "b": "Pluto",
           "aspect": "trine",
-          "orb": 1.88,
-          "exact_sep": 121.88,
+          "orb": 1.87,
+          "exact_sep": 121.87,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -335,8 +336,8 @@
           "a": "Sun",
           "b": "Mars",
           "aspect": "square",
-          "orb": 2.43,
-          "exact_sep": 87.57,
+          "orb": 2.42,
+          "exact_sep": 87.58,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -344,8 +345,8 @@
           "a": "Sun",
           "b": "Neptune",
           "aspect": "sextile",
-          "orb": 2.73,
-          "exact_sep": 62.73,
+          "orb": 2.72,
+          "exact_sep": 62.72,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -353,8 +354,8 @@
           "a": "Sun",
           "b": "Uranus",
           "aspect": "conjunction",
-          "orb": 2.97,
-          "exact_sep": 2.97,
+          "orb": 2.99,
+          "exact_sep": 2.99,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },
@@ -362,8 +363,8 @@
           "a": "Jupiter",
           "b": "Saturn",
           "aspect": "trine",
-          "orb": 3.66,
-          "exact_sep": 116.34,
+          "orb": 3.67,
+          "exact_sep": 116.33,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -371,8 +372,8 @@
           "a": "Venus",
           "b": "North Node",
           "aspect": "square",
-          "orb": 4.18,
-          "exact_sep": 94.18,
+          "orb": 4.17,
+          "exact_sep": 94.17,
           "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
@@ -380,8 +381,8 @@
           "a": "Moon",
           "b": "Uranus",
           "aspect": "sextile",
-          "orb": 4.34,
-          "exact_sep": 64.34,
+          "orb": 4.31,
+          "exact_sep": 64.31,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -425,8 +426,8 @@
           "a": "Sun",
           "b": "North Node",
           "aspect": "trine",
-          "orb": 5.97,
-          "exact_sep": 114.03,
+          "orb": 5.98,
+          "exact_sep": 114.02,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },

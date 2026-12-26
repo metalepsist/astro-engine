@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -41,47 +42,47 @@
     "varga_lagna": "Libra",
     "planets": {
       "Sun": {
-        "longitude": 30.022,
+        "longitude": 30.01,
         "sign": "Taurus",
-        "degree_in_sign": 0.02
+        "degree_in_sign": 0.01
       },
       "Moon": {
-        "longitude": 30.635,
+        "longitude": 30.667,
         "sign": "Taurus",
-        "degree_in_sign": 0.63
+        "degree_in_sign": 0.67
       },
       "Mercury": {
-        "longitude": 150.342,
+        "longitude": 150.329,
         "sign": "Virgo",
-        "degree_in_sign": 0.34
+        "degree_in_sign": 0.33
       },
       "Venus": {
-        "longitude": 30.515,
+        "longitude": 30.501,
         "sign": "Taurus",
-        "degree_in_sign": 0.52
+        "degree_in_sign": 0.5
       },
       "Mars": {
-        "longitude": 330.233,
+        "longitude": 330.222,
         "sign": "Pisces",
-        "degree_in_sign": 0.23
+        "degree_in_sign": 0.22
       },
       "Jupiter": {
-        "longitude": 300.287,
+        "longitude": 300.294,
         "sign": "Aquarius",
         "degree_in_sign": 0.29
       },
       "Saturn": {
-        "longitude": 300.666,
-        "sign": "Aquarius",
-        "degree_in_sign": 0.67
+        "longitude": 330.004,
+        "sign": "Pisces",
+        "degree_in_sign": 0.0
       },
       "North Node": {
-        "longitude": 300.634,
+        "longitude": 300.63,
         "sign": "Aquarius",
         "degree_in_sign": 0.63
       },
       "South Node": {
-        "longitude": 300.634,
+        "longitude": 300.63,
         "sign": "Aquarius",
         "degree_in_sign": 0.63
       }

@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -41,47 +42,47 @@
     "varga_lagna": "Taurus",
     "planets": {
       "Sun": {
-        "longitude": 273.831,
+        "longitude": 273.819,
         "sign": "Capricorn",
-        "degree_in_sign": 3.83
+        "degree_in_sign": 3.82
       },
       "Moon": {
-        "longitude": 123.397,
+        "longitude": 123.429,
         "sign": "Leo",
-        "degree_in_sign": 3.4
+        "degree_in_sign": 3.43
       },
       "Mercury": {
-        "longitude": 90.437,
+        "longitude": 90.425,
         "sign": "Cancer",
-        "degree_in_sign": 0.44
+        "degree_in_sign": 0.42
       },
       "Venus": {
-        "longitude": 152.134,
+        "longitude": 152.12,
         "sign": "Virgo",
-        "degree_in_sign": 2.13
+        "degree_in_sign": 2.12
       },
       "Mars": {
-        "longitude": 31.662,
+        "longitude": 31.65,
         "sign": "Taurus",
-        "degree_in_sign": 1.66
+        "degree_in_sign": 1.65
       },
       "Jupiter": {
-        "longitude": 182.097,
+        "longitude": 182.104,
         "sign": "Libra",
         "degree_in_sign": 2.1
       },
       "Saturn": {
-        "longitude": 60.38,
+        "longitude": 60.385,
         "sign": "Gemini",
-        "degree_in_sign": 0.38
+        "degree_in_sign": 0.39
       },
       "North Node": {
-        "longitude": 92.444,
+        "longitude": 92.44,
         "sign": "Cancer",
         "degree_in_sign": 2.44
       },
       "South Node": {
-        "longitude": 272.444,
+        "longitude": 272.44,
         "sign": "Capricorn",
         "degree_in_sign": 2.44
       }

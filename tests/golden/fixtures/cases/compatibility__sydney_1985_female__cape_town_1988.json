@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -97,7 +98,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Sun",
         "aspect": "square",
-        "orb": 0.4,
+        "orb": 0.39,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -105,7 +106,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Sun",
         "aspect": "conjunction",
-        "orb": 0.75,
+        "orb": 0.73,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -113,7 +114,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "quincunx",
-        "orb": 0.97,
+        "orb": 0.96,
         "weight": "major",
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
@@ -129,7 +130,7 @@
         "personA_planet": "Venus",
         "personB_planet": "Jupiter",
         "aspect": "opposition",
-        "orb": 1.64,
+        "orb": 1.65,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -137,7 +138,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Saturn",
         "aspect": "square",
-        "orb": 5.29,
+        "orb": 5.25,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -153,7 +154,7 @@
         "personA_planet": "Venus",
         "personB_planet": "Mercury",
         "aspect": "trine",
-        "orb": 5.64,
+        "orb": 5.65,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -161,7 +162,7 @@
         "personA_planet": "Venus",
         "personB_planet": "Moon",
         "aspect": "trine",
-        "orb": 5.85,
+        "orb": 5.88,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -169,7 +170,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Moon",
         "aspect": "square",
-        "orb": 6.54,
+        "orb": 6.51,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -185,7 +186,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Mercury",
         "aspect": "square",
-        "orb": 1.18,
+        "orb": 1.19,
         "weight": "minor",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -193,7 +194,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "North Node",
         "aspect": "trine",
-        "orb": 2.69,
+        "orb": 2.7,
         "weight": "minor",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },

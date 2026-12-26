@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..angles import norm180, norm360, sind
-from ..ephemeris import body_longitudes
+from ..ephemeris import body_longitude, equinox_shift, tropical_longitudes
 from ..inputs import BirthData
 from ..planets import TEN_PLANETS
 from ..zodiac import SIGNS
@@ -33,6 +33,7 @@ def true_node(jd: float) -> float:
     mean = 125.0445479 - 1934.1362891 * t + 0.0020754 * t * t
     return norm360(
         mean
+        + equinox_shift(jd)
         - 1.4979 * sind(2 * (elongation - latitude))
         - 0.1500 * sind(sun)
         - 0.1226 * sind(2 * elongation)
@@ -41,14 +42,18 @@ def true_node(jd: float) -> float:
     )
 
 
+def _node(jd: float, name: str) -> float:
+    return true_node(jd) if name == "true" else body_longitude("North Node", jd)
+
+
 class _Sky:
     """Tropical longitudes at one moment, and the node to count from."""
 
     def __init__(self, native: Native, jd: float, node: str) -> None:
-        self.tropical = {p: lon for p, lon in body_longitudes(jd)[0].items() if p in TEN_PLANETS}
+        self.tropical = {p: lon for p, lon in tropical_longitudes(jd).items() if p in TEN_PLANETS}
         if native.time_known and native.has_place:
             self.tropical["Ascendant"], self.tropical["Midheaven"] = native.angles(jd)
-        self.nodes = {"mean": body_longitudes(jd)[0]["North Node"], "true": true_node(jd)}
+        self.nodes = {name: _node(jd, name) for name in _NODES}
         self.node = self.nodes[node]
         self.draconic = {p: norm360(lon - self.node) for p, lon in self.tropical.items()}
 
@@ -143,7 +148,7 @@ def draconic(data: BirthData) -> dict[str, Any]:
                 "and sign is null if it changes in between"
             )
     else:
-        changes = native.nearest_change(lambda jd: sign_index(_Sky(native, jd, node).draconic["Ascendant"]))
+        changes = native.nearest_change(lambda jd: sign_index(native.angles(jd)[0] - _node(jd, node)))
         out["birth_time_margin"] = margin(changes)
         near = close(changes)
         if near:

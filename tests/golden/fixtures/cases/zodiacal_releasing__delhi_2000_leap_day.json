@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -59,11 +60,11 @@
     "lots": {
       "fortune": {
         "sign": "Aquarius",
-        "deg": 0.71
+        "deg": 0.68
       },
       "spirit": {
         "sign": "Gemini",
-        "deg": 18.34
+        "deg": 18.36
       }
     },
     "from_fortune": {
@@ -78,7 +79,7 @@
           "peak": "sign 1 from Fortune",
           "natal_lord": {
             "sign": "Taurus",
-            "deg": 12.32,
+            "deg": 12.33,
             "house": 2,
             "retrograde": false,
             "dignity": ""
@@ -97,7 +98,7 @@
           "peak": "sign 1 from Fortune",
           "natal_lord": {
             "sign": "Taurus",
-            "deg": 12.32,
+            "deg": 12.33,
             "house": 2,
             "retrograde": false,
             "dignity": ""
@@ -312,7 +313,7 @@
           "end": "2044-07-07",
           "natal_lord": {
             "sign": "Capricorn",
-            "deg": 1.02,
+            "deg": 0.98,
             "house": 10,
             "retrograde": false,
             "dignity": "detriment"
@@ -327,7 +328,7 @@
           "peak": "sign 10 from Fortune, the strongest",
           "natal_lord": {
             "sign": "Aries",
-            "deg": 12.94,
+            "deg": 12.93,
             "house": 1,
             "retrograde": false,
             "dignity": "domicile (rulership)"
@@ -516,7 +517,7 @@
     },
     "birth_time_margin": {
       "minutes_earlier": 2,
-      "minutes_later": 35,
+      "minutes_later": 34,
       "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
     },
     "if_birth_time_is_off": [

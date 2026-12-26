@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -58,11 +59,11 @@
         "directed": "Sun",
         "aspect": "sesquiquadrate",
         "natal": "Midheaven",
-        "exact": "2027-02-28",
+        "exact": "2027-02-27",
         "arc": 41.75,
         "within_1_degree": {
-          "from": "2026-03-07",
-          "to": "2028-02-22"
+          "from": "2026-03-05",
+          "to": "2028-02-21"
         },
         "days_per_minute_of_birth_time": 88.0
       },
@@ -70,11 +71,11 @@
         "directed": "Saturn",
         "aspect": "semisquare",
         "natal": "Ascendant",
-        "exact": "2027-05-01",
+        "exact": "2027-04-30",
         "arc": 41.92,
         "within_1_degree": {
-          "from": "2026-05-07",
-          "to": "2028-04-24"
+          "from": "2026-05-06",
+          "to": "2028-04-23"
         },
         "days_per_minute_of_birth_time": 106.7
       },
@@ -94,11 +95,11 @@
         "directed": "Midheaven",
         "aspect": "semisquare",
         "natal": "Pluto",
-        "exact": "2028-03-19",
-        "arc": 42.82,
+        "exact": "2028-03-20",
+        "arc": 42.83,
         "within_1_degree": {
-          "from": "2027-03-26",
-          "to": "2029-03-13"
+          "from": "2027-03-27",
+          "to": "2029-03-14"
         },
         "days_per_minute_of_birth_time": 88.2
       },
@@ -109,7 +110,7 @@
         "exact": "2028-07-06",
         "arc": 43.13,
         "within_1_degree": {
-          "from": "2027-07-13",
+          "from": "2027-07-14",
           "to": "2029-06-30"
         },
         "days_per_minute_of_birth_time": 88.2
@@ -142,11 +143,11 @@
         "directed": "Jupiter",
         "aspect": "sesquiquadrate",
         "natal": "Midheaven",
-        "exact": "2028-11-05",
+        "exact": "2028-11-04",
         "arc": 43.47,
         "within_1_degree": {
-          "from": "2027-11-12",
-          "to": "2029-10-30"
+          "from": "2027-11-11",
+          "to": "2029-10-29"
         },
         "days_per_minute_of_birth_time": 88.2
       },
@@ -154,11 +155,11 @@
         "directed": "Sun",
         "aspect": "sesquiquadrate",
         "natal": "North Node",
-        "exact": "2028-12-31",
+        "exact": "2028-12-30",
         "arc": 43.62,
         "within_1_degree": {
-          "from": "2028-01-07",
-          "to": "2029-12-25"
+          "from": "2028-01-06",
+          "to": "2029-12-24"
         },
         "days_per_minute_of_birth_time": 0.3
       }
@@ -192,11 +193,11 @@
         "directed": "North Node",
         "aspect": "sesquiquadrate",
         "natal": "Pluto",
-        "exact": "2026-05-18",
-        "arc": 40.95,
+        "exact": "2026-05-19",
+        "arc": 40.96,
         "within_1_degree": {
-          "from": "2025-05-24",
-          "to": "2027-05-12"
+          "from": "2025-05-25",
+          "to": "2027-05-13"
         },
         "days_per_minute_of_birth_time": 0.0
       },
@@ -240,11 +241,11 @@
         "directed": "North Node",
         "aspect": "sesquiquadrate",
         "natal": "Jupiter",
-        "exact": "2030-01-07",
+        "exact": "2030-01-08",
         "arc": 44.66,
         "within_1_degree": {
-          "from": "2029-01-13",
-          "to": "2031-01-01"
+          "from": "2029-01-14",
+          "to": "2031-01-02"
         },
         "days_per_minute_of_birth_time": 0.0
       },
@@ -252,11 +253,11 @@
         "directed": "Jupiter",
         "aspect": "semisquare",
         "natal": "North Node",
-        "exact": "2030-09-08",
+        "exact": "2030-09-06",
         "arc": 45.34,
         "within_1_degree": {
-          "from": "2029-09-14",
-          "to": "2031-09-01"
+          "from": "2029-09-13",
+          "to": "2031-08-31"
         },
         "days_per_minute_of_birth_time": 0.0
       }
@@ -304,7 +305,7 @@
       },
       "North Node": {
         "sign": "Gemini",
-        "deg": 20.44
+        "deg": 20.43
       },
       "Ascendant": {
         "sign": "Capricorn",

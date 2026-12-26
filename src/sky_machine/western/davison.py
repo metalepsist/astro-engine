@@ -9,7 +9,7 @@ from dataclasses import replace
 from typing import Any
 
 from ..angles import atan2d, cosd, midpoint_lon, norm180, sind
-from ..ephemeris import ascendant_mc, body_longitudes, gmst_deg, jd_to_datetime, obliquity
+from ..ephemeris import ascendant_mc, body_longitudes, jd_to_datetime, obliquity, sidereal_time
 from ..inputs import BirthData, InputError
 from ..planets import TEN_PLANETS
 from ..zodiac import SIGNS
@@ -56,7 +56,7 @@ def _when_midheaven_is(target: float, jd: float, lng: float) -> float:
     for _ in range(3):
         eps = obliquity(jd - 2451543.5)
         ra = atan2d(sind(target) * cosd(eps), cosd(target))
-        jd += norm180(ra - gmst_deg(jd) - lng) / _SIDEREAL_DEGREES_PER_DAY
+        jd += norm180(ra - sidereal_time(jd) - lng) / _SIDEREAL_DEGREES_PER_DAY
     return jd
 
 

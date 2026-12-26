@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -38,9 +39,9 @@
     "phase": "Last Quarter",
     "illumination": 25.9,
     "age_days": 24.51,
-    "elongation_deg": 298.83,
+    "elongation_deg": 298.82,
     "moon_sign": "Scorpio",
-    "moon_degree": 8.831,
+    "moon_degree": 8.805,
     "cycle_meaning": "release, letting go, restructuring, forgiveness",
     "note": "The Moon is in Last Quarter phase at 25.9% illumination in Scorpio. release, letting go, restructuring, forgiveness."
   },
@@ -48,22 +49,22 @@
     {
       "phase": "New Moon",
       "date_utc": "2000-01-06 18:13",
-      "julian_day": 2451550.2595
+      "julian_day": 2451550.2594
     },
     {
       "phase": "First Quarter",
-      "date_utc": "2000-01-14 13:43",
-      "julian_day": 2451558.072
+      "date_utc": "2000-01-14 13:34",
+      "julian_day": 2451558.0654
     },
     {
       "phase": "Full Moon",
       "date_utc": "2000-01-21 04:40",
-      "julian_day": 2451564.6951
+      "julian_day": 2451564.6948
     },
     {
       "phase": "Last Quarter",
-      "date_utc": "2000-01-28 07:55",
-      "julian_day": 2451571.8299
+      "date_utc": "2000-01-28 07:56",
+      "julian_day": 2451571.831
     }
   ]
 }

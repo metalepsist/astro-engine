@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -37,10 +38,10 @@
     "vedic": {
       "tithi": "Krishna Paksha, Tithi 8",
       "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
-      "ayanamsha_deg": 23.7198,
+      "ayanamsha_deg": 23.7273,
       "lagna": {
         "sign": "Virgo",
-        "deg_in_sign": 19.973,
+        "deg_in_sign": 19.968,
         "lord": "Mercury"
       },
       "janma_rashi": {
@@ -55,7 +56,7 @@
       },
       "atmakaraka": {
         "planet": "Venus",
-        "deg": 25.383,
+        "deg": 25.369,
         "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
       },
       "sade_sati": {
@@ -66,8 +67,8 @@
       "planets": {
         "Sun": {
           "sign": "Gemini",
-          "deg_in_sign": 0.672,
-          "abs_lon": 60.672,
+          "deg_in_sign": 0.661,
+          "abs_lon": 60.661,
           "house": 10,
           "retrograde": false,
           "rashi_lord": "Mercury",
@@ -78,8 +79,8 @@
         },
         "Moon": {
           "sign": "Aquarius",
-          "deg_in_sign": 25.229,
-          "abs_lon": 325.229,
+          "deg_in_sign": 25.263,
+          "abs_lon": 325.263,
           "house": 6,
           "retrograde": false,
           "rashi_lord": "Saturn",
@@ -90,8 +91,8 @@
         },
         "Mercury": {
           "sign": "Taurus",
-          "deg_in_sign": 12.447,
-          "abs_lon": 42.447,
+          "deg_in_sign": 12.43,
+          "abs_lon": 42.43,
           "house": 9,
           "retrograde": false,
           "rashi_lord": "Venus",
@@ -102,8 +103,8 @@
         },
         "Venus": {
           "sign": "Aries",
-          "deg_in_sign": 25.383,
-          "abs_lon": 25.383,
+          "deg_in_sign": 25.369,
+          "abs_lon": 25.369,
           "house": 8,
           "retrograde": false,
           "rashi_lord": "Mars",
@@ -114,8 +115,8 @@
         },
         "Mars": {
           "sign": "Pisces",
-          "deg_in_sign": 17.511,
-          "abs_lon": 347.511,
+          "deg_in_sign": 17.509,
+          "abs_lon": 347.509,
           "house": 7,
           "retrograde": false,
           "rashi_lord": "Jupiter",
@@ -138,8 +139,8 @@
         },
         "Saturn": {
           "sign": "Capricorn",
-          "deg_in_sign": 0.273,
-          "abs_lon": 270.273,
+          "deg_in_sign": 0.289,
+          "abs_lon": 270.289,
           "house": 5,
           "retrograde": true,
           "rashi_lord": "Saturn",
@@ -151,8 +152,8 @@
         },
         "Rahu": {
           "sign": "Capricorn",
-          "deg_in_sign": 15.959,
-          "abs_lon": 285.959,
+          "deg_in_sign": 15.955,
+          "abs_lon": 285.955,
           "house": 5,
           "retrograde": true,
           "rashi_lord": "Saturn",
@@ -163,8 +164,8 @@
         },
         "Ketu": {
           "sign": "Cancer",
-          "deg_in_sign": 15.959,
-          "abs_lon": 105.959,
+          "deg_in_sign": 15.955,
+          "abs_lon": 105.955,
           "house": 11,
           "retrograde": true,
           "rashi_lord": "Moon",
@@ -178,85 +179,85 @@
         "birth_dasha_lord": "Jupiter",
         "current_mahadasha": {
           "lord": "Mercury",
-          "start": "2019-03-07",
-          "end": "2036-03-06",
+          "start": "2019-02-20",
+          "end": "2036-02-20",
           "years": 17,
           "is_current": true
         },
         "current_antardasha": {
           "lord": "Moon",
-          "start": "2026-04-06",
-          "end": "2027-09-05",
+          "start": "2026-03-22",
+          "end": "2027-08-21",
           "is_current": true
         },
         "maha_timeline": [
           {
             "lord": "Jupiter",
-            "start": "1984-03-06",
-            "end": "2000-03-06",
+            "start": "1984-02-20",
+            "end": "2000-02-20",
             "years": 16,
             "is_current": false
           },
           {
             "lord": "Saturn",
-            "start": "2000-03-06",
-            "end": "2019-03-07",
+            "start": "2000-02-20",
+            "end": "2019-02-20",
             "years": 19,
             "is_current": false
           },
           {
             "lord": "Mercury",
-            "start": "2019-03-07",
-            "end": "2036-03-06",
+            "start": "2019-02-20",
+            "end": "2036-02-20",
             "years": 17,
             "is_current": true
           },
           {
             "lord": "Ketu",
-            "start": "2036-03-06",
-            "end": "2043-03-07",
+            "start": "2036-02-20",
+            "end": "2043-02-20",
             "years": 7,
             "is_current": false
           },
           {
             "lord": "Venus",
-            "start": "2043-03-07",
-            "end": "2063-03-07",
+            "start": "2043-02-20",
+            "end": "2063-02-20",
             "years": 20,
             "is_current": false
           },
           {
             "lord": "Sun",
-            "start": "2063-03-07",
-            "end": "2069-03-06",
+            "start": "2063-02-20",
+            "end": "2069-02-20",
             "years": 6,
             "is_current": false
           },
           {
             "lord": "Moon",
-            "start": "2069-03-06",
-            "end": "2079-03-07",
+            "start": "2069-02-20",
+            "end": "2079-02-20",
             "years": 10,
             "is_current": false
           },
           {
             "lord": "Mars",
-            "start": "2079-03-07",
-            "end": "2086-03-07",
+            "start": "2079-02-20",
+            "end": "2086-02-20",
             "years": 7,
             "is_current": false
           },
           {
             "lord": "Rahu",
-            "start": "2086-03-07",
-            "end": "2104-03-07",
+            "start": "2086-02-20",
+            "end": "2104-02-21",
             "years": 18,
             "is_current": false
           },
           {
             "lord": "Jupiter",
-            "start": "2104-03-07",
-            "end": "2120-03-07",
+            "start": "2104-02-21",
+            "end": "2120-02-21",
             "years": 16,
             "is_current": false
           }
@@ -264,56 +265,56 @@
         "antardasha_in_current_maha": [
           {
             "lord": "Mercury",
-            "start": "2019-03-07",
-            "end": "2021-08-02",
+            "start": "2019-02-20",
+            "end": "2021-07-18",
             "is_current": false
           },
           {
             "lord": "Ketu",
-            "start": "2021-08-02",
-            "end": "2022-07-30",
+            "start": "2021-07-18",
+            "end": "2022-07-15",
             "is_current": false
           },
           {
             "lord": "Venus",
-            "start": "2022-07-30",
-            "end": "2025-05-30",
+            "start": "2022-07-15",
+            "end": "2025-05-15",
             "is_current": false
           },
           {
             "lord": "Sun",
-            "start": "2025-05-30",
-            "end": "2026-04-06",
+            "start": "2025-05-15",
+            "end": "2026-03-22",
             "is_current": false
           },
           {
             "lord": "Moon",
-            "start": "2026-04-06",
-            "end": "2027-09-05",
+            "start": "2026-03-22",
+            "end": "2027-08-21",
             "is_current": true
           },
           {
             "lord": "Mars",
-            "start": "2027-09-05",
-            "end": "2028-09-01",
+            "start": "2027-08-21",
+            "end": "2028-08-17",
             "is_current": false
           },
           {
             "lord": "Rahu",
-            "start": "2028-09-01",
-            "end": "2031-03-22",
+            "start": "2028-08-17",
+            "end": "2031-03-07",
             "is_current": false
           },
           {
             "lord": "Jupiter",
-            "start": "2031-03-22",
-            "end": "2033-06-27",
+            "start": "2031-03-07",
+            "end": "2033-06-12",
             "is_current": false
           },
           {
             "lord": "Saturn",
-            "start": "2033-06-27",
-            "end": "2036-03-06",
+            "start": "2033-06-12",
+            "end": "2036-02-20",
             "is_current": false
           }
         ]
@@ -618,47 +619,47 @@
     "note": "The Navamsa is the 'soul chart' \u2014 it reveals the inner strength of each planet and the dharmic path. Vargottama planets (same sign in D1 and D9) are powerfully strengthened.",
     "navamsa_lagna": {
       "sign": "Gemini",
-      "deg_in_sign": 29.76,
+      "deg_in_sign": 29.71,
       "rashi_lord": "Mercury",
       "note": "Navamsa Ascendant: D9 sign of the sidereal (Lahiri) Ascendant"
     },
     "planets": {
       "Sun": {
         "sign": "Libra",
-        "deg_in_sign": 6.05,
-        "abs_lon": 186.048,
+        "deg_in_sign": 5.95,
+        "abs_lon": 185.949,
         "rashi_lord": "Venus",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Moon": {
         "sign": "Taurus",
-        "deg_in_sign": 17.06,
-        "abs_lon": 47.063,
+        "deg_in_sign": 17.36,
+        "abs_lon": 47.364,
         "rashi_lord": "Venus",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Mercury": {
         "sign": "Aries",
-        "deg_in_sign": 22.02,
-        "abs_lon": 22.02,
+        "deg_in_sign": 21.87,
+        "abs_lon": 21.869,
         "rashi_lord": "Mars",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Venus": {
         "sign": "Scorpio",
-        "deg_in_sign": 18.45,
-        "abs_lon": 228.446,
+        "deg_in_sign": 18.32,
+        "abs_lon": 228.32,
         "rashi_lord": "Mars",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Mars": {
         "sign": "Sagittarius",
-        "deg_in_sign": 7.6,
-        "abs_lon": 247.599,
+        "deg_in_sign": 7.58,
+        "abs_lon": 247.578,
         "rashi_lord": "Jupiter",
         "vargottama": false,
         "vargottama_note": ""
@@ -666,31 +667,31 @@
       "Jupiter": {
         "sign": "Aries",
         "deg_in_sign": 19.99,
-        "abs_lon": 19.987,
+        "abs_lon": 19.989,
         "rashi_lord": "Mars",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Saturn": {
         "sign": "Capricorn",
-        "deg_in_sign": 2.46,
-        "abs_lon": 272.46,
+        "deg_in_sign": 2.6,
+        "abs_lon": 272.6,
         "rashi_lord": "Saturn",
         "vargottama": true,
         "vargottama_note": "Saturn is vargottama (same sign in D1 and D9) \u2014 its strength is amplified."
       },
       "Rahu": {
         "sign": "Taurus",
-        "deg_in_sign": 23.63,
-        "abs_lon": 53.632,
+        "deg_in_sign": 23.6,
+        "abs_lon": 53.597,
         "rashi_lord": "Venus",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Ketu": {
         "sign": "Scorpio",
-        "deg_in_sign": 23.63,
-        "abs_lon": 233.632,
+        "deg_in_sign": 23.6,
+        "abs_lon": 233.597,
         "rashi_lord": "Mars",
         "vargottama": false,
         "vargottama_note": ""

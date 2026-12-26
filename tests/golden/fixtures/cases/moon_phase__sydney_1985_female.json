@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Sydney",
@@ -35,34 +36,34 @@
   "mode": "moon_phase",
   "moon_phase": {
     "phase": "Waning Gibbous",
-    "illumination": 78.5,
+    "illumination": 78.4,
     "age_days": 19.3,
-    "elongation_deg": 235.28,
+    "elongation_deg": 235.32,
     "moon_sign": "Cancer",
-    "moon_degree": 5.623,
+    "moon_degree": 5.656,
     "cycle_meaning": "dissemination, sharing wisdom, gratitude",
-    "note": "The Moon is in Waning Gibbous phase at 78.5% illumination in Cancer. dissemination, sharing wisdom, gratitude."
+    "note": "The Moon is in Waning Gibbous phase at 78.4% illumination in Cancer. dissemination, sharing wisdom, gratitude."
   },
   "upcoming_moon_phases": [
     {
       "phase": "Last Quarter",
-      "date_utc": "1985-11-05 20:14",
-      "julian_day": 2446375.3431
+      "date_utc": "1985-11-05 20:06",
+      "julian_day": 2446375.3379
     },
     {
       "phase": "New Moon",
-      "date_utc": "1985-11-12 14:23",
-      "julian_day": 2446382.0999
+      "date_utc": "1985-11-12 14:20",
+      "julian_day": 2446382.0976
     },
     {
       "phase": "First Quarter",
-      "date_utc": "1985-11-19 08:59",
-      "julian_day": 2446388.8747
+      "date_utc": "1985-11-19 09:03",
+      "julian_day": 2446388.8774
     },
     {
       "phase": "Full Moon",
-      "date_utc": "1985-11-27 12:47",
-      "julian_day": 2446397.0327
+      "date_utc": "1985-11-27 12:41",
+      "julian_day": 2446397.029
     }
   ]
 }

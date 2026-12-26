@@ -759,7 +759,8 @@ def test_draconic_arithmetic(
     monkeypatch: pytest.MonkeyPatch, lon: float, node: float, sign: str, deg: float
 ) -> None:
     lons = {**dict.fromkeys(TEN_PLANETS, 100.0), "Sun": lon, "North Node": node}
-    monkeypatch.setattr(draconic_module, "body_longitudes", lambda jd: (lons, {}, "builtin"))
+    monkeypatch.setattr(draconic_module, "tropical_longitudes", lambda jd: lons)
+    monkeypatch.setattr(draconic_module, "body_longitude", lambda body, jd: lons[body])
     result = draconic_module.draconic(dict(NYC))
     assert (result["planets"]["Sun"]["sign"], result["planets"]["Sun"]["deg"]) == (sign, deg)
 

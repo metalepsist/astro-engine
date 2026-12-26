@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -42,47 +43,47 @@
     "varga_lagna": "Taurus",
     "planets": {
       "Sun": {
-        "longitude": 31.146,
+        "longitude": 31.133,
         "sign": "Taurus",
-        "degree_in_sign": 1.15
+        "degree_in_sign": 1.13
       },
       "Moon": {
-        "longitude": 302.978,
+        "longitude": 302.952,
         "sign": "Aquarius",
-        "degree_in_sign": 2.98
+        "degree_in_sign": 2.95
       },
       "Mercury": {
-        "longitude": 301.471,
+        "longitude": 301.453,
         "sign": "Aquarius",
-        "degree_in_sign": 1.47
+        "degree_in_sign": 1.45
       },
       "Venus": {
-        "longitude": 151.273,
+        "longitude": 151.259,
         "sign": "Virgo",
-        "degree_in_sign": 1.27
+        "degree_in_sign": 1.26
       },
       "Mars": {
-        "longitude": 330.832,
+        "longitude": 330.819,
         "sign": "Pisces",
-        "degree_in_sign": 0.83
+        "degree_in_sign": 0.82
       },
       "Jupiter": {
-        "longitude": 1.405,
+        "longitude": 1.385,
         "sign": "Aries",
-        "degree_in_sign": 1.4
+        "degree_in_sign": 1.39
       },
       "Saturn": {
-        "longitude": 151.53,
+        "longitude": 151.55,
         "sign": "Virgo",
-        "degree_in_sign": 1.53
+        "degree_in_sign": 1.55
       },
       "North Node": {
-        "longitude": 62.21,
+        "longitude": 62.206,
         "sign": "Gemini",
         "degree_in_sign": 2.21
       },
       "South Node": {
-        "longitude": 242.21,
+        "longitude": 242.206,
         "sign": "Sagittarius",
         "degree_in_sign": 2.21
       }

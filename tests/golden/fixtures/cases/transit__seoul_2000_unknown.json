@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -44,12 +45,12 @@
     "current_positions": {
       "Sun": {
         "sign": "Gemini",
-        "deg": 10.55,
+        "deg": 10.54,
         "retrograde": false
       },
       "Mercury": {
         "sign": "Gemini",
-        "deg": 29.16,
+        "deg": 29.15,
         "retrograde": false
       },
       "Venus": {
@@ -69,12 +70,12 @@
       },
       "Saturn": {
         "sign": "Aries",
-        "deg": 12.22,
+        "deg": 12.24,
         "retrograde": false
       },
       "Uranus": {
         "sign": "Gemini",
-        "deg": 2.09,
+        "deg": 2.06,
         "retrograde": false
       },
       "Neptune": {
@@ -93,7 +94,7 @@
         "transiting": "Mars",
         "to_natal": "Sun",
         "aspect": "trine",
-        "orb": 0.24,
+        "orb": 0.23,
         "transiting_sign": "Taurus",
         "retrograde": false,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
@@ -111,7 +112,7 @@
         "transiting": "Mars",
         "to_natal": "Saturn",
         "aspect": "conjunction",
-        "orb": 0.62,
+        "orb": 0.64,
         "transiting_sign": "Taurus",
         "retrograde": false,
         "meaning": "fusion \u2014 energies merge, amplified, unified"
@@ -120,7 +121,7 @@
         "transiting": "Uranus",
         "to_natal": "Mercury",
         "aspect": "quincunx",
-        "orb": 0.77,
+        "orb": 0.76,
         "transiting_sign": "Gemini",
         "retrograde": false,
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
@@ -129,7 +130,7 @@
         "transiting": "Saturn",
         "to_natal": "Pluto",
         "aspect": "trine",
-        "orb": 0.78,
+        "orb": 0.8,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
@@ -153,20 +154,20 @@
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
       {
-        "transiting": "Mars",
-        "to_natal": "Moon",
+        "transiting": "Uranus",
+        "to_natal": "Venus",
         "aspect": "opposition",
-        "orb": 0.93,
-        "transiting_sign": "Taurus",
+        "orb": 0.95,
+        "transiting_sign": "Gemini",
         "retrograde": false,
         "meaning": "tension & awareness through the other; need for balance"
       },
       {
-        "transiting": "Uranus",
-        "to_natal": "Venus",
+        "transiting": "Mars",
+        "to_natal": "Moon",
         "aspect": "opposition",
-        "orb": 0.96,
-        "transiting_sign": "Gemini",
+        "orb": 0.95,
+        "transiting_sign": "Taurus",
         "retrograde": false,
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -183,7 +184,7 @@
         "transiting": "Uranus",
         "to_natal": "Neptune",
         "aspect": "trine",
-        "orb": 1.09,
+        "orb": 1.12,
         "transiting_sign": "Gemini",
         "retrograde": false,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
@@ -192,7 +193,7 @@
         "transiting": "Jupiter",
         "to_natal": "Jupiter",
         "aspect": "square",
-        "orb": 1.19,
+        "orb": 1.17,
         "transiting_sign": "Cancer",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
@@ -219,7 +220,7 @@
         "transiting": "Saturn",
         "to_natal": "Sun",
         "aspect": "square",
-        "orb": 2.22,
+        "orb": 2.26,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
@@ -228,7 +229,7 @@
         "transiting": "Saturn",
         "to_natal": "Uranus",
         "aspect": "sextile",
-        "orb": 2.57,
+        "orb": 2.55,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "opportunity, cooperation if acted on"
@@ -237,7 +238,7 @@
         "transiting": "Neptune",
         "to_natal": "Mercury",
         "aspect": "square",
-        "orb": 2.74,
+        "orb": 2.76,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
@@ -246,7 +247,7 @@
         "transiting": "North Node",
         "to_natal": "Mercury",
         "aspect": "sextile",
-        "orb": 2.85,
+        "orb": 2.87,
         "transiting_sign": "Pisces",
         "retrograde": true,
         "meaning": "opportunity, cooperation if acted on"
@@ -255,7 +256,7 @@
         "transiting": "Neptune",
         "to_natal": "Venus",
         "aspect": "trine",
-        "orb": 2.93,
+        "orb": 2.95,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
@@ -264,7 +265,7 @@
         "transiting": "Uranus",
         "to_natal": "North Node",
         "aspect": "sextile",
-        "orb": 2.97,
+        "orb": 3.0,
         "transiting_sign": "Gemini",
         "retrograde": false,
         "meaning": "opportunity, cooperation if acted on"

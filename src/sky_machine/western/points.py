@@ -6,11 +6,12 @@ from typing import Any
 
 from ..angles import atan2d, cosd, norm180, norm360, sind
 from ..ephemeris import (
-    best_longitudes,
+    body_longitude,
     body_longitudes,
-    gmst_deg,
+    equinox_shift,
     jd_to_datetime,
     obliquity,
+    sidereal_time,
 )
 from ..zodiac import sign_of
 from .data import ARABIC_PARTS, FIXED_STARS
@@ -73,7 +74,7 @@ def part_of_fortune(
 def vertex(jd: float, lat: float, lng: float) -> dict[str, Any]:
     """The Vertex: western intersection of the prime vertical and the ecliptic."""
     eps = obliquity(jd - 2451543.5)
-    ramc = norm360(gmst_deg(jd) + lng)
+    ramc = norm360(sidereal_time(jd) + lng)
     # tan λ = -cos RAMC / (cos ε · sin RAMC - sin ε · cot φ), multiplied through by sin φ
     num = -cosd(ramc) * sind(lat)
     den = cosd(eps) * sind(ramc) * sind(lat) - sind(eps) * cosd(lat)
@@ -98,7 +99,7 @@ def black_moon_lilith(jd: float) -> dict[str, Any]:
     """Mean Black Moon Lilith (lunar apogee, ~8.85-year cycle)."""
     # Meeus, Astronomical Algorithms, ch. 50: mean longitude of the lunar perigee, plus 180°
     T = (jd - 2451545.0) / 36525.0
-    lilith_lon = norm360(83.3532465 + 4069.0137287 * T - 0.0103200 * T * T + 180)
+    lilith_lon = norm360(83.3532465 + 4069.0137287 * T - 0.0103200 * T * T + 180 + equinox_shift(jd))
     sign, _, deg = sign_of(lilith_lon)
     return {
         "longitude": round(lilith_lon, 3),
@@ -201,8 +202,7 @@ def upcoming_moon_phases(jd: float, count: int = 4) -> list[dict[str, Any]]:
     """The next ``count`` new moons, quarters and full moons after ``jd``, in order."""
 
     def elongation(at: float) -> float:
-        lons = best_longitudes(at)
-        return norm360(lons["Moon"] - lons["Sun"])
+        return norm360(body_longitude("Moon", at) - body_longitude("Sun", at))
 
     results: list[dict[str, Any]] = []
     quarter = int(elongation(jd) // 90) + 1

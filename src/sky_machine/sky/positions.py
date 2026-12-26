@@ -1,8 +1,8 @@
 """Apparent geocentric positions, exact enough to date events.
 
-A chart needs a tenth of a degree. An eclipse needs seconds of arc, because the Moon covers 0.1° in
-12 minutes, and so does the day on which a slow planet changes sign, because Pluto moves about 1' a day.
-This module is separate from :mod:`sky_machine.ephemeris`, so the charts keep their values.
+An eclipse needs seconds of arc, because the Moon covers 0.1° in 12 minutes, and so does the day on which
+a slow planet changes sign, because Pluto moves about 1' a day. :mod:`sky_machine.ephemeris` takes the
+positions of the charts from here, so a chart and a date search agree.
 
 Light time, aberration and nutation are included. ``tests/test_sky.py`` holds the positions against
 JPL Horizons for :data:`FIRST_YEAR` to :data:`LAST_YEAR`. Times are Julian days in Terrestrial Time (TT);
@@ -12,6 +12,7 @@ JPL Horizons for :data:`FIRST_YEAR` to :data:`LAST_YEAR`. Times are Julian days 
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 from ..angles import norm360
 from .data import MOON_LATITUDE, MOON_LONGITUDE_DISTANCE, NUTATION, PLUTO, VSOP87
@@ -37,7 +38,7 @@ def _vsop(body: str, jd: float, most: int | None = None) -> _Vector:
     for series in VSOP87[body]:
         total = 0.0
         for terms in reversed(series):
-            total = total * t + sum([a * cos(b + c * t) for a, b, c in terms[:most]])
+            total = total * t + math.fsum([a * cos(b + c * t) for a, b, c in terms[:most]])
         values.append(total)
     lon, lat, r = values
     flat = r * cos(lat)
@@ -55,7 +56,7 @@ def _pluto(jd: float) -> _Vector:
         terms += [c, s, t * c, t * s, t * t * c, t * t * s]
     for angle in (jupiter, saturn, 2 * jupiter, 2 * saturn, jupiter - saturn):
         terms += [math.cos(angle), math.sin(angle)]
-    x, y, z = (sum([a * b for a, b in zip(row, terms, strict=True)]) for row in PLUTO)
+    x, y, z = (math.fsum([a * b for a, b in zip(row, terms, strict=True)]) for row in PLUTO)
     return x, y, z
 
 
@@ -75,12 +76,13 @@ def _moon_arguments(T: float) -> tuple[float, float, float, float]:
     )
 
 
+@lru_cache(maxsize=256)
 def nutation(jd: float) -> float:
     """Nutation in longitude, in degrees."""
     T = (jd - _J2000) / 36525
     D, M, Mm, F = _moon_arguments(T)
     node = math.radians(125.04452 - 1934.136261 * T + 0.0020708 * T * T)
-    total = sum(
+    total = math.fsum(
         [
             (a + b * T) * math.sin(d * D + m * M + mm * Mm + f * F + n * node)
             for d, m, mm, f, n, a, b in NUTATION

@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from ..angles import atan2d, cosd, sind
-from ..ephemeris import body_longitude, gmst_deg, is_day_chart, obliquity
+from ..ephemeris import body_longitude, is_day_chart, obliquity, sidereal_time
 from ..inputs import BirthData, InputError
 from .native import NODES, Native, choice, close, margin, natal_place, shifted
 
@@ -52,7 +52,7 @@ def _altitude(native: Native) -> float:
     assert native.lat is not None and native.lng is not None
     eps, sun = obliquity(native.jd - 2451543.5), body_longitude("Sun", native.jd)
     y = cosd(eps) * sind(sun)
-    hour_angle = gmst_deg(native.jd) + native.lng - atan2d(y, cosd(sun))
+    hour_angle = sidereal_time(native.jd) + native.lng - atan2d(y, cosd(sun))
     z = sind(eps) * sind(sun)
     across = (cosd(sun) ** 2 + y**2) ** 0.5
     height = sind(native.lat) * z + cosd(native.lat) * across * cosd(hour_angle)

@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -72,7 +73,7 @@
         "personA_planet": "Sun",
         "personB_planet": "Saturn",
         "aspect": "trine",
-        "orb": 0.38,
+        "orb": 0.42,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -80,7 +81,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Sun",
         "aspect": "trine",
-        "orb": 0.38,
+        "orb": 0.42,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -88,7 +89,7 @@
         "personA_planet": "Sun",
         "personB_planet": "Moon",
         "aspect": "sextile",
-        "orb": 1.17,
+        "orb": 1.18,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -96,7 +97,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Sun",
         "aspect": "sextile",
-        "orb": 1.17,
+        "orb": 1.18,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -104,7 +105,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Saturn",
         "aspect": "opposition",
-        "orb": 1.55,
+        "orb": 1.6,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -112,7 +113,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "opposition",
-        "orb": 1.55,
+        "orb": 1.6,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -152,7 +153,7 @@
         "personA_planet": "Mercury",
         "personB_planet": "Mars",
         "aspect": "sextile",
-        "orb": 3.64,
+        "orb": 3.63,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -160,7 +161,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Mercury",
         "aspect": "sextile",
-        "orb": 3.64,
+        "orb": 3.63,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -168,7 +169,7 @@
         "personA_planet": "Moon",
         "personB_planet": "North Node",
         "aspect": "square",
-        "orb": 3.77,
+        "orb": 3.75,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -176,7 +177,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Moon",
         "aspect": "square",
-        "orb": 3.77,
+        "orb": 3.75,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -184,7 +185,7 @@
         "personA_planet": "Venus",
         "personB_planet": "North Node",
         "aspect": "trine",
-        "orb": 3.94,
+        "orb": 3.95,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -192,7 +193,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Venus",
         "aspect": "trine",
-        "orb": 3.94,
+        "orb": 3.95,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -232,7 +233,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "North Node",
         "aspect": "square",
-        "orb": 5.32,
+        "orb": 5.34,
         "weight": "minor",
         "meaning": "friction, drive, growth forced through struggle"
       }

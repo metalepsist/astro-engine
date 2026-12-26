@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -53,11 +54,11 @@
         "sign": "Capricorn",
         "from": {
           "sign": "Capricorn",
-          "deg": 9.48
+          "deg": 9.47
         },
         "to": {
           "sign": "Capricorn",
-          "deg": 10.5
+          "deg": 10.49
         },
         "retrograde": false
       },
@@ -65,11 +66,11 @@
         "sign": "Scorpio",
         "from": {
           "sign": "Scorpio",
-          "deg": 2.76
+          "deg": 2.74
         },
         "to": {
           "sign": "Scorpio",
-          "deg": 14.84
+          "deg": 14.82
         },
         "retrograde": false
       },
@@ -77,11 +78,11 @@
         "sign": "Capricorn",
         "from": {
           "sign": "Capricorn",
-          "deg": 0.54
+          "deg": 0.52
         },
         "to": {
           "sign": "Capricorn",
-          "deg": 2.1
+          "deg": 2.08
         },
         "retrograde": false
       },
@@ -89,11 +90,11 @@
         "sign": "Sagittarius",
         "from": {
           "sign": "Sagittarius",
-          "deg": 0.52
+          "deg": 0.5
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 1.73
+          "deg": 1.71
         },
         "retrograde": false
       },
@@ -101,11 +102,11 @@
         "sign": "Aquarius",
         "from": {
           "sign": "Aquarius",
-          "deg": 27.29
+          "deg": 27.28
         },
         "to": {
           "sign": "Aquarius",
-          "deg": 28.07
+          "deg": 28.06
         },
         "retrograde": false
       },
@@ -113,11 +114,11 @@
         "sign": "Aries",
         "from": {
           "sign": "Aries",
-          "deg": 25.23
+          "deg": 25.21
         },
         "to": {
           "sign": "Aries",
-          "deg": 25.27
+          "deg": 25.25
         },
         "retrograde": false
       },
@@ -125,11 +126,11 @@
         "sign": "Taurus",
         "from": {
           "sign": "Taurus",
-          "deg": 10.39
+          "deg": 10.41
         },
         "to": {
           "sign": "Taurus",
-          "deg": 10.37
+          "deg": 10.39
         },
         "retrograde": true
       },
@@ -137,11 +138,11 @@
         "sign": "Aquarius",
         "from": {
           "sign": "Aquarius",
-          "deg": 14.77
+          "deg": 14.76
         },
         "to": {
           "sign": "Aquarius",
-          "deg": 14.82
+          "deg": 14.81
         },
         "retrograde": false
       },
@@ -149,7 +150,7 @@
         "sign": "Aquarius",
         "from": {
           "sign": "Aquarius",
-          "deg": 3.15
+          "deg": 3.16
         },
         "to": {
           "sign": "Aquarius",
@@ -165,7 +166,7 @@
         },
         "to": {
           "sign": "Sagittarius",
-          "deg": 11.46
+          "deg": 11.45
         },
         "retrograde": false
       },

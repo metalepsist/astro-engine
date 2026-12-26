@@ -11,11 +11,13 @@ from ..ephemeris import (
     ayanamsha_lahiri,
     body_longitude,
     body_longitudes,
+    is_precise,
     jd_to_datetime,
     julian_day,
 )
 from ..inputs import checked_datetime
 from ..planets import ASPECT_BODIES
+from ..sky.positions import FIRST_YEAR, LAST_YEAR
 from ..zodiac import SIGNS, sign_of
 from .chart import western_chart
 from .data import ASPECTS, NODE_RETURN_AGES, SATURN_RETURN_AGES
@@ -57,7 +59,7 @@ _MAX_SPEED = {
     "Chiron": 0.25,
 }
 #: Years for which the positions of these two can be trusted.
-_VALID_YEARS = {"Pluto": (1700, 2100), "Chiron": (1900, 2100)}
+_VALID_YEARS = {"Pluto": (FIRST_YEAR, LAST_YEAR), "Chiron": (1900, 2100)}
 _TROPICAL_YEAR = 365.2422
 
 
@@ -233,7 +235,7 @@ def solar_return(
         "julian_day": round(sr_jd, 5),
         "natal_sun_lon": round(natal_sun_lon, 3),
         "return_sun_lon": round(sr_lons["Sun"], 3),
-        "precision": "~1 arcmin",
+        "precision": "a few minutes of time" if is_precise(sr_jd) else "a few hours of time",
         "chart": western_chart(sr_jd, lat, lng, True),
         "note": (
             "Solar Return chart: cast for the moment the Sun returns to its exact natal "

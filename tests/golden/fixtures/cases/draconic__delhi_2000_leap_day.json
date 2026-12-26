@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -48,18 +49,18 @@
     "planets": {
       "Sun": {
         "sign": "Scorpio",
-        "deg": 7.89,
+        "deg": 7.88,
         "tropical": {
           "sign": "Pisces",
-          "deg": 9.83
+          "deg": 9.81
         }
       },
       "Moon": {
         "sign": "Leo",
-        "deg": 29.08,
+        "deg": 29.04,
         "tropical": {
           "sign": "Capricorn",
-          "deg": 1.02
+          "deg": 0.98
         }
       },
       "Mercury": {
@@ -72,47 +73,47 @@
       },
       "Venus": {
         "sign": "Libra",
-        "deg": 11.55,
+        "deg": 11.54,
         "tropical": {
           "sign": "Aquarius",
-          "deg": 13.49
+          "deg": 13.48
         }
       },
       "Mars": {
         "sign": "Sagittarius",
-        "deg": 11.0,
+        "deg": 10.99,
         "tropical": {
           "sign": "Aries",
-          "deg": 12.94
+          "deg": 12.93
         }
       },
       "Jupiter": {
         "sign": "Capricorn",
-        "deg": 0.58,
+        "deg": 0.56,
         "tropical": {
           "sign": "Taurus",
-          "deg": 2.52
+          "deg": 2.5
         }
       },
       "Saturn": {
         "sign": "Capricorn",
-        "deg": 10.38,
+        "deg": 10.39,
         "tropical": {
           "sign": "Taurus",
-          "deg": 12.32
+          "deg": 12.33
         }
       },
       "Uranus": {
         "sign": "Libra",
-        "deg": 16.17,
+        "deg": 16.16,
         "tropical": {
           "sign": "Aquarius",
-          "deg": 18.11
+          "deg": 18.1
         }
       },
       "Neptune": {
         "sign": "Libra",
-        "deg": 3.39,
+        "deg": 3.4,
         "tropical": {
           "sign": "Aquarius",
           "deg": 5.33
@@ -129,10 +130,10 @@
     },
     "ascendant": {
       "sign": "Sagittarius",
-      "deg": 7.59,
+      "deg": 7.58,
       "tropical": {
         "sign": "Aries",
-        "deg": 9.53
+        "deg": 9.52
       }
     },
     "midheaven": {
@@ -148,13 +149,13 @@
         "draconic": "Jupiter",
         "natal": "Moon",
         "aspect": "conjunction",
-        "orb": 0.44
+        "orb": 0.41
       },
       {
         "draconic": "Mercury",
         "natal": "Saturn",
         "aspect": "opposition",
-        "orb": 1.36
+        "orb": 1.38
       },
       {
         "draconic": "Venus",
@@ -166,7 +167,7 @@
         "draconic": "Mars",
         "natal": "Pluto",
         "aspect": "conjunction",
-        "orb": 1.82
+        "orb": 1.84
       }
     ],
     "other_node": {

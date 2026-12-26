@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": null,
@@ -37,32 +38,32 @@
     "phase": "Waning Crescent",
     "illumination": 2.8,
     "age_days": 27.95,
-    "elongation_deg": 340.74,
+    "elongation_deg": 340.73,
     "moon_sign": "Gemini",
-    "moon_degree": 10.519,
+    "moon_degree": 10.512,
     "cycle_meaning": "surrender, rest, reflection, preparation for renewal",
     "note": "The Moon is in Waning Crescent phase at 2.8% illumination in Gemini. surrender, rest, reflection, preparation for renewal."
   },
   "upcoming_moon_phases": [
     {
       "phase": "New Moon",
-      "date_utc": "1990-06-22 18:56",
-      "julian_day": 2448065.2889
+      "date_utc": "1990-06-22 18:54",
+      "julian_day": 2448065.2879
     },
     {
       "phase": "First Quarter",
-      "date_utc": "1990-06-29 22:12",
-      "julian_day": 2448072.4251
+      "date_utc": "1990-06-29 22:07",
+      "julian_day": 2448072.4217
     },
     {
       "phase": "Full Moon",
-      "date_utc": "1990-07-08 01:25",
-      "julian_day": 2448080.5592
+      "date_utc": "1990-07-08 01:23",
+      "julian_day": 2448080.558
     },
     {
       "phase": "Last Quarter",
-      "date_utc": "1990-07-15 11:09",
-      "julian_day": 2448087.9647
+      "date_utc": "1990-07-15 11:03",
+      "julian_day": 2448087.9609
     }
   ]
 }

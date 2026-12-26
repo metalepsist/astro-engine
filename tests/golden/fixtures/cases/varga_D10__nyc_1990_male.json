@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -41,27 +42,27 @@
     "varga_lagna": "Scorpio",
     "planets": {
       "Sun": {
-        "longitude": 60.672,
+        "longitude": 60.661,
         "sign": "Gemini",
-        "degree_in_sign": 0.67
+        "degree_in_sign": 0.66
       },
       "Moon": {
-        "longitude": 181.229,
+        "longitude": 181.263,
         "sign": "Libra",
-        "degree_in_sign": 1.23
+        "degree_in_sign": 1.26
       },
       "Mercury": {
-        "longitude": 30.447,
+        "longitude": 30.43,
         "sign": "Taurus",
-        "degree_in_sign": 0.45
+        "degree_in_sign": 0.43
       },
       "Venus": {
-        "longitude": 241.383,
+        "longitude": 241.369,
         "sign": "Sagittarius",
-        "degree_in_sign": 1.38
+        "degree_in_sign": 1.37
       },
       "Mars": {
-        "longitude": 2.511,
+        "longitude": 2.509,
         "sign": "Aries",
         "degree_in_sign": 2.51
       },
@@ -71,17 +72,17 @@
         "degree_in_sign": 1.22
       },
       "Saturn": {
-        "longitude": 150.273,
+        "longitude": 150.289,
         "sign": "Virgo",
-        "degree_in_sign": 0.27
+        "degree_in_sign": 0.29
       },
       "North Node": {
-        "longitude": 300.959,
+        "longitude": 300.955,
         "sign": "Aquarius",
         "degree_in_sign": 0.96
       },
       "South Node": {
-        "longitude": 120.959,
+        "longitude": 120.955,
         "sign": "Leo",
         "degree_in_sign": 0.96
       }

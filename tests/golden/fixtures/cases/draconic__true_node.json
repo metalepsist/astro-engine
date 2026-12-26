@@ -6,7 +6,8 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+    "position_method": "precise",
+    "precision_note": "largest error against JPL Horizons: Sun, Moon and planets 10 arcseconds, 1600-2200; Chiron 0.8\u00b0, 1900-2100, and not usable before 1900. The lunar nodes and Lilith are mean positions. Moments outside 1600-2200, such as a far progression or return, use simpler formulas"
   },
   "input": {
     "name": "Demo",
@@ -43,39 +44,39 @@
     "standing": "A modern technique, known from the middle of the twentieth century. The claim that it comes from Babylonia has no evidence. What it is said to show, deeper motives behind the birth chart, is a present-day interpretation with a weak historical basis: use it as an addition, never alone",
     "north_node": {
       "sign": "Aquarius",
-      "deg": 8.21
+      "deg": 8.22
     },
     "planets": {
       "Sun": {
         "sign": "Leo",
-        "deg": 16.17,
+        "deg": 16.16,
         "tropical": {
           "sign": "Gemini",
-          "deg": 24.39
+          "deg": 24.38
         }
       },
       "Moon": {
         "sign": "Taurus",
-        "deg": 10.72,
+        "deg": 10.76,
         "tropical": {
           "sign": "Pisces",
-          "deg": 18.94
+          "deg": 18.98
         }
       },
       "Mercury": {
         "sign": "Cancer",
-        "deg": 27.94,
+        "deg": 27.93,
         "tropical": {
           "sign": "Gemini",
-          "deg": 6.16
+          "deg": 6.15
         }
       },
       "Venus": {
         "sign": "Cancer",
-        "deg": 10.88,
+        "deg": 10.87,
         "tropical": {
           "sign": "Taurus",
-          "deg": 19.1
+          "deg": 19.09
         }
       },
       "Mars": {
@@ -96,18 +97,18 @@
       },
       "Saturn": {
         "sign": "Pisces",
-        "deg": 15.77,
+        "deg": 15.79,
         "tropical": {
           "sign": "Capricorn",
-          "deg": 23.99
+          "deg": 24.01
         }
       },
       "Uranus": {
         "sign": "Aquarius",
-        "deg": 29.92,
+        "deg": 29.93,
         "tropical": {
           "sign": "Capricorn",
-          "deg": 8.14
+          "deg": 8.15
         }
       },
       "Neptune": {
@@ -115,7 +116,7 @@
         "deg": 5.48,
         "tropical": {
           "sign": "Capricorn",
-          "deg": 13.7
+          "deg": 13.71
         }
       },
       "Pluto": {
@@ -140,7 +141,7 @@
       "deg": 7.69,
       "tropical": {
         "sign": "Cancer",
-        "deg": 15.91
+        "deg": 15.92
       }
     },
     "contacts": [
@@ -148,13 +149,13 @@
         "draconic": "Ascendant",
         "natal": "Mercury",
         "aspect": "opposition",
-        "orb": 0.69
+        "orb": 0.68
       },
       {
         "draconic": "Pluto",
         "natal": "Uranus",
         "aspect": "conjunction",
-        "orb": 0.97
+        "orb": 0.98
       }
     ],
     "other_node": {
