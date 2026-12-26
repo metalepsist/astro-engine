@@ -1,0 +1,194 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "draconic",
+  "draconic": {
+    "rules": {
+      "node": "mean",
+      "node_is": "the mean node, as in the natal chart of this engine",
+      "method": "every tropical longitude minus that of the north node, which becomes 0\u00b0 Aries",
+      "contacts": "conjunctions and oppositions within 2\u00b0, draconic to natal"
+    },
+    "standing": "A modern technique, known from the middle of the twentieth century. The claim that it comes from Babylonia has no evidence. What it is said to show, deeper motives behind the birth chart, is a present-day interpretation with a weak historical basis: use it as an addition, never alone",
+    "north_node": {
+      "from": {
+        "sign": "Leo",
+        "deg": 5.08
+      },
+      "to": {
+        "sign": "Leo",
+        "deg": 5.03
+      }
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Virgo",
+        "from": {
+          "sign": "Virgo",
+          "deg": 4.39
+        },
+        "to": {
+          "sign": "Virgo",
+          "deg": 5.47
+        }
+      },
+      "Moon": {
+        "sign": null,
+        "from": {
+          "sign": "Gemini",
+          "deg": 27.68
+        },
+        "to": {
+          "sign": "Cancer",
+          "deg": 9.81
+        }
+      },
+      "Mercury": {
+        "sign": "Leo",
+        "from": {
+          "sign": "Leo",
+          "deg": 25.45
+        },
+        "to": {
+          "sign": "Leo",
+          "deg": 27.06
+        }
+      },
+      "Venus": {
+        "sign": "Cancer",
+        "from": {
+          "sign": "Cancer",
+          "deg": 25.43
+        },
+        "to": {
+          "sign": "Cancer",
+          "deg": 26.69
+        }
+      },
+      "Mars": {
+        "sign": "Libra",
+        "from": {
+          "sign": "Libra",
+          "deg": 22.2
+        },
+        "to": {
+          "sign": "Libra",
+          "deg": 23.03
+        }
+      },
+      "Jupiter": {
+        "sign": "Sagittarius",
+        "from": {
+          "sign": "Sagittarius",
+          "deg": 20.14
+        },
+        "to": {
+          "sign": "Sagittarius",
+          "deg": 20.24
+        }
+      },
+      "Saturn": {
+        "sign": "Capricorn",
+        "from": {
+          "sign": "Capricorn",
+          "deg": 5.3
+        },
+        "to": {
+          "sign": "Capricorn",
+          "deg": 5.33
+        }
+      },
+      "Uranus": {
+        "sign": "Libra",
+        "from": {
+          "sign": "Libra",
+          "deg": 9.68
+        },
+        "to": {
+          "sign": "Libra",
+          "deg": 9.78
+        }
+      },
+      "Neptune": {
+        "sign": "Virgo",
+        "from": {
+          "sign": "Virgo",
+          "deg": 28.07
+        },
+        "to": {
+          "sign": "Virgo",
+          "deg": 28.15
+        }
+      },
+      "Pluto": {
+        "sign": "Leo",
+        "from": {
+          "sign": "Leo",
+          "deg": 6.33
+        },
+        "to": {
+          "sign": "Leo",
+          "deg": 6.42
+        }
+      }
+    },
+    "ascendant": null,
+    "midheaven": null,
+    "contacts": [
+      {
+        "draconic": "Mercury",
+        "natal": "Mars",
+        "aspect": "opposition"
+      }
+    ],
+    "other_node": {
+      "draconic_node": "true",
+      "degrees_away": 1.13,
+      "signs_that_change": {}
+    },
+    "not_calculated": {
+      "what": [
+        "ascendant",
+        "midheaven",
+        "the exact place of the Moon"
+      ],
+      "why": "these need the birth time. Noon or a guessed place is not used in its place"
+    },
+    "warnings": [
+      "the birth time is not known: each position is given from the start to the end of the day, and sign is null if it changes in between"
+    ],
+    "note": "Read the contacts first: a draconic planet on a natal planet or angle is where the two charts speak of the same thing. The aspects between the draconic planets are those of the birth chart, and the houses stay those of the birth chart, so neither is repeated here."
+  }
+}

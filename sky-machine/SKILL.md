@@ -10,8 +10,8 @@ when_to_use: >-
   through the stars. 출생 차트, 별자리, 상승궁, 궁합, 올해 운세, 트랜짓, 솔라 리턴, 토성 회귀, 수성 역행, 일식,
   다샤, 낙샤트라, 택일, 본명궁. Horoscope, sun/moon/rising sign, natal chart, kundli, nakshatra,
   dasha, Sade Sati, navamsa/D9, vargas, panchang, muhurta, Mangal Dosha, transits,
-  Saturn/solar/lunar return, progressions, Mercury retrograde, eclipses, ingress dates, moon phase, planetary hours,
-  synastry, composite, compatibility score, aspect patterns (Grand Trine, T-Square, Yod,
+  Saturn/solar/lunar return, progressions, profections, firdaria, solar arc, zodiacal releasing, Mercury retrograde, eclipses, ingress dates, moon phase, planetary hours,
+  synastry, composite, Davison, draconic, compatibility score, aspect patterns (Grand Trine, T-Square, Yod,
   Kite, Grand Cross, stellium), Part of Fortune, Vertex, Lilith, Chiron, Pallas, fixed stars,
   Galactic Center, starseeds, luck pillars, kua number, flying stars, Losar animal, Mewa,
   Kalachakra. Also astrocartography/relocation, horary, lost objects, birth time rectification,
@@ -135,13 +135,15 @@ Other modes — set `"mode"`:
 - `"purple_white"` — yearly and monthly stars by direction for the given date (today's date for "this month").
 - `"qimen"` — Qimen Dunjia hour chart for the moment of a question (local date, time and zone of the place where it is asked). The time is required. Tell the user the method is 拆補, and relay `warnings`.
 
-These refuse to run on a missing birth time instead of using noon. Tell the user why, relay `warnings`,
-and mention `if_birth_time_is_off` when it is there. Rules, reading and sources: `western-timing.md`.
+The next six never use noon for a missing birth time: they refuse, or leave out what needs it. Tell the user
+why, relay `warnings`, and mention `if_birth_time_is_off` when it is there. Every option and its default is in
+the reference; `rules` in the output says which was used.
 - `"profections"` + optional `"target_date":"2027-01-01"` — which part of life is in the foreground from one birthday to the next, and the planet in charge of that year.
 - `"solar_arc"` + optional `"start_date"`, `"end_date"` — dates around which a big change may fall. Give them as months, never as a day on which something will happen. Works without a birth time, with fewer points.
 - `"firdaria"` — which planet is in charge of the present years, and until when. If the birth time is unknown, ask only whether it was light or dark and pass `"birth_sect":"day"` or `"night"`.
 - `"zodiacal_releasing"` — chapters of life with dates, for career (`from_spirit`) and for body and livelihood (`from_fortune`). Needs an exact birth time: ask where it comes from. A peak is an important, busy time, **not** a good one.
 - `"davison"` + `"partner":{…same fields…}` — a real chart of the relationship, cast for the moment and place halfway between the two births. Use it when they ask **when** something happens between them: transits to it can be timed. For what the two are like together, `"synastry"` first.
+- `"draconic"` — the birth chart counted from the Moon's north node, said to show deeper motives. Only when asked for, or as an extra. Always say that it is a modern interpretation with a weak historical basis.
 
 Three modes are about the sky alone and need **no birth data**. Use them whenever the question is *when*
 something happens in the sky; never work such dates out yourself or quote them from memory:
@@ -170,10 +172,24 @@ Chinese-tradition questions. When unsure or asked for "everything", run all thre
 note where they *agree* — convergence across independent systems is your most
 persuasive, honest signal.
 
-**"How does this year look?"** Use `transit` (or `transit_natal_aspects`) for the slow-planet
-story of the year, `solar_return` for the birthday-to-birthday chart, `lunar_return` for a
-month, `progressions` for the inner chapter, plus the current Vedic dasha and BaZi luck
-pillar from the natal output.
+**Which timing technique?** People rarely know the names. Go by the question, take the first one, and add
+the second only if it helps:
+
+| They ask | First | Then | Say in plain words |
+| --- | --- | --- | --- |
+| "How is this year?" 올해 어때? | `profections` | `transit`; `solar_return` for the year's own chart; `lunar_return` for one month | "I looked at which part of your life takes its turn this year, and which planet is in charge of it." |
+| "What period am I in?" 지금 어떤 시기야? | `firdaria`; `zodiacal_releasing` for career if the birth time is exact | the current Vedic dasha or BaZi luck pillar; `progressions` for the inner side | "I looked at which planet your present years belong to, and when that changes." |
+| "When will it happen?" 언제쯤? | `solar_arc` | `transit_natal_aspects` in the months it names | "I looked for the times at which your chart, moved on with your age, touches its starting points." |
+| "What about the two of us?" 우리 관계는? | `synastry` | `davison` for *when*; `composite` for the relationship as a theme | "I compared your two birth charts"; for `davison`, "I made one chart from the moment halfway between your births." |
+
+- Open the reading with that one plain sentence: what you used and why. Name the technique only if they use
+  such words, or explain it in half a sentence.
+- No birth time? `firdaria` needs only day or night, `solar_arc` works with fewer points; `profections` and
+  `zodiacal_releasing` need the time.
+- How they differ from what you may already have used: dasha, luck pillars (대운), firdaria and zodiacal releasing
+  all give long periods, each by its own tradition's count, so do not mix their dates. `profections` names the
+  year's theme, `solar_return` is a chart of that year. `composite` is made of midpoints, `davison` is a real sky.
+- Several techniques agreeing does not make an event more likely. Give no percentages.
 
 The engine returns `_meta.engine_backend` (always `builtin`, pure Python) and a
 `precision_note`. The builtin ephemeris is within 0.1° of JPL Horizons (Chiron 0.8°) for
@@ -218,6 +234,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | Divisional charts / D2 Hora / D3 Drekkana / D10 Dasamsa | `vedic.md` + use mode `"varga"` |
 | Composite chart / relationship chart | `synastry-and-timing.md` + use mode `"composite"` |
 | Davison chart, "the chart of us as a real moment" | `synastry-and-timing.md §A.1` + use mode `"davison"` |
+| Draconic chart / 드라코닉 | `western.md §12` + use mode `"draconic"` |
 | Progressed chart / secondary progressions | `synastry-and-timing.md` + use mode `"progressions"` |
 | Planetary return / Jupiter return / Saturn return | `synastry-and-timing.md` + use mode `"planetary_return"` |
 | Planetary hours / Chaldean hours / electional timing | `specialty-systems.md §3` + use mode `"planetary_hours"` |

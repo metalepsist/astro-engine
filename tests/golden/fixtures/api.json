@@ -10699,6 +10699,178 @@
       }
     }
   },
+  "chart_draconic": {
+    "status": 200,
+    "price": "$0.02",
+    "tool": "draconic",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "draconic",
+      "draconic": {
+        "rules": {
+          "node": "mean",
+          "node_is": "the mean node, as in the natal chart of this engine",
+          "method": "every tropical longitude minus that of the north node, which becomes 0\u00b0 Aries",
+          "contacts": "conjunctions and oppositions within 2\u00b0, draconic to natal"
+        },
+        "standing": "A modern technique, known from the middle of the twentieth century. The claim that it comes from Babylonia has no evidence. What it is said to show, deeper motives behind the birth chart, is a present-day interpretation with a weak historical basis: use it as an addition, never alone",
+        "north_node": {
+          "sign": "Aquarius",
+          "deg": 9.67
+        },
+        "planets": {
+          "Sun": {
+            "sign": "Leo",
+            "deg": 14.71,
+            "tropical": {
+              "sign": "Gemini",
+              "deg": 24.39
+            }
+          },
+          "Moon": {
+            "sign": "Taurus",
+            "deg": 9.27,
+            "tropical": {
+              "sign": "Pisces",
+              "deg": 18.94
+            }
+          },
+          "Mercury": {
+            "sign": "Cancer",
+            "deg": 26.48,
+            "tropical": {
+              "sign": "Gemini",
+              "deg": 6.16
+            }
+          },
+          "Venus": {
+            "sign": "Cancer",
+            "deg": 9.42,
+            "tropical": {
+              "sign": "Taurus",
+              "deg": 19.1
+            }
+          },
+          "Mars": {
+            "sign": "Gemini",
+            "deg": 1.55,
+            "tropical": {
+              "sign": "Aries",
+              "deg": 11.23
+            }
+          },
+          "Jupiter": {
+            "sign": "Virgo",
+            "deg": 6.26,
+            "tropical": {
+              "sign": "Cancer",
+              "deg": 15.94
+            }
+          },
+          "Saturn": {
+            "sign": "Pisces",
+            "deg": 14.31,
+            "tropical": {
+              "sign": "Capricorn",
+              "deg": 23.99
+            }
+          },
+          "Uranus": {
+            "sign": "Aquarius",
+            "deg": 28.46,
+            "tropical": {
+              "sign": "Capricorn",
+              "deg": 8.14
+            }
+          },
+          "Neptune": {
+            "sign": "Pisces",
+            "deg": 4.02,
+            "tropical": {
+              "sign": "Capricorn",
+              "deg": 13.7
+            }
+          },
+          "Pluto": {
+            "sign": "Capricorn",
+            "deg": 5.71,
+            "tropical": {
+              "sign": "Scorpio",
+              "deg": 15.39
+            }
+          }
+        },
+        "ascendant": {
+          "sign": "Sagittarius",
+          "deg": 4.01,
+          "tropical": {
+            "sign": "Libra",
+            "deg": 13.69
+          }
+        },
+        "midheaven": {
+          "sign": "Virgo",
+          "deg": 6.24,
+          "tropical": {
+            "sign": "Cancer",
+            "deg": 15.91
+          }
+        },
+        "contacts": [
+          {
+            "draconic": "Venus",
+            "natal": "Uranus",
+            "aspect": "opposition",
+            "orb": 1.28
+          }
+        ],
+        "other_node": {
+          "draconic_node": "true",
+          "degrees_away": 1.46,
+          "signs_that_change": {}
+        },
+        "birth_time_margin": {
+          "minutes_earlier": 21,
+          "minutes_later": null,
+          "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+        },
+        "warnings": [],
+        "note": "Read the contacts first: a draconic planet on a natal planet or angle is where the two charts speak of the same thing. The aspects between the draconic planets are those of the birth chart, and the houses stay those of the birth chart, so neither is repeated here."
+      }
+    }
+  },
   "chart_davison": {
     "status": 200,
     "price": "$0.03",
@@ -12985,6 +13157,7 @@
         "firdaria": "$0.02",
         "zodiacal_releasing": "$0.03",
         "davison": "$0.03",
+        "draconic": "$0.02",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

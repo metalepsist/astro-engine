@@ -91,5 +91,6 @@ def test_every_mode_is_covered() -> None:
         "firdaria",
         "zodiacal_releasing",
         "davison",
-    }  # the 36 modes of SKILL.md
+        "draconic",
+    }  # the 37 modes of SKILL.md
     assert documented <= modes

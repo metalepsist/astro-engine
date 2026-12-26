@@ -53,12 +53,12 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "36 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "37 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
         "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
-        "zodiacal_releasing, davison, "
+        "zodiacal_releasing, davison, draconic, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -302,6 +302,7 @@ class NativeRequest(BirthData):
     )
     davison_lat: Optional[float] = Field(None, description="Only for reference_place")
     davison_lng: Optional[float] = Field(None, description="Only for reference_place")
+    draconic_node: Optional[str] = Field(None, description="mean (default) or true")
     firdaria_nodes: Optional[str] = Field(None, description="end (default), after_mars or none")
 
 
@@ -412,6 +413,7 @@ TOOL_PRICING = {
     "firdaria": "$0.02",
     "zodiacal_releasing": "$0.03",
     "davison": "$0.03",
+    "draconic": "$0.02",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -524,8 +526,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 35,
-        "endpoints": 44,
+        "tools": 36,
+        "endpoints": 45,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -587,7 +589,7 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (43) ───────────────────────────────────────────────────
+# ── Chart endpoints (44) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
 async def generic_chart(request: ChartRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
@@ -783,6 +785,12 @@ async def davison_chart(request: ChartRequest, response: Response):
     return _chart("davison", request, response)
 
 
+@app.post("/chart/draconic", dependencies=[Depends(get_api_key)])
+async def draconic_chart(request: NativeRequest, response: Response):
+    """Draconic positions and their contacts with the natal chart."""
+    return _chart("draconic", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -930,6 +938,7 @@ INTENT_KEYWORDS = {
     "firdaria": ["firdaria", "firdar", "피르다리아"],
     "zodiacal_releasing": ["zodiacal releasing", "aphesis", "조디아컬 릴리징"],
     "davison": ["davison", "데이비슨"],
+    "draconic": ["draconic", "드라코닉"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

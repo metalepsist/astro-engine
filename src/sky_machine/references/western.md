@@ -152,6 +152,34 @@ gives the *element and direction*, not the exact GPS. Be honest about this
 limit; the level of specificity a real "where is it?" question needs is
 beyond any chart.
 
+## 12. The draconic chart (use `mode:"draconic"`)
+
+Every position is counted from the Moon's north node, which becomes 0° Aries. All planets move by the same
+distance, so their aspects stay as they are; only the signs change.
+
+**Say this whenever you use it:** it is a modern technique. It appears in print from the middle of the
+twentieth century and was developed by Pamela Crane from the late 1970s on. The claim that it is Babylonian has no
+evidence behind it. That it shows "the soul" or "the purpose of life" is a belief held by its present-day
+users, not something the chart demonstrates.
+
+**How to read it**
+1. Read the birth chart first. The draconic chart adds to it and never overrules it.
+2. Start from `contacts`: a draconic planet on a natal planet or angle, within 2°. Few or none is normal.
+   There the motive (draconic) and the visible trait (natal) speak of the same thing.
+3. Then the draconic Sun, Moon and Ascendant by sign: motives that stay in the background. Offer them as a
+   question ("does this ring true?"), not as a finding.
+4. If `other_node.signs_that_change` names a planet, leave its draconic sign out.
+5. Give no dates from it.
+
+| Question | Default | Other |
+| --- | --- | --- |
+| Which node | mean, so that it fits the natal chart of this engine | `"draconic_node":"true"`, which Crane preferred. Up to about 1.7° apart |
+| Unknown birth time | no angles; the Moon as a range | – |
+
+**Sources**: [method and origin](https://draconicchart.com/draconic-astrology) by María Blaquier, and
+[a history of the technique](https://synthesisastrology.com/blog/draconic-astrology-history); the true node
+from Meeus, *Astronomical Algorithms*, chapter 47.
+
 ## Reading recipe
 1. State the Big Three as a living negotiation.
 2. Name the dominant element/modality and what it makes the person *do*.

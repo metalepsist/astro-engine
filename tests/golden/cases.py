@@ -623,6 +623,10 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         target_date="2060-01-01",
     )
 
+    for pid in ["nyc_1990_male", "sydney_1985_female", "delhi_2000_leap_day", "seoul_2000_unknown"]:
+        cases[f"draconic__{pid}"] = _with(pid, mode="draconic")
+    cases["draconic__true_node"] = _with("nyc_1990_male", mode="draconic", draconic_node="true")
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -701,6 +705,7 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
     "panchang": ("get_panchang", dict(_SEOUL)),
     "moon_phase_dated": ("get_moon_phase", {"year": 2026, "month": 11, "day": 25}),
     "composite": ("get_composite_chart", dict(_NYC, **_PARTNER)),
+    "draconic": ("get_draconic_chart", dict(_NYC, draconic_node="true")),
     "davison": ("get_davison_chart", dict(_NYC, **_PARTNER)),
     "progressions": ("get_progressions", dict(_NYC, target_age=40)),
     "planetary_return": ("get_planetary_return", dict(_NYC, planet="Saturn", target_year=2019)),
@@ -863,6 +868,7 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "/chart/solar-arc",
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
     ),
+    "chart_draconic": ("POST", "/chart/draconic", dict(_REST_BODY)),
     "chart_davison": (
         "POST",
         "/chart/davison",

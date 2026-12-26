@@ -11,6 +11,7 @@ progressions are in `synastry-and-timing.md`.
 | "What kind of period am I in?" | `firdaria` | life is shared out among the planets in blocks of 7 to 13 years; this is the planet of the present block |
 | "Which chapter of my career am I in, when does it turn?" | `zodiacal_releasing` | life runs through the signs in chapters of 8 to 30 years, counted from a point worked out from the birth time |
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
+| "When does something happen between us?" | `davison`, then transits to it (`synastry-and-timing.md` A.1) | the real sky halfway between the two births, read as the birth chart of the relationship |
 
 - **No technique here has a tested hit rate.** We know of no controlled study that confirms one. Give no
   percentages, and do not say that several techniques agreeing makes an event more likely: the more

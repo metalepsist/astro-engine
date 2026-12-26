@@ -5,6 +5,8 @@ The births are made up. Sources are named at each test.
 
 from __future__ import annotations
 
+import importlib
+import json
 from datetime import date, datetime, timedelta
 from fractions import Fraction
 from math import asin, atan2, cos, degrees, radians, sin, sqrt
@@ -13,11 +15,16 @@ from typing import Any
 import pytest
 
 from sky_machine import calculate_full_profile, clock
+from sky_machine.ephemeris import body_longitudes
 from sky_machine.inputs import InputError
+from sky_machine.planets import TEN_PLANETS
 from sky_machine.western.davison import average_place, spherical_place
+from sky_machine.western.draconic import true_node
 from sky_machine.western.native import RULERS, Native
 from sky_machine.western.zodiacal_releasing import YEARS, release
 from sky_machine.zodiac import SIGNS
+
+draconic_module = importlib.import_module("sky_machine.western.draconic")
 
 NYC = {"year": 1990, "month": 6, "day": 15, "hour": 14, "minute": 30, "lat": 40.7128, "lng": -74.006,
        "tz": "America/New_York"}  # fmt: skip
@@ -734,3 +741,106 @@ def test_davison_input_errors() -> None:
         "davison", NYC, partner=no_place, davison_method="reference_place", davison_lat=52, davison_lng=13
     )
     assert chosen["place"] == {"lat": 52.0, "lng": 13.0} and "chart" in chosen
+
+
+# ── Draconic chart ──────────────────────────────────────────────────────────
+@pytest.mark.parametrize(
+    ("lon", "node", "sign", "deg"),
+    [
+        # published arithmetic: node 22° Virgo and Sun 10° Scorpio give 18° Taurus
+        (220.0, 172.0, "Taurus", 18.0),
+        # node 15° Gemini: everything moves by 75°, so the node itself is 0° Aries
+        (75.0, 75.0, "Aries", 0.0),
+        (74.999, 75.0, "Pisces", 29.99),
+        (10.0, 350.0, "Aries", 20.0),
+    ],
+)
+def test_draconic_arithmetic(
+    monkeypatch: pytest.MonkeyPatch, lon: float, node: float, sign: str, deg: float
+) -> None:
+    lons = {**dict.fromkeys(TEN_PLANETS, 100.0), "Sun": lon, "North Node": node}
+    monkeypatch.setattr(draconic_module, "body_longitudes", lambda jd: (lons, {}, "builtin"))
+    result = draconic_module.draconic(dict(NYC))
+    assert (result["planets"]["Sun"]["sign"], result["planets"]["Sun"]["deg"]) == (sign, deg)
+
+
+#: Node of the Moon's osculating orbit in JPL Horizons: JD, longitude on the ecliptic of J2000.
+OSCULATING_NODE = [
+    *((2447893.5, 317.02803), (2448804.8, 270.81125), (2449716.1, 223.55856), (2450627.4, 173.11846)),
+    *((2451538.7, 123.97410), (2452450.0, 77.84354), (2453361.3, 30.43543), (2454272.6, 339.60263)),
+    *((2455183.9, 290.96569), (2456095.2, 244.87240), (2457006.5, 196.60676), (2457917.8, 145.83876)),
+]
+
+
+def test_true_node_against_horizons() -> None:
+    differences = []
+    for jd, on_j2000 in OSCULATING_NODE:
+        t = (jd - 2451545) / 36525
+        of_date = on_j2000 + (5029.0966 * t + 1.11113 * t * t) / 3600  # precession in longitude
+        assert _apart(true_node(jd), of_date) < 0.3
+        differences.append(_apart(true_node(jd), body_longitudes(jd)[0]["North Node"]))
+    assert max(differences) < 1.8 and max(differences) > 1.4
+
+
+@pytest.mark.parametrize("birth", [NYC, SYDNEY, LEAP])
+@pytest.mark.parametrize("node", ["mean", "true"])
+def test_draconic_positions_and_contacts(birth: dict[str, Any], node: str) -> None:
+    result = _run("draconic", birth, draconic_node=node)
+    points = {**result["planets"], "Ascendant": result["ascendant"], "Midheaven": result["midheaven"]}
+    shift = _lon(result["north_node"])
+    for at in points.values():
+        assert _apart(_lon(at["tropical"]) - _lon(at), shift) < 0.03
+    listed = {(c["draconic"], c["natal"], c["aspect"]): c["orb"] for c in result["contacts"]}
+    for a, x in points.items():
+        for b, y in points.items():
+            apart = _apart(_lon(x), _lon(y["tropical"]))
+            for aspect, orb in (("conjunction", apart), ("opposition", 180 - apart)):
+                if orb < 1.97:
+                    assert listed.pop((a, b, aspect)) == pytest.approx(orb, abs=0.03)
+    assert all(orb > 1.96 for orb in listed.values())
+
+
+def test_draconic_names_signs_that_depend_on_the_node() -> None:
+    seen = 0
+    for day in range(1, 29):
+        birth = {**NYC, "day": day}
+        mean, true = (_run("draconic", birth, draconic_node=n) for n in ("mean", "true"))
+        changed = mean["other_node"]["signs_that_change"]
+        seen += len(changed)
+        for name in mean["planets"]:
+            other = true["planets"][name]["sign"]
+            assert (mean["planets"][name]["sign"] != other) == (name in changed)
+            assert changed.get(name, other) == other
+        assert bool(changed) == any("mean or the true node" in w for w in mean["warnings"])
+    assert seen
+
+
+def test_draconic_without_a_birth_time() -> None:
+    result = _run("draconic", _without_time(NYC))
+    assert result["ascendant"] is None and result["midheaven"] is None
+    assert "birth time" in result["not_calculated"]["why"]
+    assert not any("Moon" in (c["draconic"], c["natal"]) for c in result["contacts"])
+    for hour in (0, 12, 23):
+        timed = _run("draconic", {**NYC, "hour": hour})
+        contacts = {(c["draconic"], c["natal"], c["aspect"]) for c in timed["contacts"]}
+        assert {(c["draconic"], c["natal"], c["aspect"]) for c in result["contacts"]} <= contacts
+        for name, at in result["planets"].items():
+            lon = _lon(timed["planets"][name])
+            assert _apart(lon, _lon(at["from"])) + _apart(lon, _lon(at["to"])) == pytest.approx(
+                _apart(_lon(at["from"]), _lon(at["to"])), abs=0.1
+            )
+            assert at["sign"] in (None, timed["planets"][name]["sign"])
+
+
+def test_draconic_says_that_it_is_modern() -> None:
+    standing = _run("draconic", NYC)["standing"]
+    assert "modern technique" in standing and "weak historical basis" in standing
+
+
+# ── No technique claims to be reliable ──────────────────────────────────────
+@pytest.mark.parametrize(
+    "mode", ["profections", "solar_arc", "firdaria", "zodiacal_releasing", "davison", "draconic"]
+)
+def test_no_percentages(mode: str) -> None:
+    result = _run(mode, NYC, **({"partner": SYDNEY} if mode == "davison" else {}))
+    assert "%" not in json.dumps(result) and "accura" not in json.dumps(result)

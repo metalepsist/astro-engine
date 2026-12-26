@@ -1168,6 +1168,31 @@ def get_davison_chart(
     )
 
 
+@mcp.tool()
+def get_draconic_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    draconic_node: str = "mean",
+) -> str:
+    """
+    The draconic chart: natal positions counted from the Moon's north node, with their contacts to the birth
+    chart. A modern technique with a weak historical basis: say so, and use it only as an addition to the
+    birth chart. Leave out an unknown time: the Moon and the angles are then not given as exact.
+    draconic_node is mean (default) or true.
+    """
+    return _native(
+        "draconic",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        draconic_node=draconic_node,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1179,6 +1204,7 @@ _STRICT_TOOLS = (
     "get_firdaria",
     "get_zodiacal_releasing",
     "get_davison_chart",
+    "get_draconic_chart",
 )
 
 
