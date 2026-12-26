@@ -10699,6 +10699,281 @@
       }
     }
   },
+  "chart_davison": {
+    "status": 200,
+    "price": "$0.03",
+    "tool": "davison",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "davison",
+      "ignored_fields": [
+        "partner.house"
+      ],
+      "input_warning": "mode 'davison' does not read these fields, so they changed nothing: partner.house. Its own fields are partner, davison_method, davison_lat, davison_lng",
+      "davison": {
+        "rules": {
+          "method": "uncorrected",
+          "meaning": "the middle of the two times, at the average latitude and longitude",
+          "house_system": "whole-sign"
+        },
+        "moment_utc": {
+          "from": "1989-04-07 21:15",
+          "to": "1989-04-08 09:15"
+        },
+        "place": null,
+        "planets": {
+          "Sun": {
+            "sign": "Aries",
+            "from": {
+              "sign": "Aries",
+              "deg": 18.03
+            },
+            "to": {
+              "sign": "Aries",
+              "deg": 18.52
+            },
+            "retrograde": false
+          },
+          "Moon": {
+            "sign": "Taurus",
+            "from": {
+              "sign": "Taurus",
+              "deg": 12.63
+            },
+            "to": {
+              "sign": "Taurus",
+              "deg": 20.06
+            },
+            "retrograde": false
+          },
+          "Mercury": {
+            "sign": "Aries",
+            "from": {
+              "sign": "Aries",
+              "deg": 21.65
+            },
+            "to": {
+              "sign": "Aries",
+              "deg": 22.69
+            },
+            "retrograde": false
+          },
+          "Venus": {
+            "sign": "Aries",
+            "from": {
+              "sign": "Aries",
+              "deg": 18.78
+            },
+            "to": {
+              "sign": "Aries",
+              "deg": 19.4
+            },
+            "retrograde": false
+          },
+          "Mars": {
+            "sign": "Gemini",
+            "from": {
+              "sign": "Gemini",
+              "deg": 16.86
+            },
+            "to": {
+              "sign": "Gemini",
+              "deg": 17.17
+            },
+            "retrograde": false
+          },
+          "Jupiter": {
+            "sign": "Gemini",
+            "from": {
+              "sign": "Gemini",
+              "deg": 4.76
+            },
+            "to": {
+              "sign": "Gemini",
+              "deg": 4.86
+            },
+            "retrograde": false
+          },
+          "Saturn": {
+            "sign": "Capricorn",
+            "from": {
+              "sign": "Capricorn",
+              "deg": 13.7
+            },
+            "to": {
+              "sign": "Capricorn",
+              "deg": 13.71
+            },
+            "retrograde": false
+          },
+          "Uranus": {
+            "sign": "Capricorn",
+            "from": {
+              "sign": "Capricorn",
+              "deg": 5.32
+            },
+            "to": {
+              "sign": "Capricorn",
+              "deg": 5.32
+            },
+            "retrograde": false
+          },
+          "Neptune": {
+            "sign": "Capricorn",
+            "from": {
+              "sign": "Capricorn",
+              "deg": 12.36
+            },
+            "to": {
+              "sign": "Capricorn",
+              "deg": 12.36
+            },
+            "retrograde": false
+          },
+          "Pluto": {
+            "sign": "Scorpio",
+            "from": {
+              "sign": "Scorpio",
+              "deg": 14.49
+            },
+            "to": {
+              "sign": "Scorpio",
+              "deg": 14.48
+            },
+            "retrograde": true
+          },
+          "North Node": {
+            "sign": "Pisces",
+            "from": {
+              "sign": "Pisces",
+              "deg": 2.65
+            },
+            "to": {
+              "sign": "Pisces",
+              "deg": 2.62
+            }
+          }
+        },
+        "aspects": [
+          {
+            "a": "Jupiter",
+            "b": "Uranus",
+            "aspect": "quincunx"
+          },
+          {
+            "a": "Saturn",
+            "b": "Pluto",
+            "aspect": "sextile"
+          },
+          {
+            "a": "Sun",
+            "b": "Venus",
+            "aspect": "conjunction"
+          },
+          {
+            "a": "Sun",
+            "b": "Mars",
+            "aspect": "sextile"
+          },
+          {
+            "a": "Saturn",
+            "b": "Neptune",
+            "aspect": "conjunction"
+          },
+          {
+            "a": "Venus",
+            "b": "Mars",
+            "aspect": "sextile"
+          },
+          {
+            "a": "Neptune",
+            "b": "Pluto",
+            "aspect": "sextile"
+          },
+          {
+            "a": "Mars",
+            "b": "Pluto",
+            "aspect": "quincunx"
+          },
+          {
+            "a": "Mercury",
+            "b": "Venus",
+            "aspect": "conjunction"
+          },
+          {
+            "a": "Sun",
+            "b": "Mercury",
+            "aspect": "conjunction"
+          },
+          {
+            "a": "Sun",
+            "b": "Saturn",
+            "aspect": "square"
+          },
+          {
+            "a": "Venus",
+            "b": "Saturn",
+            "aspect": "square"
+          },
+          {
+            "a": "Sun",
+            "b": "Neptune",
+            "aspect": "square"
+          },
+          {
+            "a": "Uranus",
+            "b": "Neptune",
+            "aspect": "conjunction"
+          }
+        ],
+        "not_calculated": {
+          "what": [
+            "ascendant",
+            "midheaven",
+            "houses",
+            "the exact place of the Moon"
+          ],
+          "why": "these need the birth time of the partner and the birthplace of the partner. Noon or a guessed place is not used in their place"
+        },
+        "warnings": [
+          "a birth time is not known, so the moment is a stretch of time: each planet is given from its first to its last possible place, and sign is null if it changes in between"
+        ],
+        "note": "A sky that really happened, read like a birth chart of the relationship itself; transits to it can be timed. The composite chart (mode composite) has the midpoint between each pair of planets instead. The Sun, the Moon and the inner planets of the two can be on opposite sides of the zodiac: that is the method, not an error. It does not say whether two people should stay together."
+      }
+    }
+  },
   "chart_zodiacal_releasing": {
     "status": 200,
     "price": "$0.03",
@@ -12709,6 +12984,7 @@
         "solar_arc": "$0.03",
         "firdaria": "$0.02",
         "zodiacal_releasing": "$0.03",
+        "davison": "$0.03",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

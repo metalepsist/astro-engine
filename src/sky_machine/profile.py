@@ -26,6 +26,8 @@ from .vedic.panchang import panchang_elements
 from .vedic.specialty import kaalsarpa_dosha, mangal_dosha
 from .vedic.vargas import navamsa_chart, varga_chart
 from .western.chart import equal_houses, western_chart
+from .western.davison import FIELDS as DAVISON_FIELDS
+from .western.davison import davison
 from .western.firdaria import FIELDS as FIRDARIA_FIELDS
 from .western.firdaria import firdaria
 from .western.native import Native
@@ -401,6 +403,7 @@ NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "solar_arc": solar_arc,
     "firdaria": firdaria,
     "zodiacal_releasing": zodiacal_releasing,
+    "davison": davison,
 }
 
 
@@ -460,6 +463,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "solar_arc": SOLAR_ARC_FIELDS,
     "firdaria": FIRDARIA_FIELDS,
     "zodiacal_releasing": RELEASING_FIELDS,
+    "davison": DAVISON_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.

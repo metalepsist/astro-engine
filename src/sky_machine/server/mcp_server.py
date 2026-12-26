@@ -1124,6 +1124,50 @@ def get_zodiacal_releasing(
     )
 
 
+@mcp.tool()
+def get_davison_chart(
+    year: int,
+    month: int,
+    day: int,
+    partner_year: int,
+    partner_month: int,
+    partner_day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    partner_hour: int | None = None,
+    partner_minute: int = 0,
+    partner_lat: float | None = None,
+    partner_lng: float | None = None,
+    partner_tz: str | None = None,
+    davison_method: str = "uncorrected",
+    davison_lat: float | None = None,
+    davison_lng: float | None = None,
+) -> str:
+    """
+    The Davison chart of a relationship: a real sky at the moment and place halfway between two births.
+    Unlike get_composite_chart it can be timed with transits. Leave out unknown times: the planets then come
+    as ranges, without houses. davison_method: uncorrected, corrected (Midheaven of the composite), spherical
+    (middle of the great circle), or reference_place with davison_lat and davison_lng. Relay the warnings.
+    """
+    known = {"hour": partner_hour, "lat": partner_lat, "lng": partner_lng, "tz": partner_tz}
+    if partner_hour is not None:
+        known["minute"] = partner_minute
+    return _native(
+        "davison",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        partner={
+            **{"year": partner_year, "month": partner_month, "day": partner_day},
+            **{k: v for k, v in known.items() if v is not None},
+        },
+        davison_method=davison_method,
+        davison_lat=davison_lat,
+        davison_lng=davison_lng,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1134,6 +1178,7 @@ _STRICT_TOOLS = (
     "get_solar_arc",
     "get_firdaria",
     "get_zodiacal_releasing",
+    "get_davison_chart",
 )
 
 

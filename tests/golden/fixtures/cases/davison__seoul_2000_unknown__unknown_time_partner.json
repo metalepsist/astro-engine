@@ -1,0 +1,245 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "davison",
+  "davison": {
+    "rules": {
+      "method": "uncorrected",
+      "meaning": "the middle of the two times, at the average latitude and longitude",
+      "house_system": "whole-sign"
+    },
+    "moment_utc": {
+      "from": "1999-12-31 15:00",
+      "to": "2000-01-01 15:00"
+    },
+    "place": {
+      "lat": 37.5665,
+      "lng": 126.978
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Capricorn",
+        "from": {
+          "sign": "Capricorn",
+          "deg": 9.48
+        },
+        "to": {
+          "sign": "Capricorn",
+          "deg": 10.5
+        },
+        "retrograde": false
+      },
+      "Moon": {
+        "sign": "Scorpio",
+        "from": {
+          "sign": "Scorpio",
+          "deg": 2.76
+        },
+        "to": {
+          "sign": "Scorpio",
+          "deg": 14.84
+        },
+        "retrograde": false
+      },
+      "Mercury": {
+        "sign": "Capricorn",
+        "from": {
+          "sign": "Capricorn",
+          "deg": 0.54
+        },
+        "to": {
+          "sign": "Capricorn",
+          "deg": 2.1
+        },
+        "retrograde": false
+      },
+      "Venus": {
+        "sign": "Sagittarius",
+        "from": {
+          "sign": "Sagittarius",
+          "deg": 0.52
+        },
+        "to": {
+          "sign": "Sagittarius",
+          "deg": 1.73
+        },
+        "retrograde": false
+      },
+      "Mars": {
+        "sign": "Aquarius",
+        "from": {
+          "sign": "Aquarius",
+          "deg": 27.29
+        },
+        "to": {
+          "sign": "Aquarius",
+          "deg": 28.07
+        },
+        "retrograde": false
+      },
+      "Jupiter": {
+        "sign": "Aries",
+        "from": {
+          "sign": "Aries",
+          "deg": 25.23
+        },
+        "to": {
+          "sign": "Aries",
+          "deg": 25.27
+        },
+        "retrograde": false
+      },
+      "Saturn": {
+        "sign": "Taurus",
+        "from": {
+          "sign": "Taurus",
+          "deg": 10.39
+        },
+        "to": {
+          "sign": "Taurus",
+          "deg": 10.37
+        },
+        "retrograde": true
+      },
+      "Uranus": {
+        "sign": "Aquarius",
+        "from": {
+          "sign": "Aquarius",
+          "deg": 14.77
+        },
+        "to": {
+          "sign": "Aquarius",
+          "deg": 14.82
+        },
+        "retrograde": false
+      },
+      "Neptune": {
+        "sign": "Aquarius",
+        "from": {
+          "sign": "Aquarius",
+          "deg": 3.15
+        },
+        "to": {
+          "sign": "Aquarius",
+          "deg": 3.19
+        },
+        "retrograde": false
+      },
+      "Pluto": {
+        "sign": "Sagittarius",
+        "from": {
+          "sign": "Sagittarius",
+          "deg": 11.42
+        },
+        "to": {
+          "sign": "Sagittarius",
+          "deg": 11.46
+        },
+        "retrograde": false
+      },
+      "North Node": {
+        "sign": "Leo",
+        "from": {
+          "sign": "Leo",
+          "deg": 5.08
+        },
+        "to": {
+          "sign": "Leo",
+          "deg": 5.03
+        }
+      }
+    },
+    "aspects": [
+      {
+        "a": "Sun",
+        "b": "Saturn",
+        "aspect": "trine"
+      },
+      {
+        "a": "Saturn",
+        "b": "Pluto",
+        "aspect": "quincunx"
+      },
+      {
+        "a": "Venus",
+        "b": "Neptune",
+        "aspect": "sextile"
+      },
+      {
+        "a": "Mars",
+        "b": "Jupiter",
+        "aspect": "sextile"
+      },
+      {
+        "a": "Uranus",
+        "b": "Pluto",
+        "aspect": "sextile"
+      },
+      {
+        "a": "Venus",
+        "b": "Mars",
+        "aspect": "square"
+      },
+      {
+        "a": "Mercury",
+        "b": "Mars",
+        "aspect": "sextile"
+      },
+      {
+        "a": "Saturn",
+        "b": "Uranus",
+        "aspect": "square"
+      },
+      {
+        "a": "Mercury",
+        "b": "Jupiter",
+        "aspect": "trine"
+      }
+    ],
+    "not_calculated": {
+      "what": [
+        "ascendant",
+        "midheaven",
+        "houses",
+        "the exact place of the Moon"
+      ],
+      "why": "these need the birth time of the first person and the birth time of the partner. Noon or a guessed place is not used in their place"
+    },
+    "warnings": [
+      "a birth time is not known, so the moment is a stretch of time: each planet is given from its first to its last possible place, and sign is null if it changes in between"
+    ],
+    "note": "A sky that really happened, read like a birth chart of the relationship itself; transits to it can be timed. The composite chart (mode composite) has the midpoint between each pair of planets instead. The Sun, the Moon and the inner planets of the two can be on opposite sides of the zodiac: that is the method, not an error. It does not say whether two people should stay together."
+  }
+}

@@ -449,6 +449,20 @@ def _build_cases() -> dict[str, dict[str, Any]]:
     for a, b in pairs:
         for mode in ["synastry", "compatibility", "composite"]:
             cases[f"{mode}__{a}__{b}"] = _with(a, mode=mode, partner=dict(PARTNERS[b]))
+    for a, b in pairs:
+        cases[f"davison__{a}__{b}"] = _with(a, mode="davison", partner=dict(PARTNERS[b]))
+    for method in ["corrected", "spherical"]:
+        cases[f"davison__{method}"] = _with(
+            "nyc_1990_male", mode="davison", partner=dict(PARTNERS["busan_1991"]), davison_method=method
+        )
+    cases["davison__reference_place"] = _with(
+        "seoul_2000_unknown",
+        mode="davison",
+        partner=dict(PARTNERS["busan_1991"]),
+        davison_method="reference_place",
+        davison_lat=-33.9,
+        davison_lng=18.4,
+    )
     cases["synastry__western_only"] = _with(
         "nyc_1990_male", mode="synastry", systems=["western"], partner=dict(PARTNERS["busan_1991"])
     )
@@ -625,6 +639,13 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
     "ziwei_outside_calendar": _with("london_1901_old", mode="ziwei"),
     "flying_stars_without_facing": {"year": 2010, "month": 5, "day": 1, "mode": "flying_stars"},
     "qimen_unknown_time": _with("seoul_2000_unknown", mode="qimen"),
+    "davison_corrected_unknown_time": _with(
+        "seoul_2000_unknown",
+        mode="davison",
+        partner=dict(PARTNERS["busan_1991"]),
+        davison_method="corrected",
+    ),
+    "davison_missing_partner": _with("nyc_1990_male", mode="davison"),
     "zodiacal_releasing_unknown_time": _with("seoul_2000_unknown", mode="zodiacal_releasing"),
     "firdaria_unknown_time": _with("seoul_2000_unknown", mode="firdaria"),
     "profections_unknown_time": _with("seoul_2000_unknown", mode="profections"),
@@ -680,6 +701,7 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
     "panchang": ("get_panchang", dict(_SEOUL)),
     "moon_phase_dated": ("get_moon_phase", {"year": 2026, "month": 11, "day": 25}),
     "composite": ("get_composite_chart", dict(_NYC, **_PARTNER)),
+    "davison": ("get_davison_chart", dict(_NYC, **_PARTNER)),
     "progressions": ("get_progressions", dict(_NYC, target_age=40)),
     "planetary_return": ("get_planetary_return", dict(_NYC, planet="Saturn", target_year=2019)),
     "planetary_return_default": ("get_planetary_return", dict(_NYC)),
@@ -840,6 +862,11 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "POST",
         "/chart/solar-arc",
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
+    ),
+    "chart_davison": (
+        "POST",
+        "/chart/davison",
+        {**_REST_BODY, "partner": {"year": 1988, "month": 1, "day": 30, "house": 7}},
     ),
     "chart_zodiacal_releasing": (
         "POST",

@@ -16,9 +16,9 @@ sky-machine/
 
 | Layer | Entry point | Surface |
 |-------|-------------|---------|
-| CLI | `sky-machine --json` / `scripts/sky_machine.py --json` | 35 modes |
+| CLI | `sky-machine --json` / `scripts/sky_machine.py --json` | 36 modes |
 | Python | `from sky_machine import calculate_full_profile` | all modes + building blocks |
-| MCP | `sky-machine-mcp` (`pip install -e '.[mcp]'`) | 34 tools, stdio / SSE / Streamable HTTP |
+| MCP | `sky-machine-mcp` (`pip install -e '.[mcp]'`) | 35 tools, stdio / SSE / Streamable HTTP |
 | REST | `sky-machine-api` (`pip install -e '.[api]'`) | FastAPI, `/docs` |
 
 The engine has no dependencies (Python 3.10+) and computes every position with its

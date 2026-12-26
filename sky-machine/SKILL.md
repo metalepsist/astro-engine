@@ -141,6 +141,7 @@ and mention `if_birth_time_is_off` when it is there. Rules, reading and sources:
 - `"solar_arc"` + optional `"start_date"`, `"end_date"` — dates around which a big change may fall. Give them as months, never as a day on which something will happen. Works without a birth time, with fewer points.
 - `"firdaria"` — which planet is in charge of the present years, and until when. If the birth time is unknown, ask only whether it was light or dark and pass `"birth_sect":"day"` or `"night"`.
 - `"zodiacal_releasing"` — chapters of life with dates, for career (`from_spirit`) and for body and livelihood (`from_fortune`). Needs an exact birth time: ask where it comes from. A peak is an important, busy time, **not** a good one.
+- `"davison"` + `"partner":{…same fields…}` — a real chart of the relationship, cast for the moment and place halfway between the two births. Use it when they ask **when** something happens between them: transits to it can be timed. For what the two are like together, `"synastry"` first.
 
 Three modes are about the sky alone and need **no birth data**. Use them whenever the question is *when*
 something happens in the sky; never work such dates out yourself or quote them from memory:
@@ -216,6 +217,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | Kaalsarpa Dosha / Rahu-Ketu axis | `vedic.md` (natal output includes `kaalsarpa_dosha`) |
 | Divisional charts / D2 Hora / D3 Drekkana / D10 Dasamsa | `vedic.md` + use mode `"varga"` |
 | Composite chart / relationship chart | `synastry-and-timing.md` + use mode `"composite"` |
+| Davison chart, "the chart of us as a real moment" | `synastry-and-timing.md §A.1` + use mode `"davison"` |
 | Progressed chart / secondary progressions | `synastry-and-timing.md` + use mode `"progressions"` |
 | Planetary return / Jupiter return / Saturn return | `synastry-and-timing.md` + use mode `"planetary_return"` |
 | Planetary hours / Chaldean hours / electional timing | `specialty-systems.md §3` + use mode `"planetary_hours"` |

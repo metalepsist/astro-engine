@@ -42,6 +42,7 @@ from .vedic.panchang import panchang_elements
 from .vedic.specialty import kaalsarpa_dosha, mangal_dosha, namakaran
 from .vedic.vargas import navamsa_chart, varga_chart
 from .western.chart import anatomy_chart, compute_aspects, equal_houses, western_chart
+from .western.davison import davison
 from .western.firdaria import firdaria
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
@@ -104,6 +105,7 @@ __all__ = [
     "eclipse_list",
     "equal_houses",
     "event_chart",
+    "davison",
     "firdaria",
     "fixed_star_conjunctions",
     "flying_star_chart",

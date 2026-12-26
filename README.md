@@ -10,7 +10,7 @@ The MCP and REST servers are optional.
 src/sky_machine/             engine package (standard library only)
 ├── __init__.py              public API (calculate_full_profile, western_chart, bazi_chart …)
 ├── cli.py, __main__.py      command line (sky-machine / python -m sky_machine)
-├── profile.py               calculate_full_profile(), the entry point for all 35 modes
+├── profile.py               calculate_full_profile(), the entry point for all 36 modes
 ├── inputs.py                input cleanup (aliases such as lon→lng), local time → UTC
 ├── clock.py                 the current time, "today" (can be frozen in tests)
 ├── ephemeris.py             ephemeris: Julian day, planetary longitudes, precession (ayanamsha), ascendant and MC
@@ -23,6 +23,7 @@ src/sky_machine/             engine package (standard library only)
 │   ├── points.py            Fortuna, Vertex, Lilith, fixed star conjunctions, moon phase
 │   ├── patterns.py          grand trine, T-square, yod, kite, stellium and others
 │   ├── relationships.py     synastry, compatibility score, composite
+│   ├── davison.py           Davison relationship chart
 │   ├── firdaria.py          firdaria periods
 │   ├── native.py            birthdays, unknown birth times, how far a birth time can be off
 │   ├── profections.py       annual profections
@@ -69,7 +70,7 @@ src/sky_machine/             engine package (standard library only)
 │   └── events.py            the modes date_search, eclipses and retrogrades
 ├── references/              interpretation rules (.md, shipped with the package)
 └── server/                  optional install
-    ├── mcp_server.py        MCP server (34 tools, [mcp])
+    ├── mcp_server.py        MCP server (35 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
     └── common.py            references, profiles and geocoding shared by both servers
 sky-machine/                 Claude skill bundle (SKILL.md, consultation rules)
@@ -172,6 +173,7 @@ The output is JSON. These are the input fields:
 | `solar_arc` | `start_date` (default: today), `end_date` (default: three years later), `solar_arc_rate`, `solar_arc_aspects` | Dates on which points moved by the solar arc are in exact aspect with the natal chart |
 | `firdaria` | `target_date` (default: today), `birth_sect`, `firdaria_nodes` | Firdaria: the 75-year table of planetary periods, the present one with its sub-periods. Needs to know only whether the birth was by day or by night |
 | `zodiacal_releasing` | `target_date` (default: today), `releasing_from`, `releasing_year`, `releasing_capricorn`, `releasing_loosing`, `releasing_same_sign` | Zodiacal releasing: chapters of life on three levels, with peak periods and turning points. Needs the birth time and place |
+| `davison` | `partner`, `davison_method`, `davison_lat`, `davison_lng` | Davison relationship chart: a real sky at the moment and place halfway between two births |
 | `event` | `subject`, `kind`, `place` | Chart for the moment something began, such as a company founding or an event |
 
 For the interpretation rules, see [sky-machine/SKILL.md](sky-machine/SKILL.md) and `src/sky_machine/references/`.
@@ -273,6 +275,17 @@ sky-machine --json '{"year":1990,"month":6,"day":15,"hour":14,"minute":30,"lat":
 
 A lot moves through a sign in about two hours. If a birth time wrong by 15 minutes would put a lot in another sign, the result warns and gives the other periods in `if_birth_time_is_off`.
 
+**`davison`** is the chart of the moment halfway between two births. `davison_method` sets how the middle is found:
+
+| Method | Moment | Place |
+| --- | --- | --- |
+| `uncorrected` (default) | the middle of the two births | average latitude; longitude halfway along the shorter way round |
+| `corrected` | the nearest time at which the Midheaven is that of the `composite` | as above |
+| `spherical` | the middle of the two births | the middle of the great circle |
+| `reference_place` | the middle of the two births | `davison_lat` and `davison_lng`, such as the couple's home |
+
+`other_methods` shows what the angles and the Moon would be by the other methods. If a birth time is unknown, each planet has a range and there are no angles or houses.
+
 ### Sky events
 
 ```sh
@@ -316,14 +329,14 @@ ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/sky-machine-mcp    # Stre
 ASTRO_MCP_TRANSPORT=sse .venv/bin/sky-machine-mcp                         # SSE
 ```
 
-The server has 34 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
+The server has 35 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
 `get_planetary_return`, `get_progressions`, `get_compatibility`, `get_composite_chart`, `get_navamsa`,
 `get_varga`, `get_panchang`, `get_moon_phase`, `get_planetary_hours`,
 `get_tibetan_chart`, `get_tibetan_year`, `get_tibetan_compatibility`,
 `get_ziwei_chart`, `get_ziwei_year`, `get_ziwei_compatibility`,
 `get_eight_mansions`, `get_flying_star_chart`, `get_purple_white_stars`, `get_qimen_chart`,
 `search_dates`, `get_eclipses`, `get_retrogrades`,
-`get_profections`, `get_solar_arc`, `get_firdaria`, `get_zodiacal_releasing`,
+`get_profections`, `get_solar_arc`, `get_firdaria`, `get_zodiacal_releasing`, `get_davison_chart`,
 `get_astrology_reference`, `save_profile`, `get_profile`, `geocode_city`.
 Profiles are saved in `~/.astro_profiles.json`. `geocode_city` calls the Open-Meteo geocoding API, so it needs a network connection.
 
@@ -363,7 +376,7 @@ This starts the server over stdio, sends `initialize` → `tools/list` → `tool
 
 ```
 <<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Sky Machine", ...}}}
---- 34 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
+--- 35 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
 --- big three: {"sun": "Capricorn", "moon": "Scorpio", "ascendant": "Aries"}
 --- BaZi pillars (year month day hour): 己卯 丙子 戊午 戊午; day master 戊
 --- vedic janma nakshatra: Swati
@@ -388,9 +401,9 @@ make lint       # ruff format/check + mypy
 ```
 
 - The golden tests (`tests/golden/`) compare the engine's current output byte for byte with results saved in `tests/golden/fixtures/`. They cover:
-  - 192 engine inputs across all 35 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
-  - 13 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
-  - 52 MCP tool outputs plus the tool list, and 47 REST responses
+  - 199 engine inputs across all 36 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
+  - 15 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
+  - 53 MCP tool outputs plus the tool list, and 48 REST responses
 - The comparison covers every field, with none removed or ignored. The engine uses "today" to determine the current dasha, luck pillar, Sade Sati and age, so the tests freeze it at `2026-11-25 09:30 UTC`.
   Only the raw floats from the ephemeris functions are rounded, to 10 decimal places, to allow for differences between operating systems' math libraries. The engine's own output is already rounded to 2–5 places.
 - Run `python -m tests.golden.generate` to regenerate the fixtures only when you change a calculation **on purpose**.
@@ -402,7 +415,7 @@ make lint       # ruff format/check + mypy
 - `tests/test_fengshui.py` checks 214 flying star charts and 120 years of life numbers in `tests/fengshui_tables.json`, taken from Wikibooks and skillon.com, and the direction and month rules against texts on Wikisource.
 - `tests/test_qimen.py` checks two complete published charts, and the worked hours and rules of 遁甲演義, 協紀辨方書 and 奇門遁甲統宗.
 - `tests/test_sky.py` checks the sky event modes against `tests/sky_events.json`: 928 positions and 151 event times from JPL Horizons, and 241 eclipses from NASA's catalogs, chosen from 2001–2040 and from the borderline cases of 1601–2200. All 2,877 eclipses in those catalogs were compared during development: none was missing or added, every type and Saros number agreed, and the times differed by 24 seconds at most.
-- `tests/test_western_timing.py` checks the Western timing techniques: profections against the table in Dorotheus and the worked example in Valens, solar arcs against dates worked out from JPL Horizons positions, firdaria against the table of al-Biruni, and zodiacal releasing against the worked examples of Valens.
+- `tests/test_western_timing.py` checks the Western timing techniques: profections against the table in Dorotheus and the worked example in Valens, solar arcs against dates worked out from JPL Horizons positions, firdaria against the table of al-Biruni, zodiacal releasing against the worked examples of Valens, and the Davison chart against positions from JPL Horizons and sidereal time from the US Naval Observatory.
 - `tests/test_mcp_stdio.py` starts the MCP server and checks initialize, tools/list and tools/call with the official client.
 - There is no CI. Run `make lint test` locally. It has passed on Python 3.10 to 3.15.
 

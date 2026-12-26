@@ -32,6 +32,47 @@ method. **BaZi compatibility** = match the two **Day Master elements** and usefu
 Synthesise across systems: if Western synastry, Vedic nakshatra, and BaZi elements all
 say "easy warmth but low friction," that convergence is your honest headline.
 
+### A.1 — The relationship as one chart: composite or Davison
+Both describe the relationship itself, not the two people. Do `synastry` first; it answers most questions.
+
+| | `composite` | `davison` |
+| --- | --- | --- |
+| What it is | the midpoint between each pair of planets | the real sky at the moment and place halfway between the two births |
+| Did this sky exist? | no; Mercury can stand opposite the Sun | yes; planets have motion and can be retrograde |
+| Good for | what the relationship is about | the same, and **when**: transits to it can be timed like transits to a birth chart |
+| Birth times | angles need both | angles need both; without them only planet ranges |
+
+They often disagree: the Sun, the Moon, Mercury and Venus can be on opposite sides of the zodiac, because the
+Sun has gone round several times between the births. That is the method, not an error. Choose one before
+looking, say which, and do not pick whichever reads better.
+
+**Reading `davison`**
+1. `chart` is read like a birth chart: Sun = purpose of the bond, Moon = its everyday mood, Ascendant and its
+   ruler = how it starts and looks from outside, 7th house = how the two treat each other.
+2. To time something, run `mode:"transit"` for today's positions and compare the slow planets with the
+   positions in `chart`.
+3. If `not_calculated` is there, a birth time or place is missing. Say so, and read only the signs that are
+   not null.
+4. Never use it as a verdict on whether two people should be together.
+
+**Rules used, and why**
+
+| Method | Moment and place | When |
+| --- | --- | --- |
+| `uncorrected` (default) | the middle of the two times; average latitude and longitude, the shorter way round | the plain meaning of "halfway in time and space", and it works without both Midheavens |
+| `corrected` | the time is moved by up to 12 hours, until the Midheaven is that of the composite | Astrodienst calls this the original, classical method. Offer it if someone compares with a chart made that way |
+| `spherical` | the middle of the great circle. It can fall near the North Pole, where houses mean little | birthplaces on different continents |
+| `reference_place` | a place given in `davison_lat`, `davison_lng` | the couple's home |
+
+`other_methods` shows the angles by the other methods. If they are in other signs, say that the houses depend
+on the school. An error in one birth time moves the Davison moment by half as much.
+
+**Sources**: the technique is from Ronald C. Davison, *Synastry* (1977), which we have not seen; the methods
+follow Astrodienst's descriptions of the
+[uncorrected](https://www.astro.com/cgi/h.cgi?f=gch&h=gch65&lang=e) and
+[corrected](https://www.astro.com/cgi/h.cgi?f=gch&h=gch64&lang=e) charts, and the comparison with the composite follows
+[Moira, "Davison chart"](https://moira-astro.com/lexicon/davison-chart).
+
 ## B. Forecasting — transits & periods — `mode:"transit"`
 For "why is my life like this right now?", yearly forecasts, "is this a good year":
 - The engine returns the current sky's **aspects to the natal chart** (tightest first),

@@ -7,12 +7,14 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 from fractions import Fraction
+from math import asin, atan2, cos, degrees, radians, sin, sqrt
 from typing import Any
 
 import pytest
 
 from sky_machine import calculate_full_profile, clock
 from sky_machine.inputs import InputError
+from sky_machine.western.davison import average_place, spherical_place
 from sky_machine.western.native import RULERS, Native
 from sky_machine.western.zodiacal_releasing import YEARS, release
 from sky_machine.zodiac import SIGNS
@@ -587,3 +589,148 @@ def test_releasing_needs_time_and_place() -> None:
 
 def test_releasing_does_not_call_a_peak_good() -> None:
     assert "not a good time" in _run("zodiacal_releasing", NYC)["note"]
+
+
+# ── Davison chart ───────────────────────────────────────────────────────────
+#: Apparent geocentric longitudes from JPL Horizons (quantity 31) for JD 2447215.296875 UT, which is
+#: 1988-02-23 19:07:30, halfway between NYC (1990-06-15 18:30 UT) and SYDNEY (1985-11-02 19:45 UT).
+DAVISON_HORIZONS = {
+    **{"Sun": 334.3900, "Moon": 55.9072, "Mercury": 312.6808, "Venus": 16.7258, "Mars": 270.9228},
+    **{"Jupiter": 27.2422, "Saturn": 270.7692, "Uranus": 270.3282, "Neptune": 279.5776, "Pluto": 222.5592},
+}
+#: Greenwich mean sidereal time then: US Naval Observatory, aa.usno.navy.mil/api/siderealtime.
+DAVISON_GMST = (5 + 19 / 60 + 6.0372 / 3600) * 15
+AUCKLAND = {"year": 1992, "month": 1, "day": 10, "hour": 9, "minute": 0, "lat": -36.85, "lng": 174.76,
+            "tz": "Pacific/Auckland"}  # fmt: skip
+LOS_ANGELES = {"year": 1994, "month": 7, "day": 20, "hour": 21, "minute": 0, "lat": 34.05, "lng": -118.24,
+               "tz": "America/Los_Angeles"}  # fmt: skip
+
+
+def _apart(a: float, b: float) -> float:
+    return abs((a - b + 180) % 360 - 180)
+
+
+def _lon(at: dict[str, Any]) -> float:
+    return SIGNS.index(at["sign"]) * 30 + float(at["deg"])
+
+
+def _altitude_and_side(lon: float, lat: float, ramc: float) -> tuple[float, float]:
+    """Height above the horizon, and hour angle, of a point on the ecliptic."""
+    eps, lam, phi = radians(23.441), radians(lon), radians(lat)
+    ra, dec = atan2(sin(lam) * cos(eps), cos(lam)), asin(sin(lam) * sin(eps))
+    hour_angle = (degrees(radians(ramc) - ra) + 180) % 360 - 180
+    height = asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(radians(hour_angle)))
+    return degrees(height), hour_angle
+
+
+def test_davison_against_horizons_and_sidereal_time() -> None:
+    result = _run("davison", NYC, partner=SYDNEY)
+    assert result["moment_utc"] == "1988-02-23 19:07"
+    # latitudes average to 3.422; the shorter way from -74.006 to 151.2093 goes west over the Pacific
+    assert result["place"] == {"lat": 3.422, "lng": -141.3983}
+    planets = result["chart"]["planets"]
+    for planet, lon in DAVISON_HORIZONS.items():
+        assert _apart(planets[planet]["abs_lon"], lon) < 0.1, planet
+    ramc = DAVISON_GMST - 141.3983
+    height, _ = _altitude_and_side(result["chart"]["midheaven"]["abs_lon"], 3.422, ramc)
+    assert _altitude_and_side(result["chart"]["midheaven"]["abs_lon"], 3.422, ramc)[1] == pytest.approx(
+        0, abs=0.05
+    )
+    assert height > 0
+    height, side = _altitude_and_side(result["chart"]["ascendant"]["abs_lon"], 3.422, ramc)
+    assert height == pytest.approx(0, abs=0.05) and side < 0  # on the horizon, in the east
+
+
+@pytest.mark.parametrize("method", ["uncorrected", "corrected", "spherical"])
+@pytest.mark.parametrize(("a", "b"), [(NYC, SYDNEY), (LEAP, AUCKLAND), (AUCKLAND, LOS_ANGELES)])
+def test_davison_is_the_same_from_both_sides(a: dict[str, Any], b: dict[str, Any], method: str) -> None:
+    one = _run("davison", a, partner=b, davison_method=method)
+    two = _run("davison", b, partner=a, davison_method=method)
+    assert one["place"] == pytest.approx(two["place"], abs=1e-3)
+    for angle in ("ascendant", "midheaven"):
+        assert _apart(one["chart"][angle]["abs_lon"], two["chart"][angle]["abs_lon"]) < 0.02
+    for planet in one["chart"]["planets"]:
+        lons = [r["chart"]["planets"][planet]["abs_lon"] for r in (one, two)]
+        assert _apart(*lons) < 0.01
+
+
+def test_davison_place_over_the_date_line() -> None:
+    result = _run("davison", AUCKLAND, partner=LOS_ANGELES)
+    assert result["place"] == pytest.approx({"lat": -1.4, "lng": -151.74})
+
+
+@pytest.mark.parametrize(("a", "b"), [(NYC, SYDNEY), (LEAP, AUCKLAND), (AUCKLAND, LOS_ANGELES)])
+def test_davison_corrected_has_the_midheaven_of_the_composite(a: dict[str, Any], b: dict[str, Any]) -> None:
+    result = _run("davison", a, partner=b, davison_method="corrected")
+    composite = _run("composite", a, partner=b)["midheaven"]
+    lon = SIGNS.index(composite["sign"]) * 30 + composite["degree"]
+    assert _apart(result["chart"]["midheaven"]["abs_lon"], lon) < 0.02
+    plain = _run("davison", a, partner=b)
+    moments = [datetime.fromisoformat(r["moment_utc"]) for r in (result, plain)]
+    assert abs(moments[0] - moments[1]) <= timedelta(hours=12)
+    shown = plain["other_methods"]["corrected"]
+    assert shown["moment_utc"] == result["moment_utc"]
+    assert _apart(_lon(shown["midheaven"]), lon) < 0.03
+
+
+def test_davison_spherical_place() -> None:
+    """The middle is as far from one place as from the other, and half as far as they are from each other."""
+
+    def distance(p: tuple[float, float], q: tuple[float, float]) -> float:
+        (a, b), (c, d) = (tuple(map(radians, x)) for x in (p, q))
+        return degrees(2 * asin(sqrt(sin((c - a) / 2) ** 2 + cos(a) * cos(c) * sin((d - b) / 2) ** 2)))
+
+    for one, two in (((40.7, -74.0), (-33.9, 151.2)), ((28.6, 77.2), (-36.85, 174.76)), ((10, 0), (20, 0))):
+        middle = spherical_place(one, two)
+        assert distance(one, middle) == pytest.approx(distance(one, two) / 2)
+        assert distance(two, middle) == pytest.approx(distance(one, two) / 2)
+    # Astrodienst: for Hawaii and Switzerland the middle is close to the North Pole
+    assert spherical_place((21.3, -157.9), (47.4, 8.5))[0] > 70
+    assert average_place((21.3, -157.9), (47.4, 8.5))[0] == pytest.approx(34.35)
+
+
+def test_davison_warns_when_the_middle_is_arbitrary() -> None:
+    far = {**NYC, "lng": 100.0, "tz": "Asia/Bangkok"}
+    assert "175° of longitude apart" in _run("davison", NYC, partner={**far, "lng": 100.994})["warnings"][-1]
+    polar = _run("davison", {**NYC, "lat": 70.0}, partner={**NYC, "lat": 69.0})
+    assert "polar region" in polar["warnings"][-1]
+
+
+@pytest.mark.parametrize("unknown", ["first", "partner", "both"])
+def test_davison_without_a_birth_time(unknown: str) -> None:
+    """No angles, no houses, and ranges that hold every chart the day allows."""
+    a = NYC if unknown == "partner" else _without_time(NYC)
+    b = SYDNEY if unknown == "first" else _without_time(SYDNEY)
+    result = _run("davison", a, partner=b)
+    assert "chart" not in result and "other_methods" not in result
+    assert "ascendant" in result["not_calculated"]["what"]
+    for name, who in (("the first person", a), ("the partner", b)):
+        assert (f"birth time of {name}" in result["not_calculated"]["why"]) == ("hour" not in who)
+    for hour in (0, 7, 23):
+        timed = _run("davison", {**NYC, **a, "hour": a.get("hour", hour), "time_known": True},
+                     partner={**SYDNEY, **b, "hour": b.get("hour", hour), "time_known": True})  # fmt: skip
+        for planet, at in result["planets"].items():
+            lon, low, high = timed["chart"]["planets"][planet]["abs_lon"], _lon(at["from"]), _lon(at["to"])
+            assert _apart(lon, low) + _apart(lon, high) <= _apart(low, high) + 0.05, planet
+            if at["sign"]:
+                assert timed["chart"]["planets"][planet]["sign"] == at["sign"]
+    width = _apart(_lon(result["planets"]["Moon"]["from"]), _lon(result["planets"]["Moon"]["to"]))
+    assert width > (11 if unknown == "both" else 5.5)
+
+
+def test_davison_input_errors() -> None:
+    with pytest.raises(InputError, match="needs the other person's birth data"):
+        _run("davison", NYC)
+    with pytest.raises(InputError, match="Missing: the birth time of the partner"):
+        _run("davison", NYC, partner=_without_time(SYDNEY), davison_method="corrected")
+    with pytest.raises(InputError, match="needs davison_lat and davison_lng"):
+        _run("davison", NYC, partner=SYDNEY, davison_method="reference_place")
+    with pytest.raises(InputError, match="reference_place"):
+        _run("davison", NYC, partner=SYDNEY, davison_lat=1, davison_lng=1)
+    no_place = {k: v for k, v in SYDNEY.items() if k not in ("lat", "lng")}
+    result = _run("davison", NYC, partner=no_place)
+    assert result["place"] is None and "birthplace of the partner" in result["not_calculated"]["why"]
+    chosen = _run(
+        "davison", NYC, partner=no_place, davison_method="reference_place", davison_lat=52, davison_lng=13
+    )
+    assert chosen["place"] == {"lat": 52.0, "lng": 13.0} and "chart" in chosen
