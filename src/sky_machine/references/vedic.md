@@ -252,4 +252,5 @@ For "should I move abroad?" / "will I be more successful overseas?":
 11. **Naming question (Namakaran)**: use `namakaran(moon_lon_sidereal)` to get the syllable; see §12.
 12. **Money / business question**: 2/6/10/11 + active dasha → financial chapter.
 13. **Litigation / inheritance**: 6/8/10 + dasha of the relevant lord → likely timing and texture; avoid fuelling family conflict.
-14. **Foreign / relocation**: 9/12 + astrocartography planet lines → direction and timing.
+14. **Foreign / relocation**: 9/12 + the active dasha lord → whether and when; astrocartography
+    planet lines → where.

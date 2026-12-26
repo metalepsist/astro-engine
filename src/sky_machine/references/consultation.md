@@ -14,7 +14,8 @@ Almost every question maps to one of these. Hear the human need under the astrol
 
 2. **Vocation / money / power** — *"What's my real path? When does the struggle end?
    Should I jump? Will I be recognised?"* They fear they're in the wrong lane.
-   → Read 10th/2nd/Midheaven + current dasha + Day Master's wealth element. Give a timed,
+   → Read 10th/2nd/Midheaven + current dasha + the 2nd/10th lords' condition
+   + Day Master's wealth element. Give a timed,
    concrete read of the chapter they're in.
 
 3. **Timing / crisis** — *"Why is everything falling apart right now? When will it stop?"*

@@ -99,6 +99,8 @@ mkdir -p ~/.claude/skills
 ln -s "$(pwd)/sky-machine" ~/.claude/skills/sky-machine
 ```
 
+sky-machine also replaces sky-machine-lite, which is no longer updated. If you used that skill, remove `~/.claude/skills/sky-machine-lite` and call `/sky-machine` instead. Every mode and input field of sky-machine-lite works here. Charts include BaZi by default; pass `"systems": ["western","vedic"]` for the old selection.
+
 If you installed the skill under its old name, `astrology`, remove `~/.claude/skills/astrology` and link it again as above.
 
 ## Command line

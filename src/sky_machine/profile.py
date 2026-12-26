@@ -417,7 +417,8 @@ MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
 
 
 def calculate_full_profile(data: BirthData) -> dict[str, Any]:
-    """Run ``data["mode"]`` (default ``"natal"``; unknown modes fall back to natal).
+    """Run ``data["mode"]`` (default ``"natal"``; an unknown mode falls back
+    to natal, and the result then has ``mode_error`` and ``supported_modes``).
 
     ``data`` is normalised in place (see :func:`~sky_machine.inputs.normalize_birth`).
     The clock is pinned for the duration of the call so every "current"
@@ -455,5 +456,8 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
             },
             "mode": mode,
         }
+        if mode not in MODES:
+            result["mode_error"] = f"unsupported mode: {mode!r}; this is a natal chart"
+            result["supported_modes"] = list(MODES)
         MODES.get(mode, _mode_natal)(b, result)
         return result
