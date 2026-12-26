@@ -358,6 +358,26 @@ def test_command_line(capsys: pytest.CaptureFixture[str]) -> None:
     assert capsys.readouterr().err.startswith("sky-machine: error: conditions is required")
 
 
+def test_unknown_fields_are_named() -> None:
+    result = calculate_full_profile({"mode": "eclipses", "start": "2000-01-01", "end": "2001-01-01"})
+    assert result["ignored_fields"] == ["end", "start"]
+    assert "start (did you mean start_date?)" in result["input_warning"]
+    result = calculate_full_profile({"mode": "retrogrades", "year": 1990, "planet": "Mars"})
+    assert result["ignored_fields"] == ["year"]
+    assert "ignored_fields" not in calculate_full_profile({"mode": "eclipses", "systems": ["western"]})
+
+
+def test_mcp_refuses_unknown_arguments(mcp_module: Any) -> None:
+    import anyio
+
+    async def call(arguments: dict[str, Any]) -> Any:
+        return await mcp_module.mcp.call_tool("get_eclipses", arguments)
+
+    with pytest.raises(Exception, match="(?s)start.*[Ee]xtra"):
+        anyio.run(call, {"start": "2026-01-01"})
+    assert "2026-02-17" in str(anyio.run(call, {"start_date": "2026-01-01", "end_date": "2026-12-31"}))
+
+
 def test_rest(rest_app: Any) -> None:
     from fastapi.testclient import TestClient
 

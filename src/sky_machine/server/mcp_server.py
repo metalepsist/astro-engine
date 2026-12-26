@@ -975,6 +975,22 @@ def get_retrogrades(
     return _chart({"mode": "retrogrades", "planet": planet, "start_date": start_date, "end_date": end_date})
 
 
+#: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
+#: misspelt date would then give the default period. The other tools keep that behaviour.
+_STRICT_TOOLS = ("search_dates", "get_eclipses", "get_retrogrades")
+
+
+def _refuse_unknown_arguments() -> None:
+    for tool in mcp._tool_manager.list_tools():
+        if tool.name in _STRICT_TOOLS:
+            model = tool.fn_metadata.arg_model
+            model.model_config["extra"] = "forbid"
+            model.model_rebuild(force=True)
+
+
+_refuse_unknown_arguments()
+
+
 def main() -> None:
     """Console entry point: serve over the transport named by ``ASTRO_MCP_TRANSPORT``."""
     transport = os.environ.get("ASTRO_MCP_TRANSPORT", "stdio").lower()

@@ -423,6 +423,32 @@ SKY_MODES: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "retrogrades": sky.retrograde_table,
 }
 
+#: Every field these modes read. Any other field in the input is named in the result, because a misspelt
+#: ``start`` would otherwise quietly give the default period.
+MODE_FIELDS: dict[str, tuple[str, ...]] = {
+    "date_search": ("start_date", "end_date", "conditions"),
+    "eclipses": ("start_date", "end_date", "kind"),
+    "retrogrades": ("start_date", "end_date", "planet"),
+}
+
+
+def _unread_fields(mode: str, data: BirthData) -> dict[str, Any]:
+    """``ignored_fields`` and ``input_warning`` if ``data`` has fields that ``mode`` does not read."""
+    fields = MODE_FIELDS.get(mode)
+    if fields is None:
+        return {}
+    ignored = sorted(str(k) for k in data if k not in (*fields, "mode", "systems", "name"))
+    if not ignored:
+        return {}
+    meant = {k: next((f for f in fields if f.startswith(f"{k}_")), None) for k in ignored}
+    named = ", ".join(f"{k} (did you mean {f}?)" if f else k for k, f in meant.items())
+    return {
+        "ignored_fields": ignored,
+        "input_warning": f"mode {mode!r} does not read these fields, so they changed nothing: {named}. "
+        f"Its own fields are {', '.join(fields)}",
+    }
+
+
 #: Every mode, by name.
 MODES: dict[str, Callable[..., Any]] = {**_BIRTH_MODES, **SKY_MODES}
 
@@ -447,6 +473,7 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
                     "precision_note": sky.PRECISION_NOTE,
                 },
                 "mode": mode,
+                **_unread_fields(mode, data),
                 mode: SKY_MODES[mode](data),
             }
         data = normalize_birth(data)

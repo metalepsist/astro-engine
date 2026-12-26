@@ -143,6 +143,7 @@ something happens in the sky; never work such dates out yourself or quote them f
 
 Their times are UTC: convert them to the user's zone, and relay `_meta.precision_note` when hours matter.
 If a limit is exceeded, search in parts. Years 1600–2200.
+If the output has `ignored_fields`, a field name was wrong and the default was used: correct it and run again.
 
 If the output has `mode_error`, the mode does not exist and the result is a plain natal chart.
 Correct the mode, or tell the user the technique is not supported; do not pass the natal

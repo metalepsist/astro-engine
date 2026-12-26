@@ -248,6 +248,7 @@ sky-machine --json '{"mode":"retrogrades","planet":"Mercury"}'
 - An aspect returns every exact hit, including the repeated ones of a retrograde, the periods within orb and the closest approach. With several conditions, `all_conditions` holds the periods in which all are met, and `tightest` the moment at which the widest of their aspects is narrowest. `began_earlier` and `continues` mark periods cut off by the searched dates.
 - `eclipses` returns the greatest eclipse, the type (solar: partial, annular, total, hybrid; lunar: penumbral, partial, total), the positions of Sun and Moon, the Saros number, gamma and the magnitude. Where an eclipse can be seen, its path and its duration are not computed.
 - `retrogrades` lists every retrograde whose shadow touches the period, so the first may have started before it. The shadow runs from the first pass over the degree of the direct station to the last pass over the degree of the retrograde station.
+- A field that these modes do not read, such as `start` for `start_date`, is listed in `ignored_fields` with an `input_warning`. The MCP tools and the REST endpoints refuse it.
 - Limits: 1600 to 2200; 20 years per search with the Moon, 100 with the Sun or Mercury to Mars, 300 with Jupiter to Pluto only, 100 for eclipses; 6 conditions; 200 results. Beyond them the engine says which limit was hit. Measured on an Apple silicon Mac: eclipses of 100 years 0.7 s, a slow-planet aspect over 300 years 3 s, a Mercury aspect over 100 years 7 s, and six slow-planet conditions over 300 years 17 s.
 
 ## From Python
