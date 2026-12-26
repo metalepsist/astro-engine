@@ -1,0 +1,187 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2010-05-01 03:00",
+    "julian_day": 2455317.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2010,
+    "month": 5,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": null,
+    "lng": null,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Taurus",
+      "moon": "Sagittarius",
+      "ascendant": "Pisces"
+    }
+  },
+  "mode": "flying_stars",
+  "flying_stars": {
+    "system": "Feng shui (\u98a8\u6c34): flying stars (\u7384\u7a7a\u98db\u661f, \ud604\uacf5\ube44\uc131), \u4e0b\u5366 chart",
+    "date_used": "2010-05-01",
+    "period": {
+      "number": 8,
+      "years": [
+        2004,
+        2023
+      ]
+    },
+    "year_boundary": {
+      "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
+      "li_chun": "2010-02-04 07:40",
+      "days_from_li_chun": 86.18,
+      "uncertain": false
+    },
+    "facing": {
+      "name": "Wu",
+      "han": "\u5348",
+      "ko": "\uc624",
+      "degrees": [
+        172.5,
+        187.5
+      ],
+      "direction": "S"
+    },
+    "sitting": {
+      "name": "Zi",
+      "han": "\u5b50",
+      "ko": "\uc790",
+      "degrees": [
+        352.5,
+        7.5
+      ],
+      "direction": "N"
+    },
+    "compass_degrees": 180.0,
+    "degrees_to_next_mountain": 7.5,
+    "next_mountain": {
+      "name": "Ding",
+      "han": "\u4e01",
+      "ko": "\uc815",
+      "direction": "S"
+    },
+    "palaces": [
+      {
+        "direction": "centre",
+        "trigram": "\u4e2d",
+        "ko": "\uc911\uad81",
+        "role": null,
+        "mountain_star": 4,
+        "period_star": 8,
+        "facing_star": 3,
+        "year_star": 1
+      },
+      {
+        "direction": "N",
+        "trigram": "\u574e",
+        "ko": "\uac10",
+        "role": "sitting",
+        "mountain_star": 9,
+        "period_star": 4,
+        "facing_star": 7,
+        "year_star": 6
+      },
+      {
+        "direction": "NE",
+        "trigram": "\u826e",
+        "ko": "\uac04",
+        "role": null,
+        "mountain_star": 7,
+        "period_star": 2,
+        "facing_star": 9,
+        "year_star": 4
+      },
+      {
+        "direction": "E",
+        "trigram": "\u9707",
+        "ko": "\uc9c4",
+        "role": null,
+        "mountain_star": 2,
+        "period_star": 6,
+        "facing_star": 5,
+        "year_star": 8
+      },
+      {
+        "direction": "SE",
+        "trigram": "\u5dfd",
+        "ko": "\uc190",
+        "role": null,
+        "mountain_star": 3,
+        "period_star": 7,
+        "facing_star": 4,
+        "year_star": 9
+      },
+      {
+        "direction": "S",
+        "trigram": "\u96e2",
+        "ko": "\ub9ac",
+        "role": "facing",
+        "mountain_star": 8,
+        "period_star": 3,
+        "facing_star": 8,
+        "year_star": 5
+      },
+      {
+        "direction": "SW",
+        "trigram": "\u5764",
+        "ko": "\uace4",
+        "role": null,
+        "mountain_star": 1,
+        "period_star": 5,
+        "facing_star": 6,
+        "year_star": 7
+      },
+      {
+        "direction": "W",
+        "trigram": "\u514c",
+        "ko": "\ud0dc",
+        "role": null,
+        "mountain_star": 6,
+        "period_star": 1,
+        "facing_star": 1,
+        "year_star": 3
+      },
+      {
+        "direction": "NW",
+        "trigram": "\u4e7e",
+        "ko": "\uac74",
+        "role": null,
+        "mountain_star": 5,
+        "period_star": 9,
+        "facing_star": 2,
+        "year_star": 2
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "double_facing",
+        "han": "\u96d9\u661f\u5230\u5411",
+        "ko": "\uc30d\uc131\ub3c4\ud5a5",
+        "meaning": "both current stars at the facing side"
+      }
+    ],
+    "year_shown": 2026,
+    "if_compass_is_off": null,
+    "warnings": [
+      "the period follows from the date given; schools differ on whether that is completion, moving in or a major renovation",
+      "facing is read as a magnetic compass bearing; for a bearing from a map (true north) pass magnetic_declination (east positive)"
+    ]
+  }
+}

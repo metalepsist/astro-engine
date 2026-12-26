@@ -1,0 +1,987 @@
+"""MCP (Model Context Protocol) server exposing the engine as tools.
+
+Run ``astro-engine-mcp`` (or ``python -m astro_engine.server.mcp_server``).
+Requires the ``mcp`` extra: ``pip install 'astro-engine[mcp]'``.
+
+Environment:
+  ASTRO_MCP_TRANSPORT  stdio (default) | sse | http (Streamable HTTP)
+  ASTRO_MCP_HOST       bind host for sse/http (default 0.0.0.0)
+  ASTRO_MCP_PORT       bind port for sse/http (default $PORT or 8765)
+
+Tool results are JSON text; profiles are stored in ``~/.astro_profiles.json``.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sys
+from typing import Any
+
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:  # pragma: no cover - depends on the environment
+    print(
+        "ERROR: the 'mcp' package is required: pip install 'astro-engine[mcp]'",
+        file=sys.stderr,
+    )
+    raise SystemExit(1) from None
+
+from .. import clock
+from ..profile import calculate_full_profile
+from .common import geocode, load_profiles, read_reference, save_profiles
+
+HOST = os.environ.get("ASTRO_MCP_HOST", "0.0.0.0")
+PORT = int(os.environ.get("ASTRO_MCP_PORT") or os.environ.get("PORT") or "8765")
+
+# host/port live in mcp.settings; FastMCP.run() does not accept them.
+mcp = FastMCP("Astrology Engine", host=HOST, port=PORT)
+
+_REFERENCE_FILES = {
+    "western": "western",
+    "vedic": "vedic",
+    "bazi": "bazi",
+    "tibetan": "tibetan",
+    "ziwei": "ziwei",
+    "fengshui": "fengshui",
+    "qimen": "qimen",
+    "health": "health",
+    "synastry": "synastry-and-timing",
+    "consultation": "consultation",
+}
+
+
+def _profile_path() -> str:
+    return os.path.expanduser("~/.astro_profiles.json")
+
+
+def _chart(params: dict[str, Any]) -> str:
+    """Run the engine; any error becomes ``{"error": ...}`` instead of a tool failure."""
+    try:
+        return json.dumps(calculate_full_profile(params), indent=2, default=str)
+    except Exception as e:
+        return json.dumps({"error": str(e)})
+
+
+def _birth(
+    year: int, month: int, day: int, hour: int, minute: int, lat: float, lng: float, tz: str, **extra: Any
+) -> dict[str, Any]:
+    params = {
+        "year": year,
+        "month": month,
+        "day": day,
+        "hour": hour,
+        "minute": minute,
+        "lat": lat,
+        "lng": lng,
+        "tz": tz,
+        "time_known": True,
+    }
+    params.update(extra)
+    return params
+
+
+def _partner(
+    year: int | None,
+    month: int | None,
+    day: int | None,
+    hour: int,
+    minute: int,
+    lat: float,
+    lng: float,
+    tz: str,
+) -> dict[str, Any]:
+    return {
+        "year": year,
+        "month": month,
+        "day": day,
+        "hour": hour,
+        "minute": minute,
+        "lat": lat,
+        "lng": lng,
+        "tz": tz,
+        "time_known": True,
+    }
+
+
+@mcp.tool()
+def get_astrology_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    time_known: bool = False,
+    systems: list[str] | None = None,
+    gender: str | None = None,
+    mode: str = "natal",
+    transit_date: str | None = None,
+    bazi_late_zi: str | None = None,
+) -> str:
+    """
+    Calculate an astrological chart (Western, Vedic, BaZi) based on birth data.
+    Add "tibetan" to systems for Tibetan elemental astrology as well, and "ziwei" for
+    Zi Wei Dou Shu (needs the birth time and time_known=true).
+    bazi_late_zi sets the BaZi day pillar of a birth from 23:00 on: "same_day" (default) or "next_day".
+    All inputs feed directly into the deterministic ephemeris engine.
+    """
+    params: dict[str, Any] = {
+        "year": year,
+        "month": month,
+        "day": day,
+        "hour": hour,
+        "minute": minute,
+        "lat": lat,
+        "lng": lng,
+        "tz": tz,
+        "time_known": time_known,
+        "systems": systems if systems is not None else ["western", "vedic", "bazi"],
+        "mode": mode,
+    }
+    if gender:
+        params["gender"] = gender
+    if transit_date:
+        params["transit_date"] = transit_date
+    if bazi_late_zi:
+        params["bazi_late_zi"] = bazi_late_zi
+    return _chart(params)
+
+
+@mcp.tool()
+def get_astrology_reference(system: str) -> str:
+    """
+    Retrieve authentic interpretation guidelines for a specific astrological system.
+    Use this to ground your readings instead of hallucinating meanings.
+    Valid systems: 'western', 'vedic', 'bazi', 'tibetan', 'ziwei', 'fengshui', 'qimen', 'health', 'synastry',
+    'consultation'.
+    """
+    name = _REFERENCE_FILES.get(system.lower())
+    if not name:
+        return f"Error: Reference for '{system}' not found. Available: {list(_REFERENCE_FILES)}"
+    try:
+        return read_reference(name)
+    except Exception as e:
+        return f"Error reading reference: {e}"
+
+
+@mcp.tool()
+def save_profile(
+    name: str,
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Save a user's birth profile to local memory for future sessions.
+    """
+    try:
+        profiles = load_profiles(_profile_path())
+        profiles[name] = {
+            "year": year,
+            "month": month,
+            "day": day,
+            "hour": hour,
+            "minute": minute,
+            "lat": lat,
+            "lng": lng,
+            "tz": tz,
+        }
+        save_profiles(_profile_path(), profiles)
+        return f"Profile '{name}' saved successfully."
+    except Exception as e:
+        return f"Error saving profile: {e}"
+
+
+@mcp.tool()
+def get_profile(name: str) -> str:
+    """
+    Retrieve a saved birth profile.
+    """
+    try:
+        profiles = load_profiles(_profile_path())
+        if name in profiles:
+            return json.dumps(profiles[name], indent=2)
+        return f"Profile '{name}' not found."
+    except Exception as e:
+        return f"Error loading profile: {e}"
+
+
+@mcp.tool()
+def geocode_city(city_name: str) -> str:
+    """
+    Retrieve the latitude and longitude for a given city name.
+    Use this to look up coordinates if the user only provides a city name.
+    """
+    try:
+        found = geocode(city_name, user_agent="Astro-MCP", timeout=10)
+    except Exception as e:
+        return f"Error geocoding city: {e}"
+    if found is None:
+        return f"Error: City '{city_name}' not found."
+    return json.dumps(found, indent=2)
+
+
+@mcp.tool()
+def get_solar_return(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    target_year: int | None = None,
+) -> str:
+    """
+    Calculate a solar return chart — the moment the Sun returns to its natal position.
+    Essential for annual birthday forecasts and year-ahead readings.
+    """
+    params = _birth(
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        lat,
+        lng,
+        tz,
+        systems=["western"],
+        mode="solar_return",
+    )
+    if target_year:
+        params["target_year"] = target_year
+    return _chart(params)
+
+
+@mcp.tool()
+def get_lunar_return(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    target_year: int | None = None,
+    target_month: int | None = None,
+) -> str:
+    """
+    Calculate a lunar return chart — the moment the Moon returns to its natal position.
+    Used for monthly forecasts and emotional cycle tracking.
+    """
+    params = _birth(
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        lat,
+        lng,
+        tz,
+        systems=["western"],
+        mode="lunar_return",
+    )
+    if target_year:
+        params["target_year"] = target_year
+    if target_month:
+        params["target_month"] = target_month
+    return _chart(params)
+
+
+@mcp.tool()
+def get_compatibility(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    partner_year: int | None = None,
+    partner_month: int | None = None,
+    partner_day: int | None = None,
+    partner_hour: int = 12,
+    partner_minute: int = 0,
+    partner_lat: float = 0.0,
+    partner_lng: float = 0.0,
+    partner_tz: str = "UTC",
+) -> str:
+    """
+    Calculate detailed compatibility scoring (0-100) between two people.
+    Returns overall score plus romantic, emotional, intellectual, physical, and spiritual subscores.
+    """
+    partner = _partner(
+        partner_year,
+        partner_month,
+        partner_day,
+        partner_hour,
+        partner_minute,
+        partner_lat,
+        partner_lng,
+        partner_tz,
+    )
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["western"],
+            mode="compatibility",
+            partner=partner,
+        )
+    )
+
+
+@mcp.tool()
+def get_navamsa(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Calculate the Vedic Navamsa (D9) divisional chart.
+    Reveals soul-level strengths, relationship potential, and vargottama status.
+    """
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["vedic"],
+            mode="navamsa",
+        )
+    )
+
+
+@mcp.tool()
+def get_panchang(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Calculate complete Vedic Panchang elements: Tithi, Nakshatra, Yoga, and Karana.
+    Essential for muhurta (auspicious timing) and daily Vedic guidance.
+    """
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["vedic"],
+            mode="panchang",
+        )
+    )
+
+
+@mcp.tool()
+def get_moon_phase(
+    year: int | None = None,
+    month: int | None = None,
+    day: int | None = None,
+    hour: int = 12,
+    minute: int = 0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Get the current moon phase (or for a specific date): name, illumination %, age,
+    and the next 4 upcoming lunar phase events (new moons, full moons, quarters).
+    """
+    if year and month and day:
+        params = _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            0,
+            0,
+            tz,
+            systems=["western"],
+            mode="moon_phase",
+        )
+    else:
+        now = clock.now()
+        params = _birth(
+            now.year,
+            now.month,
+            now.day,
+            now.hour,
+            now.minute,
+            0,
+            0,
+            "UTC",
+            systems=["western"],
+            mode="moon_phase",
+        )
+    return _chart(params)
+
+
+@mcp.tool()
+def get_numerology(year: int, month: int, day: int, full_name: str = "") -> str:
+    """
+    Calculate core numerology: Life Path number, Personal Year, and
+    (if name provided) Expression and Soul Urge numbers.
+    Master numbers 11/22/33 are preserved (not reduced).
+    """
+    params = _birth(
+        year, month, day, 12, 0, 0, 0, "UTC", time_known=False, systems=["western"], mode="numerology"
+    )
+    if full_name:
+        params["full_name"] = full_name
+    return _chart(params)
+
+
+@mcp.tool()
+def get_composite_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    partner_year: int | None = None,
+    partner_month: int | None = None,
+    partner_day: int | None = None,
+    partner_hour: int = 12,
+    partner_minute: int = 0,
+    partner_lat: float = 0.0,
+    partner_lng: float = 0.0,
+    partner_tz: str = "UTC",
+) -> str:
+    """
+    Calculate a midpoint composite chart — the relationship as a third entity.
+    Each planet is the midpoint of its positions in both charts.
+    """
+    partner = _partner(
+        partner_year,
+        partner_month,
+        partner_day,
+        partner_hour,
+        partner_minute,
+        partner_lat,
+        partner_lng,
+        partner_tz,
+    )
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["western"],
+            mode="composite",
+            partner=partner,
+        )
+    )
+
+
+@mcp.tool()
+def get_progressions(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    target_age: int = 30,
+) -> str:
+    """
+    Calculate secondary progressions (1 day = 1 year of life).
+    Reveals evolving identity, emotional needs, and life direction.
+    """
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["western"],
+            mode="progressions",
+            target_age=target_age,
+        )
+    )
+
+
+@mcp.tool()
+def get_planetary_return(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    planet: str = "Jupiter",
+    target_year: int | None = None,
+) -> str:
+    """
+    Calculate a planetary return chart for any planet (Mercury, Venus, Mars, Jupiter, Saturn, etc.).
+    The moment the planet returns to its natal position, beginning a new cycle.
+    """
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["western"],
+            mode="planetary_return",
+            planet=planet,
+            target_year=target_year or year + 1,
+        )
+    )
+
+
+@mcp.tool()
+def get_varga(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    varga: str = "D10",
+) -> str:
+    """
+    Calculate a Vedic divisional chart (Varga). D2=Hora (wealth), D3=Drekkana (siblings),
+    D7=Saptamsa (children), D9=Navamsa (marriage), D10=Dasamsa (career), D12=Dwadashamsa (parents).
+    Supports D2 through D60.
+    """
+    return _chart(
+        _birth(year, month, day, hour, minute, lat, lng, tz, systems=["vedic"], mode="varga", varga=varga)
+    )
+
+
+@mcp.tool()
+def get_planetary_hours(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Calculate Chaldean planetary hours for a given day and location.
+    Each hour is ruled by a planet in sequence — useful for electional timing.
+    """
+    return _chart(
+        _birth(year, month, day, hour, minute, lat, lng, tz, systems=["western"], mode="planetary_hours")
+    )
+
+
+@mcp.tool()
+def get_transit_aspects(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 12,
+    minute: int = 0,
+    lat: float = 0.0,
+    lng: float = 0.0,
+    tz: str = "UTC",
+    transit_date: str | None = None,
+) -> str:
+    """
+    Get detailed transit-to-natal aspects with impact ratings (high/moderate/low).
+    Shows which transiting planets are affecting which natal planets and how strongly.
+    Defaults to today's transits.
+    """
+    return _chart(
+        _birth(
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            lat,
+            lng,
+            tz,
+            systems=["western"],
+            mode="transit_natal_aspects",
+            transit_date=transit_date or "",
+        )
+    )
+
+
+def _tibetan(
+    mode: str,
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None,
+    minute: int,
+    tz: str,
+    gender: str | None,
+    year_basis: str,
+    **extra: Any,
+) -> dict[str, Any]:
+    params = _person(year, month, day, hour, minute, tz, gender)
+    params.update(systems=["tibetan"], mode=mode, tibetan_year_basis=year_basis, **extra)
+    return params
+
+
+def _person(
+    year: int, month: int, day: int, hour: int | None, minute: int, tz: str, gender: str | None
+) -> dict[str, Any]:
+    person = _birth(year, month, day, 12 if hour is None else hour, minute, 0.0, 0.0, tz)
+    person["time_known"] = hour is not None
+    if gender:
+        person["gender"] = gender
+    return person
+
+
+@mcp.tool()
+def get_tibetan_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+    year_basis: str = "month_11",
+) -> str:
+    """
+    Tibetan elemental astrology ('byung-rtsis) of a birth: astrological year, the elements of the
+    five forces (life force, body, power, luck, soul), animal sign, gender and birth mewa.
+    The year changes at Tibetan month 11 (year_basis="month_11", default) or at "losar";
+    if the two disagree, both results are returned. Leave hour out if the birth time is unknown.
+    """
+    return _chart(_tibetan("tibetan", year, month, day, hour, minute, tz, None, year_basis))
+
+
+@mcp.tool()
+def get_tibetan_year(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+    target_year: int | None = None,
+    gender: str | None = None,
+    year_basis: str = "month_11",
+) -> str:
+    """
+    Tibetan yearly reading: white/black stones for each of the five forces in target_year
+    (default: the current Tibetan year), animal sign relation, obstacle year, parkha by age.
+    The forces are read one by one; there is no total score.
+    """
+    extra = {} if target_year is None else {"target_year": target_year}
+    return _chart(_tibetan("tibetan_year", year, month, day, hour, minute, tz, gender, year_basis, **extra))
+
+
+@mcp.tool()
+def get_tibetan_compatibility(
+    year: int,
+    month: int,
+    day: int,
+    partner_year: int,
+    partner_month: int,
+    partner_day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+    gender: str | None = None,
+    partner_hour: int | None = None,
+    partner_minute: int = 0,
+    partner_tz: str = "UTC",
+    partner_gender: str | None = None,
+    year_basis: str = "month_11",
+) -> str:
+    """
+    Tibetan marriage comparison of two births: four forces in both directions, animal sign
+    relation and birth mewa pair (weakly sourced, marked as such). No total score or pass mark.
+    """
+    partner = _person(
+        partner_year, partner_month, partner_day, partner_hour, partner_minute, partner_tz, partner_gender
+    )
+    return _chart(
+        _tibetan(
+            "tibetan_compatibility",
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            tz,
+            gender,
+            year_basis,
+            partner=partner,
+        )
+    )
+
+
+def _ziwei(
+    mode: str, person: dict[str, Any], leap_month: str, late_zi: str, geng: str, ren: str, **extra: Any
+) -> str:
+    rules = {
+        "ziwei_leap_month": leap_month,
+        "ziwei_late_zi": late_zi,
+        "ziwei_geng": geng,
+        "ziwei_ren": ren,
+    }
+    return _chart({**person, "systems": ["ziwei"], "mode": mode, **rules, **extra})
+
+
+@mcp.tool()
+def get_ziwei_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int,
+    minute: int = 0,
+    tz: str = "UTC",
+    gender: str | None = None,
+    leap_month: str = "split",
+    late_zi: str = "next_day",
+    geng: str = "yin_tong",
+    ren: str = "zuo_fu",
+) -> str:
+    """
+    Zi Wei Dou Shu (Purple Star, jami dusu) birth chart: 12 palaces, life and body palace, bureau,
+    14 major and 14 auxiliary stars, the birth year's four transformations and ten-year periods.
+    Pass the Gregorian birth date and local clock time; the engine converts to the Korean lunar
+    calendar (1939-12-11 to 2050-12-13). The birth hour is required: never fill in noon for an unknown time.
+    Gender sets the direction of the ten-year periods; without it both directions are returned.
+    Rules on which schools differ: leap_month "split" or "next_month", late_zi "next_day" or "same_day",
+    geng "yin_tong" or "tong_yin", ren "zuo_fu" or "tian_fu". Always relay the warnings.
+    """
+    person = _person(year, month, day, hour, minute, tz, gender)
+    return _ziwei("ziwei", person, leap_month, late_zi, geng, ren)
+
+
+@mcp.tool()
+def get_ziwei_year(
+    year: int,
+    month: int,
+    day: int,
+    hour: int,
+    minute: int = 0,
+    tz: str = "UTC",
+    gender: str | None = None,
+    target_year: int | None = None,
+    leap_month: str = "split",
+    late_zi: str = "next_day",
+    geng: str = "yin_tong",
+    ren: str = "zuo_fu",
+) -> str:
+    """
+    Zi Wei Dou Shu yearly chart (liu nian, 유년) for a lunar year (target_year, default: the current one):
+    the palaces counted from the year's branch, the year's four transformations, yearly Lu Cun, Qing Yang
+    and Tuo Luo, and the ten-year period it falls in with its own transformations.
+    Read the birth chart (get_ziwei_chart) first. The birth hour is required. Gender decides which
+    ten-year period applies. The rule arguments are those of get_ziwei_chart.
+    """
+    person = _person(year, month, day, hour, minute, tz, gender)
+    extra = {} if target_year is None else {"target_year": target_year}
+    return _ziwei("ziwei_year", person, leap_month, late_zi, geng, ren, **extra)
+
+
+@mcp.tool()
+def get_ziwei_compatibility(
+    year: int,
+    month: int,
+    day: int,
+    partner_year: int,
+    partner_month: int,
+    partner_day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+    partner_hour: int | None = None,
+    partner_minute: int = 0,
+    partner_tz: str = "UTC",
+    leap_month: str = "split",
+    late_zi: str = "next_day",
+    geng: str = "yin_tong",
+    ren: str = "zuo_fu",
+) -> str:
+    """
+    Zi Wei Dou Shu comparison of two births: each partner's birth year placed in the other's chart
+    (Tai Sui overlay), with support and friction by palace, and star groups side by side. No score.
+    Leave an unknown hour out: one known birth time gives one direction, two give both directions
+    and the star groups. The rule arguments are those of get_ziwei_chart.
+    """
+    person = _person(year, month, day, hour, minute, tz, None)
+    partner = _person(
+        partner_year, partner_month, partner_day, partner_hour, partner_minute, partner_tz, None
+    )
+    return _ziwei("ziwei_compatibility", person, leap_month, late_zi, geng, ren, partner=partner)
+
+
+def _facing(facing: str | None, magnetic_declination: float | None) -> dict[str, Any]:
+    return {"facing": facing, "magnetic_declination": magnetic_declination}
+
+
+@mcp.tool()
+def get_eight_mansions(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+    gender: str | None = None,
+    facing: str | None = None,
+    magnetic_declination: float | None = None,
+) -> str:
+    """
+    Eight Mansions feng shui (bazhai, 팔택): life trigram (kua number, 본명궁) from the birth date and
+    gender, with four lucky and four unlucky directions. Without a gender both results are returned.
+    facing adds the house: the direction it faces, as magnetic compass degrees ("172.5") or one of the
+    24 mountains ("午"). For a bearing taken from a map, also pass magnetic_declination (east positive).
+    """
+    person = _person(year, month, day, hour, minute, tz, gender)
+    return _chart({**person, "mode": "bazhai", **_facing(facing, magnetic_declination)})
+
+
+@mcp.tool()
+def get_flying_star_chart(
+    year: int,
+    month: int,
+    day: int,
+    facing: str,
+    magnetic_declination: float | None = None,
+    target_year: int | None = None,
+    tz: str = "UTC",
+) -> str:
+    """
+    Flying star feng shui chart of a building (xuan kong, 현공비성): period, mountain and facing stars in
+    nine palaces, the main patterns and the yearly stars of target_year (default: this year).
+    year, month and day are the date the building was completed or moved into, NOT a birth date.
+    facing is the direction the building faces, as magnetic compass degrees ("172.5") or one of the 24
+    mountains ("午"); ask for it, never guess. For a bearing taken from a map, also pass
+    magnetic_declination (east positive). Always relay the warnings.
+    """
+    house = _person(year, month, day, None, 0, tz, None)
+    extra = {} if target_year is None else {"target_year": target_year}
+    return _chart({**house, "mode": "flying_stars", **_facing(facing, magnetic_declination), **extra})
+
+
+@mcp.tool()
+def get_purple_white_stars(
+    year: int | None = None,
+    month: int | None = None,
+    day: int | None = None,
+    hour: int | None = None,
+    minute: int = 0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Purple-white stars (紫白, 자백) by direction for the year and solar month of a date.
+    Without a date, the current moment is used.
+    """
+    if year is None or month is None or day is None:
+        now = clock.now()
+        return _chart(
+            {
+                **_person(now.year, now.month, now.day, now.hour, now.minute, "UTC", None),
+                "mode": "purple_white",
+            }
+        )
+    return _chart({**_person(year, month, day, hour, minute, tz, None), "mode": "purple_white"})
+
+
+@mcp.tool()
+def get_qimen_chart(
+    year: int,
+    month: int,
+    day: int,
+    hour: int,
+    minute: int = 0,
+    tz: str = "UTC",
+) -> str:
+    """
+    Qimen Dunjia (奇門遁甲, 기문둔갑) hour chart for a moment, usually when the question is asked:
+    chart number, chief star and gate, and for eight palaces the deity, star, gate, heaven and earth
+    stems, voids, horse and classical patterns. Pass the local date and time where the question is
+    asked, and its time zone; the time is required. Rules are fixed: rotating plate, 拆補 chart number,
+    day change at 23:00. Always relay the warnings.
+    """
+    return _chart({**_person(year, month, day, hour, minute, tz, None), "mode": "qimen"})
+
+
+def main() -> None:
+    """Console entry point: serve over the transport named by ``ASTRO_MCP_TRANSPORT``."""
+    transport = os.environ.get("ASTRO_MCP_TRANSPORT", "stdio").lower()
+    if transport in ("http", "streamable-http", "streamable_http"):
+        transport = "streamable-http"
+    if transport not in ("stdio", "sse", "streamable-http"):
+        print(
+            f"Unknown ASTRO_MCP_TRANSPORT={transport!r}, falling back to stdio",
+            file=sys.stderr,
+        )
+        transport = "stdio"
+    # stdout carries the stdio protocol, so logs go to stderr
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr)
+    logging.getLogger("astrology-mcp").info(
+        "Starting Astrology MCP server (transport=%s, host=%s, port=%s)",
+        transport,
+        HOST,
+        PORT,
+    )
+    mcp.run(transport=transport)  # type: ignore[arg-type]
+
+
+if __name__ == "__main__":
+    main()

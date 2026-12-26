@@ -1,0 +1,196 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "transit",
+  "natal_brief": {
+    "sun": "Gemini",
+    "moon": "Pisces",
+    "rising": "Libra"
+  },
+  "transits": {
+    "transit_date": "2026-11-25",
+    "current_positions": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "deg": 3.12,
+        "retrograde": false
+      },
+      "Mercury": {
+        "sign": "Scorpio",
+        "deg": 14.31,
+        "retrograde": false
+      },
+      "Venus": {
+        "sign": "Libra",
+        "deg": 25.28,
+        "retrograde": false
+      },
+      "Mars": {
+        "sign": "Leo",
+        "deg": 29.77,
+        "retrograde": false
+      },
+      "Jupiter": {
+        "sign": "Leo",
+        "deg": 26.52,
+        "retrograde": false
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "deg": 8.14,
+        "retrograde": true
+      },
+      "Uranus": {
+        "sign": "Gemini",
+        "deg": 3.71,
+        "retrograde": true
+      },
+      "Neptune": {
+        "sign": "Aries",
+        "deg": 1.69,
+        "retrograde": true
+      },
+      "Pluto": {
+        "sign": "Aquarius",
+        "deg": 4.84,
+        "retrograde": false
+      }
+    },
+    "aspects_to_natal": [
+      {
+        "transiting": "Saturn",
+        "to_natal": "Uranus",
+        "aspect": "square",
+        "orb": 0.01,
+        "transiting_sign": "Aries",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "North Node",
+        "to_natal": "Sun",
+        "aspect": "trine",
+        "orb": 0.39,
+        "transiting_sign": "Aquarius",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "Pluto",
+        "to_natal": "Mercury",
+        "aspect": "trine",
+        "orb": 1.33,
+        "transiting_sign": "Aquarius",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "North Node",
+        "aspect": "sextile",
+        "orb": 1.54,
+        "transiting_sign": "Aries",
+        "retrograde": true,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Mercury",
+        "aspect": "sextile",
+        "orb": 1.97,
+        "transiting_sign": "Aries",
+        "retrograde": true,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Sun",
+        "aspect": "sextile",
+        "orb": 2.13,
+        "transiting_sign": "Leo",
+        "retrograde": false,
+        "meaning": "opportunity, cooperation if acted on"
+      },
+      {
+        "transiting": "Uranus",
+        "to_natal": "Mercury",
+        "aspect": "conjunction",
+        "orb": 2.45,
+        "transiting_sign": "Gemini",
+        "retrograde": true,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Saturn",
+        "aspect": "quincunx",
+        "orb": 2.52,
+        "transiting_sign": "Leo",
+        "retrograde": false,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Mars",
+        "aspect": "conjunction",
+        "orb": 3.09,
+        "transiting_sign": "Aries",
+        "retrograde": true,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
+        "transiting": "Saturn",
+        "to_natal": "Neptune",
+        "aspect": "square",
+        "orb": 5.56,
+        "transiting_sign": "Aries",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      }
+    ],
+    "sade_sati": {
+      "active": true,
+      "phase": "setting",
+      "saturn_sign": "Aries",
+      "moon_sign": "Pisces"
+    }
+  },
+  "life_phase": {
+    "current_age": 36.4,
+    "active_milestones": [
+      "Nodal Return/Reversal (~age 37): a karmic re-orientation of direction and relationships.",
+      "Jupiter Return (~every 12 yrs): a cycle of growth, opportunity and expansion opens."
+    ]
+  }
+}

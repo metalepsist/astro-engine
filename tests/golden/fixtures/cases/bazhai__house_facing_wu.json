@@ -1,0 +1,206 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "bazhai",
+  "bazhai": {
+    "system": "Feng shui (\u98a8\u6c34): Eight Mansions (\u516b\u5b85, \ud314\ud0dd)",
+    "year_used": 1985,
+    "year_boundary": {
+      "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
+      "li_chun": "1985-02-04 08:15",
+      "days_from_li_chun": 271.94,
+      "uncertain": false
+    },
+    "life": [
+      {
+        "gender": "female",
+        "number": 9,
+        "direction": "S",
+        "trigram": "\u96e2",
+        "ko": "\ub9ac",
+        "group": "east",
+        "directions": [
+          {
+            "direction": "N",
+            "star": "Yan Nian",
+            "han": "\u5ef6\u5e74",
+            "ko": "\uc5f0\ub144",
+            "lucky": true
+          },
+          {
+            "direction": "NE",
+            "star": "Huo Hai",
+            "han": "\u798d\u5bb3",
+            "ko": "\ud654\ud574",
+            "lucky": false
+          },
+          {
+            "direction": "E",
+            "star": "Sheng Qi",
+            "han": "\u751f\u6c23",
+            "ko": "\uc0dd\uae30",
+            "lucky": true
+          },
+          {
+            "direction": "SE",
+            "star": "Tian Yi",
+            "han": "\u5929\u91ab",
+            "ko": "\ucc9c\uc758",
+            "lucky": true
+          },
+          {
+            "direction": "S",
+            "star": "Fu Wei",
+            "han": "\u4f0f\u4f4d",
+            "ko": "\ubcf5\uc704",
+            "lucky": true
+          },
+          {
+            "direction": "SW",
+            "star": "Liu Sha",
+            "han": "\u516d\u715e",
+            "ko": "\uc721\uc0b4",
+            "lucky": false
+          },
+          {
+            "direction": "W",
+            "star": "Wu Gui",
+            "han": "\u4e94\u9b3c",
+            "ko": "\uc624\uadc0",
+            "lucky": false
+          },
+          {
+            "direction": "NW",
+            "star": "Jue Ming",
+            "han": "\u7d55\u547d",
+            "ko": "\uc808\uba85",
+            "lucky": false
+          }
+        ]
+      }
+    ],
+    "other_year_basis": null,
+    "house": {
+      "facing": {
+        "name": "Wu",
+        "han": "\u5348",
+        "ko": "\uc624",
+        "degrees": [
+          172.5,
+          187.5
+        ],
+        "direction": "S"
+      },
+      "sitting": {
+        "name": "Zi",
+        "han": "\u5b50",
+        "ko": "\uc790",
+        "degrees": [
+          352.5,
+          7.5
+        ],
+        "direction": "N"
+      },
+      "compass_degrees": null,
+      "direction": "N",
+      "trigram": "\u574e",
+      "ko": "\uac10",
+      "group": "east",
+      "matches": {
+        "female": true
+      },
+      "directions": [
+        {
+          "direction": "N",
+          "star": "Fu Wei",
+          "han": "\u4f0f\u4f4d",
+          "ko": "\ubcf5\uc704",
+          "lucky": true
+        },
+        {
+          "direction": "NE",
+          "star": "Wu Gui",
+          "han": "\u4e94\u9b3c",
+          "ko": "\uc624\uadc0",
+          "lucky": false
+        },
+        {
+          "direction": "E",
+          "star": "Tian Yi",
+          "han": "\u5929\u91ab",
+          "ko": "\ucc9c\uc758",
+          "lucky": true
+        },
+        {
+          "direction": "SE",
+          "star": "Sheng Qi",
+          "han": "\u751f\u6c23",
+          "ko": "\uc0dd\uae30",
+          "lucky": true
+        },
+        {
+          "direction": "S",
+          "star": "Yan Nian",
+          "han": "\u5ef6\u5e74",
+          "ko": "\uc5f0\ub144",
+          "lucky": true
+        },
+        {
+          "direction": "SW",
+          "star": "Jue Ming",
+          "han": "\u7d55\u547d",
+          "ko": "\uc808\uba85",
+          "lucky": false
+        },
+        {
+          "direction": "W",
+          "star": "Huo Hai",
+          "han": "\u798d\u5bb3",
+          "ko": "\ud654\ud574",
+          "lucky": false
+        },
+        {
+          "direction": "NW",
+          "star": "Liu Sha",
+          "han": "\u516d\u715e",
+          "ko": "\uc721\uc0b4",
+          "lucky": false
+        }
+      ]
+    },
+    "warnings": [
+      "facing was given as a mountain, so closeness to its edges is not checked"
+    ]
+  }
+}

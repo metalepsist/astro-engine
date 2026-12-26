@@ -1,0 +1,262 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "ziwei_compatibility",
+  "ziwei_compatibility": {
+    "system": "Zi Wei Dou Shu (\u7d2b\u5fae\u6597\u6578), Korean lunar calendar",
+    "rules": {
+      "lunar_calendar": "Korean (KASI), 1939-12-11 to 2050-12-13",
+      "year_boundary": "lunar_new_year",
+      "leap_month": "split",
+      "late_zi": "next_day",
+      "geng": "yin_tong",
+      "ren": "zuo_fu",
+      "birth_time": "local clock time as given, no true solar time or daylight saving correction"
+    },
+    "people": {
+      "personA": {
+        "time_known": true,
+        "lunar_date_used": {
+          "year": 1990,
+          "month": 5,
+          "day": 23,
+          "leap_month": false
+        },
+        "year": {
+          "year": 1990,
+          "stem_branch": "\u5e9a\u5348"
+        },
+        "life_palace": "\u4ea5",
+        "warnings": [
+          {
+            "rule": "geng",
+            "message": "the four transformations of \u5e9a years differ between editions (applied here: yin_tong)"
+          },
+          {
+            "topic": "daylight_saving",
+            "message": "daylight saving time was in force; the clock time is used as given, and standard time may fall in another two-hour period"
+          }
+        ]
+      },
+      "personB": {
+        "time_known": false,
+        "lunar_date_used": {
+          "year": 1999,
+          "month": 11,
+          "day": 25,
+          "leap_month": false
+        },
+        "year": {
+          "year": 1999,
+          "stem_branch": "\u5df1\u536f"
+        },
+        "life_palace": null,
+        "warnings": []
+      }
+    },
+    "tai_sui": {
+      "personB_in_personA_chart": {
+        "partner_year": {
+          "year": 1999,
+          "stem_branch": "\u5df1\u536f"
+        },
+        "tai_sui_palace": {
+          "palace": "Career",
+          "branch": "\u536f",
+          "stars": [
+            "Tian Tong",
+            "Wen Chang",
+            "Tian Xi"
+          ],
+          "borrowed_stars": [],
+          "aspects": {
+            "life": "trine",
+            "spouse": "opposite"
+          },
+          "romance_star": "Tian Xi"
+        },
+        "placements": [
+          {
+            "item": "hua_lu",
+            "star": "Wu Qu",
+            "effect": "support",
+            "palace": "Friends",
+            "branch": "\u8fb0",
+            "aspects": {
+              "life": null,
+              "spouse": null,
+              "tai_sui": null
+            }
+          },
+          {
+            "item": "hua_quan",
+            "star": "Tan Lang",
+            "effect": "lead",
+            "palace": "Siblings",
+            "branch": "\u620c",
+            "aspects": {
+              "life": null,
+              "spouse": null,
+              "tai_sui": null
+            }
+          },
+          {
+            "item": "hua_ke",
+            "star": "Tian Liang",
+            "effect": "support",
+            "palace": "Fortune",
+            "branch": "\u4e11",
+            "aspects": {
+              "life": null,
+              "spouse": "trine",
+              "tai_sui": null
+            }
+          },
+          {
+            "item": "hua_ji",
+            "star": "Wen Qu",
+            "effect": "friction",
+            "palace": "Life",
+            "branch": "\u4ea5",
+            "aspects": {
+              "life": "same",
+              "spouse": null,
+              "tai_sui": "trine"
+            }
+          },
+          {
+            "item": "Lu Cun",
+            "star": "Lu Cun",
+            "effect": "support",
+            "palace": "Health",
+            "branch": "\u5348",
+            "aspects": {
+              "life": null,
+              "spouse": null,
+              "tai_sui": null
+            }
+          },
+          {
+            "item": "Qing Yang",
+            "star": "Qing Yang",
+            "effect": "friction",
+            "palace": "Wealth",
+            "branch": "\u672a",
+            "aspects": {
+              "life": "trine",
+              "spouse": null,
+              "tai_sui": "trine"
+            }
+          },
+          {
+            "item": "Tuo Luo",
+            "star": "Tuo Luo",
+            "effect": "friction",
+            "palace": "Travel",
+            "branch": "\u5df3",
+            "aspects": {
+              "life": "opposite",
+              "spouse": "trine",
+              "tai_sui": null
+            }
+          }
+        ],
+        "areas": [
+          {
+            "palace": "Life",
+            "support": [],
+            "lead": [],
+            "friction": [
+              "hua_ji"
+            ]
+          },
+          {
+            "palace": "Siblings",
+            "support": [],
+            "lead": [
+              "hua_quan"
+            ],
+            "friction": []
+          },
+          {
+            "palace": "Wealth",
+            "support": [],
+            "lead": [],
+            "friction": [
+              "Qing Yang"
+            ]
+          },
+          {
+            "palace": "Health",
+            "support": [
+              "Lu Cun"
+            ],
+            "lead": [],
+            "friction": []
+          },
+          {
+            "palace": "Travel",
+            "support": [],
+            "lead": [],
+            "friction": [
+              "Tuo Luo"
+            ]
+          },
+          {
+            "palace": "Friends",
+            "support": [
+              "hua_lu"
+            ],
+            "lead": [],
+            "friction": []
+          },
+          {
+            "palace": "Fortune",
+            "support": [
+              "hua_ke"
+            ],
+            "lead": [],
+            "friction": []
+          }
+        ]
+      },
+      "personA_in_personB_chart": null,
+      "source_confidence": "weak: the Tai Sui overlay (\u592a\u6b72\u5165\u5366) is a modern method credited to Zi Yun (\u7d2b\u96f2), known here only through practitioners' articles and blogs; read it last, after the two charts themselves"
+    },
+    "star_groups": null,
+    "missing": [
+      "birth time of personB: no chart of their own, so only one direction and no star comparison"
+    ]
+  }
+}

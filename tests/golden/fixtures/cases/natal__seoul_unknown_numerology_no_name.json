@@ -1,0 +1,1129 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "natal",
+  "charts": {
+    "western": {
+      "system": "Western Tropical (whole-sign houses)",
+      "big_three": {
+        "sun": "Capricorn",
+        "moon": "Scorpio",
+        "rising": "Capricorn"
+      },
+      "ascendant": {
+        "sign": "Capricorn",
+        "deg_in_sign": 9.999,
+        "abs_lon": 279.999
+      },
+      "midheaven": {
+        "sign": "Libra",
+        "deg_in_sign": 9.999,
+        "abs_lon": 189.999
+      },
+      "descendant": {
+        "sign": "Cancer",
+        "deg_in_sign": 10.0,
+        "abs_lon": 99.999
+      },
+      "imum_coeli": {
+        "sign": "Aries",
+        "deg_in_sign": 10.0,
+        "abs_lon": 9.999
+      },
+      "chart_ruler": "Saturn",
+      "planets": {
+        "Sun": {
+          "sign": "Capricorn",
+          "deg_in_sign": 9.999,
+          "abs_lon": 279.999,
+          "house": 1,
+          "retrograde": false,
+          "archetype": "identity, ego, vitality, the father, conscious will",
+          "dignity": ""
+        },
+        "Moon": {
+          "sign": "Scorpio",
+          "deg_in_sign": 8.831,
+          "abs_lon": 218.831,
+          "house": 11,
+          "retrograde": false,
+          "archetype": "emotion, instinct, the mother, subconscious, needs, habits",
+          "dignity": "fall"
+        },
+        "Mercury": {
+          "sign": "Capricorn",
+          "deg_in_sign": 1.324,
+          "abs_lon": 271.324,
+          "house": 1,
+          "retrograde": false,
+          "archetype": "mind, communication, intellect, learning, siblings",
+          "dignity": ""
+        },
+        "Venus": {
+          "sign": "Sagittarius",
+          "deg_in_sign": 1.126,
+          "abs_lon": 241.126,
+          "house": 12,
+          "retrograde": false,
+          "archetype": "love, beauty, values, art, money, what we attract",
+          "dignity": ""
+        },
+        "Mars": {
+          "sign": "Aquarius",
+          "deg_in_sign": 27.685,
+          "abs_lon": 327.685,
+          "house": 2,
+          "retrograde": false,
+          "archetype": "drive, desire, action, conflict, sex, the warrior",
+          "dignity": ""
+        },
+        "Jupiter": {
+          "sign": "Aries",
+          "deg_in_sign": 25.262,
+          "abs_lon": 25.262,
+          "house": 4,
+          "retrograde": false,
+          "archetype": "expansion, luck, philosophy, faith, abundance",
+          "dignity": ""
+        },
+        "Saturn": {
+          "sign": "Taurus",
+          "deg_in_sign": 10.373,
+          "abs_lon": 40.373,
+          "house": 5,
+          "retrograde": true,
+          "archetype": "discipline, karma, restriction, time, responsibility, fear",
+          "dignity": ""
+        },
+        "Uranus": {
+          "sign": "Aquarius",
+          "deg_in_sign": 14.797,
+          "abs_lon": 314.797,
+          "house": 2,
+          "retrograde": false,
+          "archetype": "rebellion, innovation, sudden change, awakening, freedom",
+          "dignity": ""
+        },
+        "Neptune": {
+          "sign": "Aquarius",
+          "deg_in_sign": 3.178,
+          "abs_lon": 303.178,
+          "house": 2,
+          "retrograde": false,
+          "archetype": "dreams, illusion, spirituality, compassion, dissolution",
+          "dignity": ""
+        },
+        "Pluto": {
+          "sign": "Sagittarius",
+          "deg_in_sign": 10.538,
+          "abs_lon": 250.538,
+          "house": 12,
+          "retrograde": false,
+          "archetype": "transformation, power, death/rebirth, shadow, obsession",
+          "dignity": ""
+        },
+        "North Node": {
+          "sign": "Leo",
+          "deg_in_sign": 5.063,
+          "abs_lon": 125.063,
+          "house": 8,
+          "retrograde": true,
+          "archetype": "soul's growth edge, karmic direction, the unfamiliar",
+          "dignity": ""
+        },
+        "South Node": {
+          "sign": "Aquarius",
+          "deg_in_sign": 5.063,
+          "abs_lon": 305.063,
+          "house": 2,
+          "retrograde": true,
+          "archetype": "karmic past, innate gifts, comfort zone to release",
+          "dignity": ""
+        },
+        "Chiron": {
+          "sign": "Sagittarius",
+          "deg_in_sign": 27.768,
+          "abs_lon": 267.768,
+          "house": 12,
+          "retrograde": false,
+          "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
+          "dignity": ""
+        }
+      },
+      "houses": {
+        "1": {
+          "sign": "Capricorn",
+          "ruler": "Saturn",
+          "meaning": "Self, body, identity, vitality, first impressions, how the world sees you"
+        },
+        "2": {
+          "sign": "Aquarius",
+          "ruler": "Saturn/Uranus",
+          "meaning": "Money, possessions, values, self-worth, material security, talents"
+        },
+        "3": {
+          "sign": "Pisces",
+          "ruler": "Jupiter/Neptune",
+          "meaning": "Communication, siblings, short trips, local life, early learning, the mind"
+        },
+        "4": {
+          "sign": "Aries",
+          "ruler": "Mars",
+          "meaning": "Home, roots, family, ancestry, the inner foundation, one parent"
+        },
+        "5": {
+          "sign": "Taurus",
+          "ruler": "Venus",
+          "meaning": "Creativity, romance, children, pleasure, play, self-expression"
+        },
+        "6": {
+          "sign": "Gemini",
+          "ruler": "Mercury",
+          "meaning": "Health, daily work, routine, service, habits, the body's maintenance"
+        },
+        "7": {
+          "sign": "Cancer",
+          "ruler": "Moon",
+          "meaning": "Partnership, marriage, open enemies, contracts, the significant other"
+        },
+        "8": {
+          "sign": "Leo",
+          "ruler": "Sun",
+          "meaning": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+        },
+        "9": {
+          "sign": "Virgo",
+          "ruler": "Mercury",
+          "meaning": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+        },
+        "10": {
+          "sign": "Libra",
+          "ruler": "Venus",
+          "meaning": "Career, public role, reputation, authority, legacy, one parent"
+        },
+        "11": {
+          "sign": "Scorpio",
+          "ruler": "Mars/Pluto",
+          "meaning": "Friends, groups, networks, hopes, causes, the collective, gains"
+        },
+        "12": {
+          "sign": "Sagittarius",
+          "ruler": "Jupiter",
+          "meaning": "The unconscious, solitude, spirituality, self-undoing, institutions, the hidden"
+        }
+      },
+      "aspects": [
+        {
+          "a": "Saturn",
+          "b": "Pluto",
+          "aspect": "quincunx",
+          "orb": 0.16,
+          "exact_sep": 149.84,
+          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+          "applying": null
+        },
+        {
+          "a": "Sun",
+          "b": "Saturn",
+          "aspect": "trine",
+          "orb": 0.37,
+          "exact_sep": 120.37,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Sun",
+          "b": "Moon",
+          "aspect": "sextile",
+          "orb": 1.17,
+          "exact_sep": 61.17,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Moon",
+          "b": "Saturn",
+          "aspect": "opposition",
+          "orb": 1.54,
+          "exact_sep": 178.46,
+          "meaning": "tension & awareness through the other; need for balance",
+          "applying": null
+        },
+        {
+          "a": "Neptune",
+          "b": "North Node",
+          "aspect": "opposition",
+          "orb": 1.89,
+          "exact_sep": 178.11,
+          "meaning": "tension & awareness through the other; need for balance",
+          "applying": null
+        },
+        {
+          "a": "Venus",
+          "b": "Neptune",
+          "aspect": "sextile",
+          "orb": 2.05,
+          "exact_sep": 62.05,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Mars",
+          "b": "Jupiter",
+          "aspect": "sextile",
+          "orb": 2.42,
+          "exact_sep": 57.58,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Venus",
+          "b": "Mars",
+          "aspect": "square",
+          "orb": 3.44,
+          "exact_sep": 86.56,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Mercury",
+          "b": "Mars",
+          "aspect": "sextile",
+          "orb": 3.64,
+          "exact_sep": 56.36,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Moon",
+          "b": "North Node",
+          "aspect": "square",
+          "orb": 3.77,
+          "exact_sep": 93.77,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Venus",
+          "b": "North Node",
+          "aspect": "trine",
+          "orb": 3.94,
+          "exact_sep": 116.06,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Uranus",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 4.26,
+          "exact_sep": 64.26,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Saturn",
+          "b": "Uranus",
+          "aspect": "square",
+          "orb": 4.42,
+          "exact_sep": 85.58,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Saturn",
+          "b": "North Node",
+          "aspect": "square",
+          "orb": 5.31,
+          "exact_sep": 84.69,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Pluto",
+          "b": "North Node",
+          "aspect": "trine",
+          "orb": 5.47,
+          "exact_sep": 125.47,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Moon",
+          "b": "Neptune",
+          "aspect": "square",
+          "orb": 5.65,
+          "exact_sep": 84.35,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Moon",
+          "b": "Uranus",
+          "aspect": "square",
+          "orb": 5.97,
+          "exact_sep": 95.97,
+          "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Mercury",
+          "b": "Jupiter",
+          "aspect": "trine",
+          "orb": 6.06,
+          "exact_sep": 113.94,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        }
+      ],
+      "element_balance": {
+        "Fire": 3,
+        "Earth": 4,
+        "Air": 3,
+        "Water": 1
+      },
+      "modality_balance": {
+        "Cardinal": 4,
+        "Fixed": 5,
+        "Mutable": 2
+      },
+      "dominant_element": "Earth",
+      "lacking_element": "Water"
+    },
+    "vedic": {
+      "tithi": "Krishna Paksha, Tithi 10",
+      "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
+      "ayanamsha_deg": 23.853,
+      "lagna": {
+        "sign": "Sagittarius",
+        "deg_in_sign": 16.146,
+        "lord": "Jupiter"
+      },
+      "janma_rashi": {
+        "sign": "Libra"
+      },
+      "janma_nakshatra": {
+        "name": "Swati",
+        "lord": "Rahu",
+        "deity": "Vayu",
+        "pada": 3,
+        "quality": "independence, flexibility, trade, self-made movement"
+      },
+      "atmakaraka": {
+        "planet": "Saturn",
+        "deg": 16.52,
+        "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
+      },
+      "sade_sati": {
+        "active": false,
+        "phase": null,
+        "note": "Saturn's 7.5-yr transit over natal Moon \u00b11 sign; challenging but transformative"
+      },
+      "planets": {
+        "Sun": {
+          "sign": "Sagittarius",
+          "deg_in_sign": 16.146,
+          "abs_lon": 256.146,
+          "house": 1,
+          "retrograde": false,
+          "rashi_lord": "Jupiter",
+          "nakshatra": "Purva Ashadha",
+          "nakshatra_lord": "Venus",
+          "pada": 1,
+          "karaka": "Atma (soul), father, authority, vitality, government"
+        },
+        "Moon": {
+          "sign": "Libra",
+          "deg_in_sign": 14.978,
+          "abs_lon": 194.978,
+          "house": 11,
+          "retrograde": false,
+          "rashi_lord": "Venus",
+          "nakshatra": "Swati",
+          "nakshatra_lord": "Rahu",
+          "pada": 3,
+          "karaka": "mind, mother, emotions, the public, nourishment"
+        },
+        "Mercury": {
+          "sign": "Sagittarius",
+          "deg_in_sign": 7.471,
+          "abs_lon": 247.471,
+          "house": 1,
+          "retrograde": false,
+          "rashi_lord": "Jupiter",
+          "nakshatra": "Mula",
+          "nakshatra_lord": "Ketu",
+          "pada": 3,
+          "karaka": "speech, intellect, business, education"
+        },
+        "Venus": {
+          "sign": "Scorpio",
+          "deg_in_sign": 7.273,
+          "abs_lon": 217.273,
+          "house": 12,
+          "retrograde": false,
+          "rashi_lord": "Mars",
+          "nakshatra": "Anuradha",
+          "nakshatra_lord": "Saturn",
+          "pada": 2,
+          "karaka": "spouse, love, luxury, art, vehicles, pleasure"
+        },
+        "Mars": {
+          "sign": "Aquarius",
+          "deg_in_sign": 3.832,
+          "abs_lon": 303.832,
+          "house": 3,
+          "retrograde": false,
+          "rashi_lord": "Saturn",
+          "nakshatra": "Dhanishtha",
+          "nakshatra_lord": "Mars",
+          "pada": 4,
+          "karaka": "energy, siblings, courage, land, conflict"
+        },
+        "Jupiter": {
+          "sign": "Aries",
+          "deg_in_sign": 1.409,
+          "abs_lon": 1.409,
+          "house": 5,
+          "retrograde": false,
+          "rashi_lord": "Mars",
+          "nakshatra": "Ashwini",
+          "nakshatra_lord": "Ketu",
+          "pada": 1,
+          "karaka": "wisdom, children, wealth, dharma, the guru"
+        },
+        "Saturn": {
+          "sign": "Aries",
+          "deg_in_sign": 16.52,
+          "abs_lon": 16.52,
+          "house": 5,
+          "retrograde": true,
+          "rashi_lord": "Mars",
+          "nakshatra": "Bharani",
+          "nakshatra_lord": "Venus",
+          "pada": 1,
+          "karaka": "longevity, discipline, suffering, service, karma",
+          "dignity": "debilitated"
+        },
+        "Rahu": {
+          "sign": "Cancer",
+          "deg_in_sign": 11.21,
+          "abs_lon": 101.21,
+          "house": 8,
+          "retrograde": true,
+          "rashi_lord": "Moon",
+          "nakshatra": "Pushya",
+          "nakshatra_lord": "Saturn",
+          "pada": 3,
+          "karaka": "obsession, foreign things, illusion, sudden gain, ambition"
+        },
+        "Ketu": {
+          "sign": "Capricorn",
+          "deg_in_sign": 11.21,
+          "abs_lon": 281.21,
+          "house": 2,
+          "retrograde": true,
+          "rashi_lord": "Saturn",
+          "nakshatra": "Shravana",
+          "nakshatra_lord": "Moon",
+          "pada": 1,
+          "karaka": "liberation, spirituality, loss, past-life skill, moksha"
+        }
+      },
+      "vimshottari_dasha": {
+        "birth_dasha_lord": "Rahu",
+        "current_mahadasha": {
+          "lord": "Saturn",
+          "start": "2022-10-12",
+          "end": "2041-10-12",
+          "years": 19,
+          "is_current": true
+        },
+        "current_antardasha": {
+          "lord": "Mercury",
+          "start": "2025-10-14",
+          "end": "2028-06-23",
+          "is_current": true
+        },
+        "maha_timeline": [
+          {
+            "lord": "Rahu",
+            "start": "1988-10-12",
+            "end": "2006-10-12",
+            "years": 18,
+            "is_current": false
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2006-10-12",
+            "end": "2022-10-12",
+            "years": 16,
+            "is_current": false
+          },
+          {
+            "lord": "Saturn",
+            "start": "2022-10-12",
+            "end": "2041-10-12",
+            "years": 19,
+            "is_current": true
+          },
+          {
+            "lord": "Mercury",
+            "start": "2041-10-12",
+            "end": "2058-10-12",
+            "years": 17,
+            "is_current": false
+          },
+          {
+            "lord": "Ketu",
+            "start": "2058-10-12",
+            "end": "2065-10-12",
+            "years": 7,
+            "is_current": false
+          },
+          {
+            "lord": "Venus",
+            "start": "2065-10-12",
+            "end": "2085-10-12",
+            "years": 20,
+            "is_current": false
+          },
+          {
+            "lord": "Sun",
+            "start": "2085-10-12",
+            "end": "2091-10-12",
+            "years": 6,
+            "is_current": false
+          },
+          {
+            "lord": "Moon",
+            "start": "2091-10-12",
+            "end": "2101-10-13",
+            "years": 10,
+            "is_current": false
+          },
+          {
+            "lord": "Mars",
+            "start": "2101-10-13",
+            "end": "2108-10-13",
+            "years": 7,
+            "is_current": false
+          },
+          {
+            "lord": "Rahu",
+            "start": "2108-10-13",
+            "end": "2126-10-13",
+            "years": 18,
+            "is_current": false
+          }
+        ],
+        "antardasha_in_current_maha": [
+          {
+            "lord": "Saturn",
+            "start": "2022-10-12",
+            "end": "2025-10-14",
+            "is_current": false
+          },
+          {
+            "lord": "Mercury",
+            "start": "2025-10-14",
+            "end": "2028-06-23",
+            "is_current": true
+          },
+          {
+            "lord": "Ketu",
+            "start": "2028-06-23",
+            "end": "2029-08-02",
+            "is_current": false
+          },
+          {
+            "lord": "Venus",
+            "start": "2029-08-02",
+            "end": "2032-10-02",
+            "is_current": false
+          },
+          {
+            "lord": "Sun",
+            "start": "2032-10-02",
+            "end": "2033-09-14",
+            "is_current": false
+          },
+          {
+            "lord": "Moon",
+            "start": "2033-09-14",
+            "end": "2035-04-15",
+            "is_current": false
+          },
+          {
+            "lord": "Mars",
+            "start": "2035-04-15",
+            "end": "2036-05-24",
+            "is_current": false
+          },
+          {
+            "lord": "Rahu",
+            "start": "2036-05-24",
+            "end": "2039-03-31",
+            "is_current": false
+          },
+          {
+            "lord": "Jupiter",
+            "start": "2039-03-31",
+            "end": "2041-10-11",
+            "is_current": false
+          }
+        ]
+      },
+      "yogas": [
+        {
+          "name": "Budha-Aditya Yoga",
+          "rule": "Sun and Mercury conjoined in the same sign",
+          "effect": "sharp intellect, communication skill, administrative talent (weakened if Mercury combust)"
+        }
+      ],
+      "house_meanings": {
+        "1": "Tanu \u2014 self, body, personality, life-direction",
+        "2": "Dhana \u2014 wealth, family, speech, food, early life",
+        "3": "Sahaja \u2014 courage, siblings, effort, skills, communication",
+        "4": "Sukha \u2014 mother, home, happiness, vehicles, heart, schooling",
+        "5": "Putra \u2014 children, intelligence, romance, past-life merit (purva punya)",
+        "6": "Ari \u2014 enemies, debt, disease, service, daily work, obstacles overcome",
+        "7": "Yuvati \u2014 spouse, partnership, business, the public, travel",
+        "8": "Ayur \u2014 longevity, transformation, the hidden, inheritance, sudden events",
+        "9": "Bhagya \u2014 fortune, dharma, father, guru, higher learning, pilgrimage",
+        "10": "Karma \u2014 career, status, reputation, action in the world",
+        "11": "Labha \u2014 gains, income, networks, elder siblings, fulfilment of desire",
+        "12": "Vyaya \u2014 loss, expense, foreign lands, solitude, liberation, the bed"
+      }
+    },
+    "bazi": {
+      "system": "Chinese BaZi \u2014 Four Pillars of Destiny (solar-term corrected)",
+      "solar_year_used": 1999,
+      "four_pillars": {
+        "year": {
+          "stem": {
+            "han": "\u5df1",
+            "pinyin": "J\u01d0",
+            "element": "Earth",
+            "polarity": "Yin",
+            "nature": "the field/soil \u2014 nurturing, receptive, productive"
+          },
+          "branch": {
+            "han": "\u536f",
+            "pinyin": "M\u01ceo",
+            "animal": "Rabbit",
+            "element": "Wood",
+            "hidden_stems": [
+              "Y\u01d0"
+            ],
+            "hours": "05:00\u201306:59"
+          }
+        },
+        "month": {
+          "stem": {
+            "han": "\u4e19",
+            "pinyin": "B\u01d0ng",
+            "element": "Fire",
+            "polarity": "Yang",
+            "nature": "the sun \u2014 radiant, generous, expressive, warm"
+          },
+          "branch": {
+            "han": "\u5b50",
+            "pinyin": "Z\u01d0",
+            "animal": "Rat",
+            "element": "Water",
+            "hidden_stems": [
+              "Gu\u01d0"
+            ],
+            "hours": "23:00\u201300:59"
+          }
+        },
+        "day": {
+          "stem": {
+            "han": "\u620a",
+            "pinyin": "W\u00f9",
+            "element": "Earth",
+            "polarity": "Yang",
+            "nature": "the mountain \u2014 solid, dependable, steadfast"
+          },
+          "branch": {
+            "han": "\u5348",
+            "pinyin": "W\u01d4",
+            "animal": "Horse",
+            "element": "Fire",
+            "hidden_stems": [
+              "D\u012bng",
+              "J\u01d0"
+            ],
+            "hours": "11:00\u201312:59"
+          }
+        },
+        "hour": {
+          "stem": {
+            "han": "\u620a",
+            "pinyin": "W\u00f9",
+            "element": "Earth",
+            "polarity": "Yang",
+            "nature": "the mountain \u2014 solid, dependable, steadfast"
+          },
+          "branch": {
+            "han": "\u5348",
+            "pinyin": "W\u01d4",
+            "animal": "Horse",
+            "element": "Fire",
+            "hidden_stems": [
+              "D\u012bng",
+              "J\u01d0"
+            ],
+            "hours": "11:00\u201312:59"
+          }
+        }
+      },
+      "late_zi": {
+        "rule": "same_day",
+        "applies": false,
+        "other_day_pillar": null
+      },
+      "day_master": {
+        "han": "\u620a",
+        "pinyin": "W\u00f9",
+        "element": "Earth",
+        "polarity": "Yang",
+        "nature": "the mountain \u2014 solid, dependable, steadfast",
+        "strength": "Strong",
+        "strength_ratio": 0.73
+      },
+      "element_balance": {
+        "Wood": 1.5,
+        "Fire": 4.0,
+        "Earth": 4.0,
+        "Metal": 0.0,
+        "Water": 1.5
+      },
+      "dominant_element": "Fire",
+      "weakest_element": "Metal",
+      "favourable_elements": [
+        "Metal",
+        "Water",
+        "Wood"
+      ],
+      "unfavourable_elements": [
+        "Fire",
+        "Earth"
+      ],
+      "useful_god_note": "Day Master is strong \u2014 it benefits from Output, Wealth and Officer elements that channel and balance it.",
+      "element_advice": {
+        "Metal": "Strengthen with structure, precision, white/metal, the west, decluttering; weaken by softening rigidity.",
+        "Water": "Strengthen with stillness, study, black/blue, the north, flow, intuition; weaken by avoiding withdrawal.",
+        "Wood": "Strengthen with growth, learning, nature, green foods, the east, planning; weaken by pruning over-extension."
+      },
+      "ten_gods": {
+        "year": "Rob Wealth (\u52ab\u8ca1)",
+        "month": "Indirect Resource (\u504f\u5370)",
+        "hour": "Friend (\u6bd4\u80a9)"
+      },
+      "luck_start": {
+        "solar_term": {
+          "name": "Xiao Han",
+          "han": "\u5c0f\u5bd2",
+          "ko": "\uc18c\ud55c"
+        },
+        "days_to_term": 4.92,
+        "start_age": {
+          "years": 1,
+          "months": 7,
+          "days": 20
+        },
+        "start_age_rounded": 2,
+        "start_date": "2001-08-21",
+        "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
+        "note": "birth time unknown: counted from noon, so the start can be up to two months off",
+        "direction_assumed": true
+      },
+      "luck_pillars": [
+        {
+          "age": "1\u201310",
+          "approx_years": "2001\u20132010",
+          "start_date": "2001-08-21",
+          "stem": "D\u012bng",
+          "stem_element": "Fire",
+          "branch": "Ox",
+          "branch_element": "Earth",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "11\u201320",
+          "approx_years": "2011\u20132020",
+          "start_date": "2011-08-21",
+          "stem": "W\u00f9",
+          "stem_element": "Earth",
+          "branch": "Tiger",
+          "branch_element": "Wood",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "21\u201330",
+          "approx_years": "2021\u20132030",
+          "start_date": "2021-08-21",
+          "stem": "J\u01d0",
+          "stem_element": "Earth",
+          "branch": "Rabbit",
+          "branch_element": "Wood",
+          "direction": "forward",
+          "is_current": true
+        },
+        {
+          "age": "31\u201340",
+          "approx_years": "2031\u20132040",
+          "start_date": "2031-08-21",
+          "stem": "G\u0113ng",
+          "stem_element": "Metal",
+          "branch": "Dragon",
+          "branch_element": "Earth",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "41\u201350",
+          "approx_years": "2041\u20132050",
+          "start_date": "2041-08-21",
+          "stem": "X\u012bn",
+          "stem_element": "Metal",
+          "branch": "Snake",
+          "branch_element": "Fire",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "51\u201360",
+          "approx_years": "2051\u20132060",
+          "start_date": "2051-08-21",
+          "stem": "R\u00e9n",
+          "stem_element": "Water",
+          "branch": "Horse",
+          "branch_element": "Fire",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "61\u201370",
+          "approx_years": "2061\u20132070",
+          "start_date": "2061-08-21",
+          "stem": "Gu\u01d0",
+          "stem_element": "Water",
+          "branch": "Goat",
+          "branch_element": "Earth",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "71\u201380",
+          "approx_years": "2071\u20132080",
+          "start_date": "2071-08-21",
+          "stem": "Ji\u01ce",
+          "stem_element": "Wood",
+          "branch": "Monkey",
+          "branch_element": "Metal",
+          "direction": "forward",
+          "is_current": false
+        }
+      ],
+      "year_animal": "Rabbit",
+      "zodiac_compatibility": {
+        "best": [
+          "Goat",
+          "Pig",
+          "Dog"
+        ],
+        "clash": "Rooster",
+        "harm": "Dragon"
+      },
+      "current_year": {
+        "year": 2026,
+        "animal": "Horse",
+        "tai_sui": "No direct Tai Sui conflict between Rabbit and the Horse year \u2014 a relatively neutral-to-supportive year."
+      }
+    }
+  },
+  "life_phase": {
+    "current_age": 26.9,
+    "active_milestones": [
+      "Saturn Return (~age 29): a structural reckoning \u2014 career, commitment, adulthood; life asks what is built to last."
+    ]
+  },
+  "panchang": {
+    "tithi": {
+      "num": 10,
+      "name": "Dashami",
+      "paksha": "Krishna",
+      "note": "Krishna Paksha, Tithi 10 (Dashami)"
+    },
+    "nakshatra": {
+      "name": "Swati",
+      "lord": "Rahu",
+      "pada": 3
+    },
+    "yoga": {
+      "name": "Sukarma",
+      "nature": "auspicious \u2014 good actions, charity, virtuous deeds",
+      "note": "Sun-Moon combined longitude determines the Yoga"
+    },
+    "karana": {
+      "name": "Vishti",
+      "nature": "inauspicious (Bhadra) \u2014 avoid all auspicious activities",
+      "note": "Half-tithi Karana: Vishti"
+    }
+  },
+  "navamsa": {
+    "system": "Navamsa (D9) \u2014 Vedic Divisional Chart",
+    "note": "The Navamsa is the 'soul chart' \u2014 it reveals the inner strength of each planet and the dharmic path. Vargottama planets (same sign in D1 and D9) are powerfully strengthened.",
+    "navamsa_lagna": {
+      "sign": null,
+      "available": false,
+      "note": "birth time unknown \u2014 the navamsa lagna changes every ~13 minutes and cannot be determined"
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Leo",
+        "deg_in_sign": 25.32,
+        "abs_lon": 145.316,
+        "rashi_lord": "Sun",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Moon": {
+        "sign": "Aquarius",
+        "deg_in_sign": 14.8,
+        "abs_lon": 314.803,
+        "rashi_lord": "Saturn",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Mercury": {
+        "sign": "Gemini",
+        "deg_in_sign": 7.24,
+        "abs_lon": 67.237,
+        "rashi_lord": "Mercury",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Venus": {
+        "sign": "Virgo",
+        "deg_in_sign": 5.46,
+        "abs_lon": 155.457,
+        "rashi_lord": "Mercury",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Mars": {
+        "sign": "Scorpio",
+        "deg_in_sign": 4.49,
+        "abs_lon": 214.492,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Jupiter": {
+        "sign": "Aries",
+        "deg_in_sign": 12.68,
+        "abs_lon": 12.677,
+        "rashi_lord": "Mars",
+        "vargottama": true,
+        "vargottama_note": "Jupiter is vargottama (same sign in D1 and D9) \u2014 its strength is amplified."
+      },
+      "Saturn": {
+        "sign": "Leo",
+        "deg_in_sign": 28.68,
+        "abs_lon": 148.681,
+        "rashi_lord": "Sun",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Rahu": {
+        "sign": "Libra",
+        "deg_in_sign": 10.89,
+        "abs_lon": 190.892,
+        "rashi_lord": "Venus",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Ketu": {
+        "sign": "Aries",
+        "deg_in_sign": 10.89,
+        "abs_lon": 10.892,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      }
+    },
+    "vargottama_count": 1
+  },
+  "mangal_dosha": {
+    "has_mangal_dosha": false,
+    "mars_house": 3,
+    "mars_sign": "Aquarius",
+    "severity": "none",
+    "cancellations": [],
+    "note": "No Mangal Dosha detected."
+  },
+  "kaalsarpa_dosha": {
+    "has_kaalsarpa": false,
+    "partial_kaalsarpa": false,
+    "rahu_sign": "Cancer",
+    "direction": "rightward (Anulikta)",
+    "severity": "none",
+    "note": "No Kaalsarpa Dosha detected."
+  },
+  "numerology": {
+    "life_path": {
+      "number": 4,
+      "meaning": "Foundation",
+      "nature": "practical, disciplined, organized, reliable",
+      "challenge": "avoid rigidity, overwork, stubbornness, excessive routine",
+      "vocations": "engineer, architect, accountant, project manager, builder"
+    },
+    "personal_year": {
+      "number": 4,
+      "note": "Personal Year 4 themes: Foundation"
+    },
+    "birth_date_numbers": {
+      "day": 1,
+      "month": 1,
+      "year": 2
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2024-02-04 10:00",
+    "julian_day": 2460344.91667,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2024,
+    "month": 2,
+    "day": 4,
+    "hour": 18,
+    "minute": 0,
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "tz": "Asia/Shanghai",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Shanghai",
+    "utc_offset_applied": 8.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Aquarius",
+      "moon": "Sagittarius",
+      "ascendant": "Leo"
+    }
+  },
+  "mode": "qimen",
+  "qimen": {
+    "system": "Qimen Dunjia (\u5947\u9580\u9041\u7532, \uae30\ubb38\ub454\uac11), hour chart",
+    "rules": {
+      "chart": "hour chart (\u6642\u5bb6), rotating plate (\u8f49\u76e4)",
+      "chart_number": "\u62c6\u88dc: the solar term in force at the moment, and the third (\u5143) of the day's \u7b26\u982d",
+      "day_change": "23:00",
+      "centre": "palace 5 and Tian Qin are read with palace 2 and Tian Rui, in all charts",
+      "time": "local clock time as given, no true solar time or daylight saving correction"
+    },
+    "moment": "2024-02-04 18:00",
+    "pillars": {
+      "year": "\u7532\u8fb0",
+      "month": "\u4e19\u5bc5",
+      "day": "\u620a\u620c",
+      "hour": "\u8f9b\u9149"
+    },
+    "solar_term": {
+      "name": "Li Chun",
+      "han": "\u7acb\u6625",
+      "ko": "\uc785\ucd98",
+      "begins": "2024-02-04 16:22",
+      "next_begins": "2024-02-19 12:13"
+    },
+    "chart_number": {
+      "polarity": "yang",
+      "han": "\u967d\u9041",
+      "number": 8,
+      "third": {
+        "name": "upper",
+        "han": "\u4e0a\u5143",
+        "ko": "\uc0c1\uc6d0"
+      },
+      "opened_by": "\u7532\u5348"
+    },
+    "leader": {
+      "hour": "\u7532\u5bc5",
+      "hidden_under": "\u7678"
+    },
+    "chief_star": {
+      "name": "Tian Fu",
+      "han": "\u5929\u8f14",
+      "ko": "\ucc9c\ubcf4",
+      "palace": 2
+    },
+    "chief_gate": {
+      "name": "Block",
+      "han": "\u675c\u9580",
+      "ko": "\ub450\ubb38",
+      "palace": 2
+    },
+    "void_branches": [
+      "\u5b50",
+      "\u4e11"
+    ],
+    "horse_branch": "\u4ea5",
+    "palaces": [
+      {
+        "palace": 1,
+        "direction": "N",
+        "trigram": "\u574e",
+        "ko": "\uac10",
+        "deity": {
+          "name": "Six Harmony",
+          "han": "\u516d\u5408",
+          "ko": "\uc721\ud569"
+        },
+        "stars": [
+          {
+            "name": "Tian Zhu",
+            "han": "\u5929\u67f1",
+            "ko": "\ucc9c\uc8fc",
+            "tone": "mildly unfavourable"
+          }
+        ],
+        "gate": {
+          "name": "Fright",
+          "han": "\u9a5a\u9580",
+          "ko": "\uacbd\ubb38(\u9a5a\u9580)",
+          "tone": "unfavourable"
+        },
+        "heaven_stems": [
+          "\u4e59"
+        ],
+        "earth_stems": [
+          "\u5e9a"
+        ],
+        "void": true,
+        "horse": false,
+        "patterns": []
+      },
+      {
+        "palace": 8,
+        "direction": "NE",
+        "trigram": "\u826e",
+        "ko": "\uac04",
+        "deity": {
+          "name": "White Tiger",
+          "han": "\u767d\u864e",
+          "ko": "\ubc31\ud638"
+        },
+        "stars": [
+          {
+            "name": "Tian Xin",
+            "han": "\u5929\u5fc3",
+            "ko": "\ucc9c\uc2ec",
+            "tone": "very favourable"
+          }
+        ],
+        "gate": {
+          "name": "Open",
+          "han": "\u958b\u9580",
+          "ko": "\uac1c\ubb38",
+          "tone": "favourable"
+        },
+        "heaven_stems": [
+          "\u4e19"
+        ],
+        "earth_stems": [
+          "\u620a"
+        ],
+        "void": true,
+        "horse": false,
+        "patterns": [
+          {
+            "pattern": "bird_falls_in_nest",
+            "han": "\u98db\u9ce5\u8dcc\u7a74",
+            "ko": "\ube44\uc870\uc9c8\ud608",
+            "stems": "\u4e19\u620a",
+            "favourable": true
+          },
+          {
+            "pattern": "wonder_with_gate",
+            "han": "\u5947\u9580\u76f8\u5408",
+            "ko": "\uae30\ubb38\uc0c1\ud569",
+            "stems": "\u4e19",
+            "favourable": true
+          }
+        ]
+      },
+      {
+        "palace": 3,
+        "direction": "E",
+        "trigram": "\u9707",
+        "ko": "\uc9c4",
+        "deity": {
+          "name": "Dark Warrior",
+          "han": "\u7384\u6b66",
+          "ko": "\ud604\ubb34"
+        },
+        "stars": [
+          {
+            "name": "Tian Peng",
+            "han": "\u5929\u84ec",
+            "ko": "\ucc9c\ubd09",
+            "tone": "very unfavourable"
+          }
+        ],
+        "gate": {
+          "name": "Rest",
+          "han": "\u4f11\u9580",
+          "ko": "\ud734\ubb38",
+          "tone": "favourable"
+        },
+        "heaven_stems": [
+          "\u5e9a"
+        ],
+        "earth_stems": [
+          "\u58ec"
+        ],
+        "void": false,
+        "horse": false,
+        "patterns": [
+          {
+            "pattern": "upper_block",
+            "han": "\u4e0a\u683c",
+            "ko": "\uc0c1\uaca9",
+            "stems": "\u5e9a\u58ec",
+            "favourable": false
+          }
+        ]
+      },
+      {
+        "palace": 4,
+        "direction": "SE",
+        "trigram": "\u5dfd",
+        "ko": "\uc190",
+        "deity": {
+          "name": "Nine Earth",
+          "han": "\u4e5d\u5730",
+          "ko": "\uad6c\uc9c0"
+        },
+        "stars": [
+          {
+            "name": "Tian Ren",
+            "han": "\u5929\u4efb",
+            "ko": "\ucc9c\uc784",
+            "tone": "mildly favourable"
+          }
+        ],
+        "gate": {
+          "name": "Life",
+          "han": "\u751f\u9580",
+          "ko": "\uc0dd\ubb38",
+          "tone": "favourable"
+        },
+        "heaven_stems": [
+          "\u620a"
+        ],
+        "earth_stems": [
+          "\u7678"
+        ],
+        "void": false,
+        "horse": false,
+        "patterns": []
+      },
+      {
+        "palace": 9,
+        "direction": "S",
+        "trigram": "\u96e2",
+        "ko": "\ub9ac",
+        "deity": {
+          "name": "Nine Heaven",
+          "han": "\u4e5d\u5929",
+          "ko": "\uad6c\ucc9c"
+        },
+        "stars": [
+          {
+            "name": "Tian Chong",
+            "han": "\u5929\u6c96",
+            "ko": "\ucc9c\ucda9",
+            "tone": "mildly favourable"
+          }
+        ],
+        "gate": {
+          "name": "Harm",
+          "han": "\u50b7\u9580",
+          "ko": "\uc0c1\ubb38",
+          "tone": "unfavourable"
+        },
+        "heaven_stems": [
+          "\u58ec"
+        ],
+        "earth_stems": [
+          "\u5df1"
+        ],
+        "void": false,
+        "horse": false,
+        "patterns": []
+      },
+      {
+        "palace": 2,
+        "direction": "SW",
+        "trigram": "\u5764",
+        "ko": "\uace4",
+        "deity": {
+          "name": "Chief",
+          "han": "\u503c\u7b26",
+          "ko": "\uc9c1\ubd80"
+        },
+        "stars": [
+          {
+            "name": "Tian Fu",
+            "han": "\u5929\u8f14",
+            "ko": "\ucc9c\ubcf4",
+            "tone": "very favourable"
+          }
+        ],
+        "gate": {
+          "name": "Block",
+          "han": "\u675c\u9580",
+          "ko": "\ub450\ubb38",
+          "tone": "mixed"
+        },
+        "heaven_stems": [
+          "\u7678"
+        ],
+        "earth_stems": [
+          "\u8f9b",
+          "\u4e01"
+        ],
+        "void": false,
+        "horse": false,
+        "patterns": [
+          {
+            "pattern": "snake_writhes",
+            "han": "\u87a3\u86c7\u592d\u77ef",
+            "ko": "\ub4f1\uc0ac\uc694\uad50",
+            "stems": "\u7678\u4e01",
+            "favourable": false
+          },
+          {
+            "pattern": "gate_presses_palace",
+            "han": "\u9580\u8feb",
+            "ko": "\ubb38\ubc15",
+            "stems": null,
+            "favourable": false
+          },
+          {
+            "pattern": "jade_maiden_at_gate",
+            "han": "\u7389\u5973\u5b88\u9580",
+            "ko": "\uc625\ub140\uc218\ubb38",
+            "stems": "\u4e01",
+            "favourable": true
+          }
+        ]
+      },
+      {
+        "palace": 7,
+        "direction": "W",
+        "trigram": "\u514c",
+        "ko": "\ud0dc",
+        "deity": {
+          "name": "Soaring Snake",
+          "han": "\u87a3\u86c7",
+          "ko": "\ub4f1\uc0ac"
+        },
+        "stars": [
+          {
+            "name": "Tian Ying",
+            "han": "\u5929\u82f1",
+            "ko": "\ucc9c\uc601",
+            "tone": "mildly unfavourable"
+          }
+        ],
+        "gate": {
+          "name": "Scenery",
+          "han": "\u666f\u9580",
+          "ko": "\uacbd\ubb38(\u666f\u9580)",
+          "tone": "mixed"
+        },
+        "heaven_stems": [
+          "\u5df1"
+        ],
+        "earth_stems": [
+          "\u4e59"
+        ],
+        "void": false,
+        "horse": false,
+        "patterns": [
+          {
+            "pattern": "gate_presses_palace",
+            "han": "\u9580\u8feb",
+            "ko": "\ubb38\ubc15",
+            "stems": null,
+            "favourable": false
+          }
+        ]
+      },
+      {
+        "palace": 6,
+        "direction": "NW",
+        "trigram": "\u4e7e",
+        "ko": "\uac74",
+        "deity": {
+          "name": "Great Yin",
+          "han": "\u592a\u9670",
+          "ko": "\ud0dc\uc74c"
+        },
+        "stars": [
+          {
+            "name": "Tian Rui",
+            "han": "\u5929\u82ae",
+            "ko": "\ucc9c\uc608",
+            "tone": "very unfavourable"
+          },
+          {
+            "name": "Tian Qin",
+            "han": "\u5929\u79bd",
+            "ko": "\ucc9c\uae08",
+            "tone": "very favourable"
+          }
+        ],
+        "gate": {
+          "name": "Death",
+          "han": "\u6b7b\u9580",
+          "ko": "\uc0ac\ubb38",
+          "tone": "unfavourable"
+        },
+        "heaven_stems": [
+          "\u8f9b",
+          "\u4e01"
+        ],
+        "earth_stems": [
+          "\u4e19"
+        ],
+        "void": false,
+        "horse": true,
+        "patterns": []
+      }
+    ],
+    "centre": {
+      "palace": 5,
+      "earth_stem": "\u4e01",
+      "read_with": 2
+    },
+    "chart_patterns": [],
+    "warnings": []
+  }
+}

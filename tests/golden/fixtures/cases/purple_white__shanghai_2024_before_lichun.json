@@ -1,0 +1,352 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2024-02-04 07:00",
+    "julian_day": 2460344.79167,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2024,
+    "month": 2,
+    "day": 4,
+    "hour": 15,
+    "minute": 0,
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "tz": "Asia/Shanghai",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Shanghai",
+    "utc_offset_applied": 8.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Aquarius",
+      "moon": "Sagittarius",
+      "ascendant": "Cancer"
+    }
+  },
+  "mode": "purple_white",
+  "purple_white": {
+    "system": "Feng shui (\u98a8\u6c34): purple-white stars (\u7d2b\u767d, \uc790\ubc31)",
+    "year_used": 2023,
+    "year_boundary": {
+      "rule": "the year changes at Li Chun (\u7acb\u6625), not on 1 January or at the lunar new year",
+      "li_chun": "2024-02-04 16:22",
+      "days_from_li_chun": -0.06,
+      "uncertain": false
+    },
+    "year": {
+      "centre": {
+        "number": 4,
+        "name": "Green",
+        "han": "\u56db\u7da0",
+        "ko": "\uc0ac\ub85d",
+        "element": "Wood"
+      },
+      "plate": [
+        {
+          "direction": "centre",
+          "trigram": "\u4e2d",
+          "ko": "\uc911\uad81",
+          "star": {
+            "number": 4,
+            "name": "Green",
+            "han": "\u56db\u7da0",
+            "ko": "\uc0ac\ub85d",
+            "element": "Wood"
+          }
+        },
+        {
+          "direction": "N",
+          "trigram": "\u574e",
+          "ko": "\uac10",
+          "star": {
+            "number": 9,
+            "name": "Purple",
+            "han": "\u4e5d\u7d2b",
+            "ko": "\uad6c\uc790",
+            "element": "Fire"
+          }
+        },
+        {
+          "direction": "NE",
+          "trigram": "\u826e",
+          "ko": "\uac04",
+          "star": {
+            "number": 7,
+            "name": "Red",
+            "han": "\u4e03\u8d64",
+            "ko": "\uce60\uc801",
+            "element": "Metal"
+          }
+        },
+        {
+          "direction": "E",
+          "trigram": "\u9707",
+          "ko": "\uc9c4",
+          "star": {
+            "number": 2,
+            "name": "Black",
+            "han": "\u4e8c\u9ed1",
+            "ko": "\uc774\ud751",
+            "element": "Earth"
+          }
+        },
+        {
+          "direction": "SE",
+          "trigram": "\u5dfd",
+          "ko": "\uc190",
+          "star": {
+            "number": 3,
+            "name": "Jade",
+            "han": "\u4e09\u78a7",
+            "ko": "\uc0bc\ubcbd",
+            "element": "Wood"
+          }
+        },
+        {
+          "direction": "S",
+          "trigram": "\u96e2",
+          "ko": "\ub9ac",
+          "star": {
+            "number": 8,
+            "name": "White",
+            "han": "\u516b\u767d",
+            "ko": "\ud314\ubc31",
+            "element": "Earth"
+          }
+        },
+        {
+          "direction": "SW",
+          "trigram": "\u5764",
+          "ko": "\uace4",
+          "star": {
+            "number": 1,
+            "name": "White",
+            "han": "\u4e00\u767d",
+            "ko": "\uc77c\ubc31",
+            "element": "Water"
+          }
+        },
+        {
+          "direction": "W",
+          "trigram": "\u514c",
+          "ko": "\ud0dc",
+          "star": {
+            "number": 6,
+            "name": "White",
+            "han": "\u516d\u767d",
+            "ko": "\uc721\ubc31",
+            "element": "Metal"
+          }
+        },
+        {
+          "direction": "NW",
+          "trigram": "\u4e7e",
+          "ko": "\uac74",
+          "star": {
+            "number": 5,
+            "name": "Yellow",
+            "han": "\u4e94\u9ec3",
+            "ko": "\uc624\ud669",
+            "element": "Earth"
+          }
+        }
+      ]
+    },
+    "month": {
+      "branch": "\u4e11",
+      "begins": {
+        "solar_term": {
+          "name": "Xiao Han",
+          "han": "\u5c0f\u5bd2",
+          "ko": "\uc18c\ud55c"
+        },
+        "local": "2024-01-06 04:45"
+      },
+      "ends": {
+        "solar_term": {
+          "name": "Li Chun",
+          "han": "\u7acb\u6625",
+          "ko": "\uc785\ucd98"
+        },
+        "local": "2024-02-04 16:22"
+      },
+      "centre": {
+        "number": 6,
+        "name": "White",
+        "han": "\u516d\u767d",
+        "ko": "\uc721\ubc31",
+        "element": "Metal"
+      },
+      "plate": [
+        {
+          "direction": "centre",
+          "trigram": "\u4e2d",
+          "ko": "\uc911\uad81",
+          "star": {
+            "number": 6,
+            "name": "White",
+            "han": "\u516d\u767d",
+            "ko": "\uc721\ubc31",
+            "element": "Metal"
+          }
+        },
+        {
+          "direction": "N",
+          "trigram": "\u574e",
+          "ko": "\uac10",
+          "star": {
+            "number": 2,
+            "name": "Black",
+            "han": "\u4e8c\u9ed1",
+            "ko": "\uc774\ud751",
+            "element": "Earth"
+          }
+        },
+        {
+          "direction": "NE",
+          "trigram": "\u826e",
+          "ko": "\uac04",
+          "star": {
+            "number": 9,
+            "name": "Purple",
+            "han": "\u4e5d\u7d2b",
+            "ko": "\uad6c\uc790",
+            "element": "Fire"
+          }
+        },
+        {
+          "direction": "E",
+          "trigram": "\u9707",
+          "ko": "\uc9c4",
+          "star": {
+            "number": 4,
+            "name": "Green",
+            "han": "\u56db\u7da0",
+            "ko": "\uc0ac\ub85d",
+            "element": "Wood"
+          }
+        },
+        {
+          "direction": "SE",
+          "trigram": "\u5dfd",
+          "ko": "\uc190",
+          "star": {
+            "number": 5,
+            "name": "Yellow",
+            "han": "\u4e94\u9ec3",
+            "ko": "\uc624\ud669",
+            "element": "Earth"
+          }
+        },
+        {
+          "direction": "S",
+          "trigram": "\u96e2",
+          "ko": "\ub9ac",
+          "star": {
+            "number": 1,
+            "name": "White",
+            "han": "\u4e00\u767d",
+            "ko": "\uc77c\ubc31",
+            "element": "Water"
+          }
+        },
+        {
+          "direction": "SW",
+          "trigram": "\u5764",
+          "ko": "\uace4",
+          "star": {
+            "number": 3,
+            "name": "Jade",
+            "han": "\u4e09\u78a7",
+            "ko": "\uc0bc\ubcbd",
+            "element": "Wood"
+          }
+        },
+        {
+          "direction": "W",
+          "trigram": "\u514c",
+          "ko": "\ud0dc",
+          "star": {
+            "number": 8,
+            "name": "White",
+            "han": "\u516b\u767d",
+            "ko": "\ud314\ubc31",
+            "element": "Earth"
+          }
+        },
+        {
+          "direction": "NW",
+          "trigram": "\u4e7e",
+          "ko": "\uac74",
+          "star": {
+            "number": 7,
+            "name": "Red",
+            "han": "\u4e03\u8d64",
+            "ko": "\uce60\uc801",
+            "element": "Metal"
+          }
+        }
+      ]
+    },
+    "months_of_the_year": [
+      {
+        "branch": "\u5bc5",
+        "centre": 8
+      },
+      {
+        "branch": "\u536f",
+        "centre": 7
+      },
+      {
+        "branch": "\u8fb0",
+        "centre": 6
+      },
+      {
+        "branch": "\u5df3",
+        "centre": 5
+      },
+      {
+        "branch": "\u5348",
+        "centre": 4
+      },
+      {
+        "branch": "\u672a",
+        "centre": 3
+      },
+      {
+        "branch": "\u7533",
+        "centre": 2
+      },
+      {
+        "branch": "\u9149",
+        "centre": 1
+      },
+      {
+        "branch": "\u620c",
+        "centre": 9
+      },
+      {
+        "branch": "\u4ea5",
+        "centre": 8
+      },
+      {
+        "branch": "\u5b50",
+        "centre": 7
+      },
+      {
+        "branch": "\u4e11",
+        "centre": 6
+      }
+    ],
+    "warnings": []
+  }
+}

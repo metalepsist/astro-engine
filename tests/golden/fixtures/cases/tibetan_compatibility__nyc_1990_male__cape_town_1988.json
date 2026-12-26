@@ -1,0 +1,549 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "tibetan_compatibility",
+  "tibetan_compatibility": {
+    "system": "Tibetan elemental astrology ('byung-rtsis), Phugpa calendar",
+    "year_basis": "month_11",
+    "birth_years": {
+      "personA": {
+        "year": 1990,
+        "name": "Iron-Horse",
+        "animal": "Horse",
+        "gender": "male",
+        "polarity": "Yang",
+        "elements": {
+          "life_force": "Fire",
+          "body": "Earth",
+          "power": "Iron",
+          "luck": "Iron",
+          "soul": "Wood"
+        },
+        "mewa": {
+          "body": {
+            "number": 1,
+            "color": "white",
+            "element": "Iron",
+            "direction": "N"
+          },
+          "life": {
+            "number": 7,
+            "color": "red",
+            "element": "Fire",
+            "direction": "W"
+          },
+          "power": {
+            "number": 4,
+            "color": "green",
+            "element": "Wood",
+            "direction": "SE"
+          }
+        },
+        "periods": {
+          "month_11": {
+            "start": "1989-12-28",
+            "end": "1990-12-16"
+          },
+          "losar": {
+            "start": "1990-02-26",
+            "end": "1991-02-14"
+          }
+        }
+      },
+      "personB": {
+        "year": 1988,
+        "name": "Earth-Dragon",
+        "animal": "Dragon",
+        "gender": "male",
+        "polarity": "Yang",
+        "elements": {
+          "life_force": "Earth",
+          "body": "Wood",
+          "power": "Earth",
+          "luck": "Wood",
+          "soul": "Fire"
+        },
+        "mewa": {
+          "body": {
+            "number": 3,
+            "color": "blue",
+            "element": "Water",
+            "direction": "E"
+          },
+          "life": {
+            "number": 9,
+            "color": "maroon",
+            "element": "Fire",
+            "direction": "S"
+          },
+          "power": {
+            "number": 6,
+            "color": "white",
+            "element": "Iron",
+            "direction": "NW"
+          }
+        },
+        "periods": {
+          "month_11": {
+            "start": "1987-12-21",
+            "end": "1988-12-09"
+          },
+          "losar": {
+            "start": "1988-02-18",
+            "end": "1989-02-06"
+          }
+        }
+      }
+    },
+    "forces": {
+      "personA_as_groom": {
+        "life_force": {
+          "tibetan": "srog",
+          "seen_from": "personA",
+          "own_element": "Fire",
+          "other_element": "Earth",
+          "relation": "child",
+          "stones": {
+            "white": 1,
+            "black": 1,
+            "symbol": "\u25cb\u25cf",
+            "meaning": "neutral"
+          }
+        },
+        "luck": {
+          "tibetan": "klung rta",
+          "seen_from": "personA",
+          "own_element": "Iron",
+          "other_element": "Wood",
+          "relation": "friend",
+          "stones": {
+            "white": 2,
+            "black": 0,
+            "symbol": "\u25cb\u25cb",
+            "meaning": "good"
+          }
+        },
+        "body": {
+          "tibetan": "lus",
+          "seen_from": "personB",
+          "own_element": "Wood",
+          "other_element": "Earth",
+          "relation": "friend",
+          "stones": {
+            "white": 2,
+            "black": 0,
+            "symbol": "\u25cb\u25cb",
+            "meaning": "good"
+          }
+        },
+        "power": {
+          "tibetan": "dbang thang",
+          "seen_from": "personB",
+          "own_element": "Earth",
+          "other_element": "Iron",
+          "relation": "child",
+          "stones": {
+            "white": 1,
+            "black": 1,
+            "symbol": "\u25cb\u25cf",
+            "meaning": "neutral"
+          }
+        }
+      },
+      "personB_as_groom": {
+        "life_force": {
+          "tibetan": "srog",
+          "seen_from": "personB",
+          "own_element": "Earth",
+          "other_element": "Fire",
+          "relation": "mother",
+          "stones": {
+            "white": 3,
+            "black": 0,
+            "symbol": "\u25cb\u25cb\u25cb",
+            "meaning": "best"
+          }
+        },
+        "luck": {
+          "tibetan": "klung rta",
+          "seen_from": "personB",
+          "own_element": "Wood",
+          "other_element": "Iron",
+          "relation": "enemy",
+          "stones": {
+            "white": 0,
+            "black": 2,
+            "symbol": "\u25cf\u25cf",
+            "meaning": "worst"
+          }
+        },
+        "body": {
+          "tibetan": "lus",
+          "seen_from": "personA",
+          "own_element": "Earth",
+          "other_element": "Wood",
+          "relation": "enemy",
+          "stones": {
+            "white": 0,
+            "black": 2,
+            "symbol": "\u25cf\u25cf",
+            "meaning": "worst"
+          }
+        },
+        "power": {
+          "tibetan": "dbang thang",
+          "seen_from": "personA",
+          "own_element": "Iron",
+          "other_element": "Earth",
+          "relation": "mother",
+          "stones": {
+            "white": 3,
+            "black": 0,
+            "symbol": "\u25cb\u25cb\u25cb",
+            "meaning": "best"
+          }
+        }
+      }
+    },
+    "animal_relation": {
+      "animals": [
+        "Horse",
+        "Dragon"
+      ],
+      "distance": 2,
+      "tibetan": "bye bral",
+      "meaning": "resolution",
+      "stones": {
+        "white": 1,
+        "black": 1,
+        "symbol": "\u25cb\u25cf"
+      },
+      "source_note": "stone marks from one source only (tibastro.be, sign relations)"
+    },
+    "mewa_pair": {
+      "mewas": [
+        1,
+        3
+      ],
+      "readings": [
+        {
+          "mewas_used": [
+            1,
+            3
+          ],
+          "category": "pal-key",
+          "meaning": "glorious",
+          "verdict": "good"
+        }
+      ],
+      "ambiguous": false,
+      "source_confidence": "weak: the pair table comes from a single personal blog (Bhutan Traveler, translation by Phub Dorji Wang)"
+    },
+    "traditional_direction": "personA_as_groom",
+    "boundary": {
+      "personA": {
+        "tibetan_day": "1990-06-15",
+        "year_by_basis": {
+          "month_11": 1990,
+          "losar": 1990
+        },
+        "bases_differ": false,
+        "days_from_year_change": {
+          "month_11": 169,
+          "losar": 109
+        },
+        "near_boundary": false,
+        "timezone_sensitive": false,
+        "notes": []
+      },
+      "personB": {
+        "tibetan_day": "1988-01-29",
+        "year_by_basis": {
+          "month_11": 1988,
+          "losar": 1987
+        },
+        "bases_differ": true,
+        "days_from_year_change": {
+          "month_11": 39,
+          "losar": -20
+        },
+        "near_boundary": false,
+        "timezone_sensitive": false,
+        "notes": [
+          "the two year bases disagree: 1988 by month 11, 1987 by Losar \u2014 show both"
+        ]
+      }
+    },
+    "other_basis": {
+      "year_basis": "losar",
+      "differs": true,
+      "result": {
+        "birth_years": {
+          "personA": {
+            "year": 1990,
+            "name": "Iron-Horse",
+            "animal": "Horse",
+            "gender": "male",
+            "polarity": "Yang",
+            "elements": {
+              "life_force": "Fire",
+              "body": "Earth",
+              "power": "Iron",
+              "luck": "Iron",
+              "soul": "Wood"
+            },
+            "mewa": {
+              "body": {
+                "number": 1,
+                "color": "white",
+                "element": "Iron",
+                "direction": "N"
+              },
+              "life": {
+                "number": 7,
+                "color": "red",
+                "element": "Fire",
+                "direction": "W"
+              },
+              "power": {
+                "number": 4,
+                "color": "green",
+                "element": "Wood",
+                "direction": "SE"
+              }
+            },
+            "periods": {
+              "month_11": {
+                "start": "1989-12-28",
+                "end": "1990-12-16"
+              },
+              "losar": {
+                "start": "1990-02-26",
+                "end": "1991-02-14"
+              }
+            }
+          },
+          "personB": {
+            "year": 1987,
+            "name": "Fire-Rabbit",
+            "animal": "Rabbit",
+            "gender": "female",
+            "polarity": "Yin",
+            "elements": {
+              "life_force": "Wood",
+              "body": "Fire",
+              "power": "Fire",
+              "luck": "Fire",
+              "soul": "Water"
+            },
+            "mewa": {
+              "body": {
+                "number": 4,
+                "color": "green",
+                "element": "Wood",
+                "direction": "SE"
+              },
+              "life": {
+                "number": 1,
+                "color": "white",
+                "element": "Iron",
+                "direction": "N"
+              },
+              "power": {
+                "number": 7,
+                "color": "red",
+                "element": "Fire",
+                "direction": "W"
+              }
+            },
+            "periods": {
+              "month_11": {
+                "start": "1987-01-01",
+                "end": "1987-12-20"
+              },
+              "losar": {
+                "start": "1987-02-28",
+                "end": "1988-02-17"
+              }
+            }
+          }
+        },
+        "forces": {
+          "personA_as_groom": {
+            "life_force": {
+              "tibetan": "srog",
+              "seen_from": "personA",
+              "own_element": "Fire",
+              "other_element": "Wood",
+              "relation": "mother",
+              "stones": {
+                "white": 3,
+                "black": 0,
+                "symbol": "\u25cb\u25cb\u25cb",
+                "meaning": "best"
+              }
+            },
+            "luck": {
+              "tibetan": "klung rta",
+              "seen_from": "personA",
+              "own_element": "Iron",
+              "other_element": "Fire",
+              "relation": "enemy",
+              "stones": {
+                "white": 0,
+                "black": 2,
+                "symbol": "\u25cf\u25cf",
+                "meaning": "worst"
+              }
+            },
+            "body": {
+              "tibetan": "lus",
+              "seen_from": "personB",
+              "own_element": "Fire",
+              "other_element": "Earth",
+              "relation": "child",
+              "stones": {
+                "white": 1,
+                "black": 1,
+                "symbol": "\u25cb\u25cf",
+                "meaning": "neutral"
+              }
+            },
+            "power": {
+              "tibetan": "dbang thang",
+              "seen_from": "personB",
+              "own_element": "Fire",
+              "other_element": "Iron",
+              "relation": "friend",
+              "stones": {
+                "white": 2,
+                "black": 0,
+                "symbol": "\u25cb\u25cb",
+                "meaning": "good"
+              }
+            }
+          },
+          "personB_as_groom": {
+            "life_force": {
+              "tibetan": "srog",
+              "seen_from": "personB",
+              "own_element": "Wood",
+              "other_element": "Fire",
+              "relation": "child",
+              "stones": {
+                "white": 1,
+                "black": 1,
+                "symbol": "\u25cb\u25cf",
+                "meaning": "neutral"
+              }
+            },
+            "luck": {
+              "tibetan": "klung rta",
+              "seen_from": "personB",
+              "own_element": "Fire",
+              "other_element": "Iron",
+              "relation": "friend",
+              "stones": {
+                "white": 2,
+                "black": 0,
+                "symbol": "\u25cb\u25cb",
+                "meaning": "good"
+              }
+            },
+            "body": {
+              "tibetan": "lus",
+              "seen_from": "personA",
+              "own_element": "Earth",
+              "other_element": "Fire",
+              "relation": "mother",
+              "stones": {
+                "white": 3,
+                "black": 0,
+                "symbol": "\u25cb\u25cb\u25cb",
+                "meaning": "best"
+              }
+            },
+            "power": {
+              "tibetan": "dbang thang",
+              "seen_from": "personA",
+              "own_element": "Iron",
+              "other_element": "Fire",
+              "relation": "enemy",
+              "stones": {
+                "white": 0,
+                "black": 2,
+                "symbol": "\u25cf\u25cf",
+                "meaning": "worst"
+              }
+            }
+          }
+        },
+        "animal_relation": {
+          "animals": [
+            "Horse",
+            "Rabbit"
+          ],
+          "distance": 3,
+          "tibetan": "bzhi gshed",
+          "meaning": "enemy of the fourth",
+          "stones": {
+            "white": 0,
+            "black": 2,
+            "symbol": "\u25cf\u25cf"
+          },
+          "source_note": "stone marks from one source only (tibastro.be, sign relations)"
+        },
+        "mewa_pair": {
+          "mewas": [
+            1,
+            4
+          ],
+          "readings": [
+            {
+              "mewas_used": [
+                1,
+                4
+              ],
+              "category": "sog-tso",
+              "meaning": "life support",
+              "verdict": "good"
+            }
+          ],
+          "ambiguous": false,
+          "source_confidence": "weak: the pair table comes from a single personal blog (Bhutan Traveler, translation by Phub Dorji Wang)"
+        }
+      }
+    }
+  }
+}

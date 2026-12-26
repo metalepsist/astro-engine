@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "tibetan",
+  "tibetan": {
+    "system": "Tibetan elemental astrology ('byung-rtsis), Phugpa calendar",
+    "year_basis": "month_11",
+    "birth_year": {
+      "year": 2000,
+      "name": "Iron-Dragon",
+      "animal": "Dragon",
+      "gender": "male",
+      "polarity": "Yang",
+      "elements": {
+        "life_force": "Earth",
+        "body": "Iron",
+        "power": "Iron",
+        "luck": "Wood",
+        "soul": "Fire"
+      },
+      "mewa": {
+        "body": {
+          "number": 9,
+          "color": "maroon",
+          "element": "Fire",
+          "direction": "S"
+        },
+        "life": {
+          "number": 6,
+          "color": "white",
+          "element": "Iron",
+          "direction": "NW"
+        },
+        "power": {
+          "number": 3,
+          "color": "blue",
+          "element": "Water",
+          "direction": "E"
+        }
+      },
+      "periods": {
+        "month_11": {
+          "start": "1999-12-08",
+          "end": "2000-12-25"
+        },
+        "losar": {
+          "start": "2000-02-06",
+          "end": "2001-02-23"
+        }
+      }
+    },
+    "boundary": {
+      "tibetan_day": "2000-01-01",
+      "year_by_basis": {
+        "month_11": 2000,
+        "losar": 1999
+      },
+      "bases_differ": true,
+      "days_from_year_change": {
+        "month_11": 24,
+        "losar": -36
+      },
+      "near_boundary": false,
+      "timezone_sensitive": false,
+      "notes": [
+        "the two year bases disagree: 2000 by month 11, 1999 by Losar \u2014 show both"
+      ]
+    },
+    "other_basis": {
+      "year_basis": "losar",
+      "differs": true,
+      "result": {
+        "birth_year": {
+          "year": 1999,
+          "name": "Earth-Rabbit",
+          "animal": "Rabbit",
+          "gender": "female",
+          "polarity": "Yin",
+          "elements": {
+            "life_force": "Wood",
+            "body": "Earth",
+            "power": "Earth",
+            "luck": "Fire",
+            "soul": "Water"
+          },
+          "mewa": {
+            "body": {
+              "number": 1,
+              "color": "white",
+              "element": "Iron",
+              "direction": "N"
+            },
+            "life": {
+              "number": 7,
+              "color": "red",
+              "element": "Fire",
+              "direction": "W"
+            },
+            "power": {
+              "number": 4,
+              "color": "green",
+              "element": "Wood",
+              "direction": "SE"
+            }
+          },
+          "periods": {
+            "month_11": {
+              "start": "1998-12-19",
+              "end": "1999-12-07"
+            },
+            "losar": {
+              "start": "1999-02-17",
+              "end": "2000-02-05"
+            }
+          }
+        }
+      }
+    }
+  }
+}

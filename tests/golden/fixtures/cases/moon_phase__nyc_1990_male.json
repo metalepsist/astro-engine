@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "moon_phase",
+  "moon_phase": {
+    "phase": "Waning Gibbous",
+    "illumination": 54.7,
+    "age_days": 21.7,
+    "elongation_deg": 264.56,
+    "moon_sign": "Pisces",
+    "moon_degree": 18.949,
+    "cycle_meaning": "dissemination, sharing wisdom, gratitude",
+    "note": "The Moon is in Waning Gibbous phase at 54.7% illumination in Pisces. dissemination, sharing wisdom, gratitude."
+  },
+  "upcoming_moon_phases": [
+    {
+      "phase": "New Moon",
+      "date_utc": "1990-06-22 18:30",
+      "julian_day": 2448065.2708
+    }
+  ]
+}

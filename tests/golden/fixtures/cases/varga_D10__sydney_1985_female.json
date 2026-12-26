@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D10 (Dasamsa)",
+    "note": "Career, profession, public status",
+    "varga": "D10",
+    "divisions": 10,
+    "varga_lagna": "Cancer",
+    "planets": {
+      "Sun": {
+        "longitude": 331.688,
+        "sign": "Pisces",
+        "degree_in_sign": 1.69
+      },
+      "Moon": {
+        "longitude": 272.968,
+        "sign": "Capricorn",
+        "degree_in_sign": 2.97
+      },
+      "Mercury": {
+        "longitude": 180.009,
+        "sign": "Libra",
+        "degree_in_sign": 0.01
+      },
+      "Venus": {
+        "longitude": 180.848,
+        "sign": "Libra",
+        "degree_in_sign": 0.85
+      },
+      "Mars": {
+        "longitude": 1.233,
+        "sign": "Aries",
+        "degree_in_sign": 1.23
+      },
+      "Jupiter": {
+        "longitude": 32.954,
+        "sign": "Taurus",
+        "degree_in_sign": 2.95
+      },
+      "Saturn": {
+        "longitude": 121.641,
+        "sign": "Leo",
+        "degree_in_sign": 1.64
+      },
+      "North Node": {
+        "longitude": 150.301,
+        "sign": "Virgo",
+        "degree_in_sign": 0.3
+      },
+      "South Node": {
+        "longitude": 330.301,
+        "sign": "Pisces",
+        "degree_in_sign": 0.3
+      }
+    },
+    "backend": "builtin"
+  }
+}

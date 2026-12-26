@@ -1,0 +1,446 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "tibetan_year",
+  "tibetan_year": {
+    "system": "Tibetan elemental astrology ('byung-rtsis), Phugpa calendar",
+    "year_basis": "month_11",
+    "birth_year": {
+      "year": 2000,
+      "name": "Iron-Dragon",
+      "animal": "Dragon",
+      "gender": "male",
+      "polarity": "Yang",
+      "elements": {
+        "life_force": "Earth",
+        "body": "Iron",
+        "power": "Iron",
+        "luck": "Wood",
+        "soul": "Fire"
+      },
+      "mewa": {
+        "body": {
+          "number": 9,
+          "color": "maroon",
+          "element": "Fire",
+          "direction": "S"
+        },
+        "life": {
+          "number": 6,
+          "color": "white",
+          "element": "Iron",
+          "direction": "NW"
+        },
+        "power": {
+          "number": 3,
+          "color": "blue",
+          "element": "Water",
+          "direction": "E"
+        }
+      },
+      "periods": {
+        "month_11": {
+          "start": "1999-12-08",
+          "end": "2000-12-25"
+        },
+        "losar": {
+          "start": "2000-02-06",
+          "end": "2001-02-23"
+        }
+      }
+    },
+    "target_year": {
+      "year": 2027,
+      "name": "Fire-Sheep",
+      "animal": "Sheep",
+      "gender": "female",
+      "polarity": "Yin",
+      "elements": {
+        "life_force": "Earth",
+        "body": "Water",
+        "power": "Fire",
+        "luck": "Fire",
+        "soul": "Fire"
+      },
+      "mewa": {
+        "body": {
+          "number": 9,
+          "color": "maroon",
+          "element": "Fire",
+          "direction": "S"
+        },
+        "life": {
+          "number": 6,
+          "color": "white",
+          "element": "Iron",
+          "direction": "NW"
+        },
+        "power": {
+          "number": 3,
+          "color": "blue",
+          "element": "Water",
+          "direction": "E"
+        }
+      },
+      "periods": {
+        "month_11": {
+          "start": "2026-12-09",
+          "end": "2027-12-27"
+        },
+        "losar": {
+          "start": "2027-02-07",
+          "end": "2028-02-25"
+        }
+      }
+    },
+    "forces": {
+      "life_force": {
+        "tibetan": "srog",
+        "reads": "vitality, danger to life",
+        "birth_element": "Earth",
+        "year_element": "Earth",
+        "relation": "same",
+        "stones": {
+          "white": 1,
+          "black": 0,
+          "symbol": "\u25cb",
+          "meaning": "slightly good"
+        }
+      },
+      "body": {
+        "tibetan": "lus",
+        "reads": "health and physical harm",
+        "birth_element": "Iron",
+        "year_element": "Water",
+        "relation": "child",
+        "stones": {
+          "white": 1,
+          "black": 1,
+          "symbol": "\u25cb\u25cf",
+          "meaning": "neutral"
+        }
+      },
+      "power": {
+        "tibetan": "dbang thang",
+        "reads": "success in work, business, wealth",
+        "birth_element": "Iron",
+        "year_element": "Fire",
+        "relation": "enemy",
+        "stones": {
+          "white": 0,
+          "black": 2,
+          "symbol": "\u25cf\u25cf",
+          "meaning": "worst"
+        }
+      },
+      "luck": {
+        "tibetan": "klung rta",
+        "reads": "general fortune, travel, reputation",
+        "birth_element": "Wood",
+        "year_element": "Fire",
+        "relation": "child",
+        "stones": {
+          "white": 1,
+          "black": 1,
+          "symbol": "\u25cb\u25cf",
+          "meaning": "neutral"
+        }
+      },
+      "soul": {
+        "tibetan": "bla",
+        "reads": "stability of one's centre of life",
+        "birth_element": "Fire",
+        "year_element": "Fire",
+        "relation": "same",
+        "stones": {
+          "white": 0,
+          "black": 1,
+          "symbol": "\u25cf",
+          "meaning": "slightly bad"
+        }
+      }
+    },
+    "animal_relation": {
+      "animals": [
+        "Dragon",
+        "Sheep"
+      ],
+      "distance": 3,
+      "tibetan": "bzhi gshed",
+      "meaning": "enemy of the fourth",
+      "stones": {
+        "white": 0,
+        "black": 2,
+        "symbol": "\u25cf\u25cf"
+      },
+      "source_note": "stone marks from one source only (tibastro.be, sign relations)"
+    },
+    "obstacle_year": {
+      "is_obstacle_year": false,
+      "own_sign_year": false,
+      "opposite_sign_year": false
+    },
+    "age": {
+      "nominal_age": 28,
+      "gender": null,
+      "parkha": {
+        "male": {
+          "name": "khen",
+          "sign": "sky",
+          "direction": "NW"
+        },
+        "female": {
+          "name": "khon",
+          "sign": "earth",
+          "direction": "SW"
+        }
+      }
+    },
+    "boundary": {
+      "tibetan_day": "2000-01-01",
+      "year_by_basis": {
+        "month_11": 2000,
+        "losar": 1999
+      },
+      "bases_differ": true,
+      "days_from_year_change": {
+        "month_11": 24,
+        "losar": -36
+      },
+      "near_boundary": false,
+      "timezone_sensitive": false,
+      "notes": [
+        "the two year bases disagree: 2000 by month 11, 1999 by Losar \u2014 show both"
+      ]
+    },
+    "other_basis": {
+      "year_basis": "losar",
+      "differs": true,
+      "result": {
+        "birth_year": {
+          "year": 1999,
+          "name": "Earth-Rabbit",
+          "animal": "Rabbit",
+          "gender": "female",
+          "polarity": "Yin",
+          "elements": {
+            "life_force": "Wood",
+            "body": "Earth",
+            "power": "Earth",
+            "luck": "Fire",
+            "soul": "Water"
+          },
+          "mewa": {
+            "body": {
+              "number": 1,
+              "color": "white",
+              "element": "Iron",
+              "direction": "N"
+            },
+            "life": {
+              "number": 7,
+              "color": "red",
+              "element": "Fire",
+              "direction": "W"
+            },
+            "power": {
+              "number": 4,
+              "color": "green",
+              "element": "Wood",
+              "direction": "SE"
+            }
+          },
+          "periods": {
+            "month_11": {
+              "start": "1998-12-19",
+              "end": "1999-12-07"
+            },
+            "losar": {
+              "start": "1999-02-17",
+              "end": "2000-02-05"
+            }
+          }
+        },
+        "target_year": {
+          "year": 2027,
+          "name": "Fire-Sheep",
+          "animal": "Sheep",
+          "gender": "female",
+          "polarity": "Yin",
+          "elements": {
+            "life_force": "Earth",
+            "body": "Water",
+            "power": "Fire",
+            "luck": "Fire",
+            "soul": "Fire"
+          },
+          "mewa": {
+            "body": {
+              "number": 9,
+              "color": "maroon",
+              "element": "Fire",
+              "direction": "S"
+            },
+            "life": {
+              "number": 6,
+              "color": "white",
+              "element": "Iron",
+              "direction": "NW"
+            },
+            "power": {
+              "number": 3,
+              "color": "blue",
+              "element": "Water",
+              "direction": "E"
+            }
+          },
+          "periods": {
+            "month_11": {
+              "start": "2026-12-09",
+              "end": "2027-12-27"
+            },
+            "losar": {
+              "start": "2027-02-07",
+              "end": "2028-02-25"
+            }
+          }
+        },
+        "forces": {
+          "life_force": {
+            "tibetan": "srog",
+            "reads": "vitality, danger to life",
+            "birth_element": "Wood",
+            "year_element": "Earth",
+            "relation": "friend",
+            "stones": {
+              "white": 2,
+              "black": 0,
+              "symbol": "\u25cb\u25cb",
+              "meaning": "good"
+            }
+          },
+          "body": {
+            "tibetan": "lus",
+            "reads": "health and physical harm",
+            "birth_element": "Earth",
+            "year_element": "Water",
+            "relation": "friend",
+            "stones": {
+              "white": 2,
+              "black": 0,
+              "symbol": "\u25cb\u25cb",
+              "meaning": "good"
+            }
+          },
+          "power": {
+            "tibetan": "dbang thang",
+            "reads": "success in work, business, wealth",
+            "birth_element": "Earth",
+            "year_element": "Fire",
+            "relation": "mother",
+            "stones": {
+              "white": 3,
+              "black": 0,
+              "symbol": "\u25cb\u25cb\u25cb",
+              "meaning": "best"
+            }
+          },
+          "luck": {
+            "tibetan": "klung rta",
+            "reads": "general fortune, travel, reputation",
+            "birth_element": "Fire",
+            "year_element": "Fire",
+            "relation": "same",
+            "stones": {
+              "white": 0,
+              "black": 1,
+              "symbol": "\u25cf",
+              "meaning": "slightly bad"
+            }
+          },
+          "soul": {
+            "tibetan": "bla",
+            "reads": "stability of one's centre of life",
+            "birth_element": "Water",
+            "year_element": "Fire",
+            "relation": "friend",
+            "stones": {
+              "white": 2,
+              "black": 0,
+              "symbol": "\u25cb\u25cb",
+              "meaning": "good"
+            }
+          }
+        },
+        "animal_relation": {
+          "animals": [
+            "Rabbit",
+            "Sheep"
+          ],
+          "distance": 4,
+          "tibetan": "lnga mthun",
+          "meaning": "harmony of the fifth (compatible signs)",
+          "stones": {
+            "white": 3,
+            "black": 0,
+            "symbol": "\u25cb\u25cb\u25cb"
+          },
+          "source_note": "stone marks from one source only (tibastro.be, sign relations)"
+        },
+        "obstacle_year": {
+          "is_obstacle_year": false,
+          "own_sign_year": false,
+          "opposite_sign_year": false
+        },
+        "age": {
+          "nominal_age": 29,
+          "gender": null,
+          "parkha": {
+            "male": {
+              "name": "kham",
+              "sign": "water",
+              "direction": "N"
+            },
+            "female": {
+              "name": "li",
+              "sign": "fire",
+              "direction": "S"
+            }
+          }
+        }
+      }
+    }
+  }
+}

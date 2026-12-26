@@ -1,0 +1,404 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "composite",
+  "composite": {
+    "system": "Composite Chart (midpoint method)",
+    "note": "The composite chart represents the relationship itself as a third entity. Each planet is the midpoint of its positions in both natal charts.",
+    "ascendant": {
+      "sign": "Aries",
+      "degree": 3.38
+    },
+    "midheaven": {
+      "sign": "Capricorn",
+      "degree": 1.9
+    },
+    "chart_ruler": "Mars",
+    "descendant": {
+      "sign": "Libra",
+      "degree": 3.38
+    },
+    "imum_coeli": {
+      "sign": "Cancer",
+      "degree": 1.9
+    },
+    "planets": {
+      "Sun": {
+        "longitude": 279.999,
+        "sign": "Capricorn",
+        "degree_in_sign": 10.0,
+        "house": 10,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Moon": {
+        "longitude": 218.831,
+        "sign": "Scorpio",
+        "degree_in_sign": 8.83,
+        "house": 8,
+        "retrograde": false,
+        "dignity": "fall"
+      },
+      "Mercury": {
+        "longitude": 271.324,
+        "sign": "Capricorn",
+        "degree_in_sign": 1.32,
+        "house": 10,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Venus": {
+        "longitude": 241.126,
+        "sign": "Sagittarius",
+        "degree_in_sign": 1.13,
+        "house": 9,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Mars": {
+        "longitude": 327.685,
+        "sign": "Aquarius",
+        "degree_in_sign": 27.68,
+        "house": 11,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Jupiter": {
+        "longitude": 25.262,
+        "sign": "Aries",
+        "degree_in_sign": 25.26,
+        "house": 1,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Saturn": {
+        "longitude": 40.373,
+        "sign": "Taurus",
+        "degree_in_sign": 10.37,
+        "house": 2,
+        "retrograde": true,
+        "dignity": ""
+      },
+      "Uranus": {
+        "longitude": 314.797,
+        "sign": "Aquarius",
+        "degree_in_sign": 14.8,
+        "house": 11,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Neptune": {
+        "longitude": 303.178,
+        "sign": "Aquarius",
+        "degree_in_sign": 3.18,
+        "house": 11,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "Pluto": {
+        "longitude": 250.538,
+        "sign": "Sagittarius",
+        "degree_in_sign": 10.54,
+        "house": 9,
+        "retrograde": false,
+        "dignity": ""
+      },
+      "North Node": {
+        "longitude": 125.063,
+        "sign": "Leo",
+        "degree_in_sign": 5.06,
+        "house": 5,
+        "retrograde": true,
+        "dignity": ""
+      },
+      "South Node": {
+        "longitude": 305.063,
+        "sign": "Aquarius",
+        "degree_in_sign": 5.06,
+        "house": 11,
+        "retrograde": true,
+        "dignity": ""
+      },
+      "Chiron": {
+        "longitude": 267.768,
+        "sign": "Sagittarius",
+        "degree_in_sign": 27.77,
+        "house": 9,
+        "retrograde": false,
+        "dignity": ""
+      }
+    },
+    "houses": {
+      "1": {
+        "sign": "Aries",
+        "ruler": "Mars",
+        "meaning": "Self, body, identity, vitality, first impressions, how the world sees you"
+      },
+      "2": {
+        "sign": "Taurus",
+        "ruler": "Venus",
+        "meaning": "Money, possessions, values, self-worth, material security, talents"
+      },
+      "3": {
+        "sign": "Gemini",
+        "ruler": "Mercury",
+        "meaning": "Communication, siblings, short trips, local life, early learning, the mind"
+      },
+      "4": {
+        "sign": "Cancer",
+        "ruler": "Moon",
+        "meaning": "Home, roots, family, ancestry, the inner foundation, one parent"
+      },
+      "5": {
+        "sign": "Leo",
+        "ruler": "Sun",
+        "meaning": "Creativity, romance, children, pleasure, play, self-expression"
+      },
+      "6": {
+        "sign": "Virgo",
+        "ruler": "Mercury",
+        "meaning": "Health, daily work, routine, service, habits, the body's maintenance"
+      },
+      "7": {
+        "sign": "Libra",
+        "ruler": "Venus",
+        "meaning": "Partnership, marriage, open enemies, contracts, the significant other"
+      },
+      "8": {
+        "sign": "Scorpio",
+        "ruler": "Mars/Pluto",
+        "meaning": "Death/rebirth, shared resources, intimacy, the occult, others' money, crisis"
+      },
+      "9": {
+        "sign": "Sagittarius",
+        "ruler": "Jupiter",
+        "meaning": "Philosophy, higher study, long travel, religion, meaning, the foreign"
+      },
+      "10": {
+        "sign": "Capricorn",
+        "ruler": "Saturn",
+        "meaning": "Career, public role, reputation, authority, legacy, one parent"
+      },
+      "11": {
+        "sign": "Aquarius",
+        "ruler": "Saturn/Uranus",
+        "meaning": "Friends, groups, networks, hopes, causes, the collective, gains"
+      },
+      "12": {
+        "sign": "Pisces",
+        "ruler": "Jupiter/Neptune",
+        "meaning": "The unconscious, solitude, spirituality, self-undoing, institutions, the hidden"
+      }
+    },
+    "aspects": [
+      {
+        "a": "Saturn",
+        "b": "Pluto",
+        "aspect": "quincunx",
+        "orb": 0.17,
+        "exact_sep": 149.83,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+        "applying": null
+      },
+      {
+        "a": "Sun",
+        "b": "Saturn",
+        "aspect": "trine",
+        "orb": 0.37,
+        "exact_sep": 120.37,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Sun",
+        "b": "Moon",
+        "aspect": "sextile",
+        "orb": 1.17,
+        "exact_sep": 61.17,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Saturn",
+        "aspect": "opposition",
+        "orb": 1.54,
+        "exact_sep": 178.46,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Neptune",
+        "b": "North Node",
+        "aspect": "opposition",
+        "orb": 1.88,
+        "exact_sep": 178.12,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Venus",
+        "b": "Neptune",
+        "aspect": "sextile",
+        "orb": 2.05,
+        "exact_sep": 62.05,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Mars",
+        "b": "Jupiter",
+        "aspect": "sextile",
+        "orb": 2.42,
+        "exact_sep": 57.58,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Venus",
+        "b": "Mars",
+        "aspect": "square",
+        "orb": 3.44,
+        "exact_sep": 86.56,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Mercury",
+        "b": "Mars",
+        "aspect": "sextile",
+        "orb": 3.64,
+        "exact_sep": 56.36,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "North Node",
+        "aspect": "square",
+        "orb": 3.77,
+        "exact_sep": 93.77,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Venus",
+        "b": "North Node",
+        "aspect": "trine",
+        "orb": 3.94,
+        "exact_sep": 116.06,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Uranus",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 4.26,
+        "exact_sep": 64.26,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
+        "a": "Saturn",
+        "b": "Uranus",
+        "aspect": "square",
+        "orb": 4.42,
+        "exact_sep": 85.58,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Saturn",
+        "b": "North Node",
+        "aspect": "square",
+        "orb": 5.31,
+        "exact_sep": 84.69,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Pluto",
+        "b": "North Node",
+        "aspect": "trine",
+        "orb": 5.48,
+        "exact_sep": 125.48,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Neptune",
+        "aspect": "square",
+        "orb": 5.65,
+        "exact_sep": 84.35,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Moon",
+        "b": "Uranus",
+        "aspect": "square",
+        "orb": 5.97,
+        "exact_sep": 95.97,
+        "meaning": "friction, drive, growth forced through struggle",
+        "applying": null
+      },
+      {
+        "a": "Mercury",
+        "b": "Jupiter",
+        "aspect": "trine",
+        "orb": 6.06,
+        "exact_sep": 113.94,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      }
+    ]
+  },
+  "personA": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "rising": "Capricorn"
+    }
+  },
+  "personB": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "rising": "Capricorn"
+    }
+  }
+}

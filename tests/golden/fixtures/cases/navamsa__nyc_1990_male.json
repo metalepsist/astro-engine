@@ -1,0 +1,421 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "navamsa",
+  "navamsa": {
+    "system": "Navamsa (D9) \u2014 Vedic Divisional Chart",
+    "note": "The Navamsa is the 'soul chart' \u2014 it reveals the inner strength of each planet and the dharmic path. Vargottama planets (same sign in D1 and D9) are powerfully strengthened.",
+    "navamsa_lagna": {
+      "sign": "Gemini",
+      "deg_in_sign": 29.76,
+      "rashi_lord": "Mercury",
+      "note": "Navamsa Ascendant: D9 sign of the sidereal (Lahiri) Ascendant"
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Libra",
+        "deg_in_sign": 6.05,
+        "abs_lon": 186.048,
+        "rashi_lord": "Venus",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Moon": {
+        "sign": "Taurus",
+        "deg_in_sign": 17.06,
+        "abs_lon": 47.063,
+        "rashi_lord": "Venus",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Mercury": {
+        "sign": "Aries",
+        "deg_in_sign": 22.02,
+        "abs_lon": 22.02,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Venus": {
+        "sign": "Scorpio",
+        "deg_in_sign": 18.45,
+        "abs_lon": 228.446,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Mars": {
+        "sign": "Sagittarius",
+        "deg_in_sign": 7.6,
+        "abs_lon": 247.599,
+        "rashi_lord": "Jupiter",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Jupiter": {
+        "sign": "Aries",
+        "deg_in_sign": 19.98,
+        "abs_lon": 19.985,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Saturn": {
+        "sign": "Capricorn",
+        "deg_in_sign": 2.51,
+        "abs_lon": 272.513,
+        "rashi_lord": "Saturn",
+        "vargottama": true,
+        "vargottama_note": "Saturn is vargottama (same sign in D1 and D9) \u2014 its strength is amplified."
+      },
+      "Rahu": {
+        "sign": "Taurus",
+        "deg_in_sign": 23.63,
+        "abs_lon": 53.632,
+        "rashi_lord": "Venus",
+        "vargottama": false,
+        "vargottama_note": ""
+      },
+      "Ketu": {
+        "sign": "Scorpio",
+        "deg_in_sign": 23.63,
+        "abs_lon": 233.632,
+        "rashi_lord": "Mars",
+        "vargottama": false,
+        "vargottama_note": ""
+      }
+    },
+    "vargottama_count": 1
+  },
+  "vedic_brief": {
+    "tithi": "Krishna Paksha, Tithi 8",
+    "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
+    "ayanamsha_deg": 23.7198,
+    "lagna": {
+      "sign": "Virgo",
+      "deg_in_sign": 19.973,
+      "lord": "Mercury"
+    },
+    "janma_rashi": {
+      "sign": "Aquarius"
+    },
+    "janma_nakshatra": {
+      "name": "Purva Bhadrapada",
+      "lord": "Jupiter",
+      "deity": "Aja Ekapada",
+      "pada": 2,
+      "quality": "spiritual fire, intensity, idealism, eccentric vision"
+    },
+    "atmakaraka": {
+      "planet": "Venus",
+      "deg": 25.383,
+      "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
+    },
+    "sade_sati": {
+      "active": true,
+      "phase": "setting (Saturn in the sign after your Moon sign)",
+      "note": "Saturn's 7.5-yr transit over natal Moon \u00b11 sign; challenging but transformative"
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Gemini",
+        "deg_in_sign": 0.672,
+        "abs_lon": 60.672,
+        "house": 10,
+        "retrograde": false,
+        "rashi_lord": "Mercury",
+        "nakshatra": "Mrigashira",
+        "nakshatra_lord": "Mars",
+        "pada": 3,
+        "karaka": "Atma (soul), father, authority, vitality, government"
+      },
+      "Moon": {
+        "sign": "Aquarius",
+        "deg_in_sign": 25.229,
+        "abs_lon": 325.229,
+        "house": 6,
+        "retrograde": false,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Purva Bhadrapada",
+        "nakshatra_lord": "Jupiter",
+        "pada": 2,
+        "karaka": "mind, mother, emotions, the public, nourishment"
+      },
+      "Mercury": {
+        "sign": "Taurus",
+        "deg_in_sign": 12.447,
+        "abs_lon": 42.447,
+        "house": 9,
+        "retrograde": false,
+        "rashi_lord": "Venus",
+        "nakshatra": "Rohini",
+        "nakshatra_lord": "Moon",
+        "pada": 1,
+        "karaka": "speech, intellect, business, education"
+      },
+      "Venus": {
+        "sign": "Aries",
+        "deg_in_sign": 25.383,
+        "abs_lon": 25.383,
+        "house": 8,
+        "retrograde": false,
+        "rashi_lord": "Mars",
+        "nakshatra": "Bharani",
+        "nakshatra_lord": "Venus",
+        "pada": 4,
+        "karaka": "spouse, love, luxury, art, vehicles, pleasure"
+      },
+      "Mars": {
+        "sign": "Pisces",
+        "deg_in_sign": 17.511,
+        "abs_lon": 347.511,
+        "house": 7,
+        "retrograde": false,
+        "rashi_lord": "Jupiter",
+        "nakshatra": "Revati",
+        "nakshatra_lord": "Mercury",
+        "pada": 1,
+        "karaka": "energy, siblings, courage, land, conflict"
+      },
+      "Jupiter": {
+        "sign": "Gemini",
+        "deg_in_sign": 22.221,
+        "abs_lon": 82.221,
+        "house": 10,
+        "retrograde": false,
+        "rashi_lord": "Mercury",
+        "nakshatra": "Punarvasu",
+        "nakshatra_lord": "Jupiter",
+        "pada": 1,
+        "karaka": "wisdom, children, wealth, dharma, the guru"
+      },
+      "Saturn": {
+        "sign": "Capricorn",
+        "deg_in_sign": 0.279,
+        "abs_lon": 270.279,
+        "house": 5,
+        "retrograde": true,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Uttara Ashadha",
+        "nakshatra_lord": "Sun",
+        "pada": 2,
+        "karaka": "longevity, discipline, suffering, service, karma",
+        "dignity": "own sign"
+      },
+      "Rahu": {
+        "sign": "Capricorn",
+        "deg_in_sign": 15.959,
+        "abs_lon": 285.959,
+        "house": 5,
+        "retrograde": true,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Shravana",
+        "nakshatra_lord": "Moon",
+        "pada": 2,
+        "karaka": "obsession, foreign things, illusion, sudden gain, ambition"
+      },
+      "Ketu": {
+        "sign": "Cancer",
+        "deg_in_sign": 15.959,
+        "abs_lon": 105.959,
+        "house": 11,
+        "retrograde": true,
+        "rashi_lord": "Moon",
+        "nakshatra": "Pushya",
+        "nakshatra_lord": "Saturn",
+        "pada": 4,
+        "karaka": "liberation, spirituality, loss, past-life skill, moksha"
+      }
+    },
+    "vimshottari_dasha": {
+      "birth_dasha_lord": "Jupiter",
+      "current_mahadasha": {
+        "lord": "Mercury",
+        "start": "2019-03-07",
+        "end": "2036-03-06",
+        "years": 17,
+        "is_current": true
+      },
+      "current_antardasha": {
+        "lord": "Moon",
+        "start": "2026-04-06",
+        "end": "2027-09-05",
+        "is_current": true
+      },
+      "maha_timeline": [
+        {
+          "lord": "Jupiter",
+          "start": "1984-03-06",
+          "end": "2000-03-06",
+          "years": 16,
+          "is_current": false
+        },
+        {
+          "lord": "Saturn",
+          "start": "2000-03-06",
+          "end": "2019-03-07",
+          "years": 19,
+          "is_current": false
+        },
+        {
+          "lord": "Mercury",
+          "start": "2019-03-07",
+          "end": "2036-03-06",
+          "years": 17,
+          "is_current": true
+        },
+        {
+          "lord": "Ketu",
+          "start": "2036-03-06",
+          "end": "2043-03-07",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2043-03-07",
+          "end": "2063-03-07",
+          "years": 20,
+          "is_current": false
+        },
+        {
+          "lord": "Sun",
+          "start": "2063-03-07",
+          "end": "2069-03-06",
+          "years": 6,
+          "is_current": false
+        },
+        {
+          "lord": "Moon",
+          "start": "2069-03-06",
+          "end": "2079-03-07",
+          "years": 10,
+          "is_current": false
+        },
+        {
+          "lord": "Mars",
+          "start": "2079-03-07",
+          "end": "2086-03-07",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2086-03-07",
+          "end": "2104-03-07",
+          "years": 18,
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2104-03-07",
+          "end": "2120-03-07",
+          "years": 16,
+          "is_current": false
+        }
+      ],
+      "antardasha_in_current_maha": [
+        {
+          "lord": "Mercury",
+          "start": "2019-03-07",
+          "end": "2021-08-02",
+          "is_current": false
+        },
+        {
+          "lord": "Ketu",
+          "start": "2021-08-02",
+          "end": "2022-07-30",
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2022-07-30",
+          "end": "2025-05-30",
+          "is_current": false
+        },
+        {
+          "lord": "Sun",
+          "start": "2025-05-30",
+          "end": "2026-04-06",
+          "is_current": false
+        },
+        {
+          "lord": "Moon",
+          "start": "2026-04-06",
+          "end": "2027-09-05",
+          "is_current": true
+        },
+        {
+          "lord": "Mars",
+          "start": "2027-09-05",
+          "end": "2028-09-01",
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2028-09-01",
+          "end": "2031-03-22",
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2031-03-22",
+          "end": "2033-06-27",
+          "is_current": false
+        },
+        {
+          "lord": "Saturn",
+          "start": "2033-06-27",
+          "end": "2036-03-06",
+          "is_current": false
+        }
+      ]
+    },
+    "yogas": [],
+    "house_meanings": {
+      "1": "Tanu \u2014 self, body, personality, life-direction",
+      "2": "Dhana \u2014 wealth, family, speech, food, early life",
+      "3": "Sahaja \u2014 courage, siblings, effort, skills, communication",
+      "4": "Sukha \u2014 mother, home, happiness, vehicles, heart, schooling",
+      "5": "Putra \u2014 children, intelligence, romance, past-life merit (purva punya)",
+      "6": "Ari \u2014 enemies, debt, disease, service, daily work, obstacles overcome",
+      "7": "Yuvati \u2014 spouse, partnership, business, the public, travel",
+      "8": "Ayur \u2014 longevity, transformation, the hidden, inheritance, sudden events",
+      "9": "Bhagya \u2014 fortune, dharma, father, guru, higher learning, pilgrimage",
+      "10": "Karma \u2014 career, status, reputation, action in the world",
+      "11": "Labha \u2014 gains, income, networks, elder siblings, fulfilment of desire",
+      "12": "Vyaya \u2014 loss, expense, foreign lands, solitude, liberation, the bed"
+    }
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-15 18:30",
+    "julian_day": 2448058.27083,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Demo",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "lat": 40.7128,
+    "lng": -74.006,
+    "tz": "America/New_York",
+    "gender": "male"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/New_York",
+    "utc_offset_applied": -4.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Pisces",
+      "ascendant": "Libra"
+    }
+  },
+  "mode": "ziwei_year",
+  "ziwei_year": {
+    "system": "Zi Wei Dou Shu (\u7d2b\u5fae\u6597\u6578), Korean lunar calendar: yearly chart (\u6d41\u5e74, \uc720\ub144)",
+    "rules": {
+      "lunar_calendar": "Korean (KASI), 1939-12-11 to 2050-12-13",
+      "year_boundary": "lunar_new_year",
+      "leap_month": "split",
+      "late_zi": "next_day",
+      "geng": "yin_tong",
+      "ren": "zuo_fu",
+      "birth_time": "local clock time as given, no true solar time or daylight saving correction",
+      "yearly_life_palace": "the palace on the branch of the year (\u592a\u6b72)",
+      "yearly_transformations": "by the stem of the year"
+    },
+    "year": {
+      "year": 2027,
+      "stem_branch": "\u4e01\u672a",
+      "begins": "2027-02-07",
+      "ends": "2028-01-26"
+    },
+    "nominal_age": 38,
+    "yearly_life_palace": {
+      "palace": "Wealth",
+      "branch": "\u672a"
+    },
+    "transformations": {
+      "hua_lu": {
+        "name": "Tai Yin",
+        "han": "\u592a\u9670",
+        "ko": "\ud0dc\uc74c",
+        "palace": "Spouse",
+        "branch": "\u9149",
+        "yearly_palace": "Fortune"
+      },
+      "hua_quan": {
+        "name": "Tian Tong",
+        "han": "\u5929\u540c",
+        "ko": "\ucc9c\ub3d9",
+        "palace": "Career",
+        "branch": "\u536f",
+        "yearly_palace": "Wealth"
+      },
+      "hua_ke": {
+        "name": "Tian Ji",
+        "han": "\u5929\u6a5f",
+        "ko": "\ucc9c\uae30",
+        "palace": "Wealth",
+        "branch": "\u672a",
+        "yearly_palace": "Life"
+      },
+      "hua_ji": {
+        "name": "Ju Men",
+        "han": "\u5de8\u9580",
+        "ko": "\uac70\ubb38",
+        "palace": "Life",
+        "branch": "\u4ea5",
+        "yearly_palace": "Career"
+      }
+    },
+    "yearly_stars": [
+      {
+        "name": "Lu Cun",
+        "han": "\u797f\u5b58",
+        "ko": "\ub179\uc874",
+        "palace": "Health",
+        "branch": "\u5348",
+        "yearly_palace": "Siblings"
+      },
+      {
+        "name": "Qing Yang",
+        "han": "\u64ce\u7f8a",
+        "ko": "\uacbd\uc591",
+        "palace": "Wealth",
+        "branch": "\u672a",
+        "yearly_palace": "Life"
+      },
+      {
+        "name": "Tuo Luo",
+        "han": "\u9640\u7f85",
+        "ko": "\ud0c0\ub77c",
+        "palace": "Travel",
+        "branch": "\u5df3",
+        "yearly_palace": "Spouse"
+      }
+    ],
+    "decades": [
+      {
+        "direction": "forward",
+        "palace": "Property",
+        "branch": "\u5bc5",
+        "start_age": 35,
+        "end_age": 44,
+        "start_year": 2024,
+        "end_year": 2033,
+        "stem_branch": "\u620a\u5bc5",
+        "transformations": {
+          "hua_lu": {
+            "name": "Tan Lang",
+            "han": "\u8caa\u72fc",
+            "ko": "\ud0d0\ub791",
+            "palace": "Siblings",
+            "branch": "\u620c"
+          },
+          "hua_quan": {
+            "name": "Tai Yin",
+            "han": "\u592a\u9670",
+            "ko": "\ud0dc\uc74c",
+            "palace": "Spouse",
+            "branch": "\u9149"
+          },
+          "hua_ke": {
+            "name": "You Bi",
+            "han": "\u53f3\u5f3c",
+            "ko": "\uc6b0\ud544",
+            "palace": "Health",
+            "branch": "\u5348"
+          },
+          "hua_ji": {
+            "name": "Tian Ji",
+            "han": "\u5929\u6a5f",
+            "ko": "\ucc9c\uae30",
+            "palace": "Wealth",
+            "branch": "\u672a"
+          }
+        }
+      }
+    ],
+    "palaces": [
+      {
+        "palace": "Life",
+        "han": "\u547d\u5bae",
+        "ko": "\uba85\uad81",
+        "branch": "\u672a",
+        "birth_palace": "Wealth",
+        "major_stars": [
+          "Tian Ji"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Tuo Luo",
+          "Tian Yue"
+        ],
+        "marks": [
+          {
+            "layer": "decade",
+            "transformation": "hua_ji",
+            "star": "Tian Ji"
+          },
+          {
+            "layer": "year",
+            "transformation": "hua_ke",
+            "star": "Tian Ji"
+          }
+        ]
+      },
+      {
+        "palace": "Siblings",
+        "han": "\u5144\u5f1f\u5bae",
+        "ko": "\ud615\uc81c\uad81",
+        "branch": "\u5348",
+        "birth_palace": "Health",
+        "major_stars": [
+          "Po Jun"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "You Bi"
+        ],
+        "marks": [
+          {
+            "layer": "decade",
+            "transformation": "hua_ke",
+            "star": "You Bi"
+          }
+        ]
+      },
+      {
+        "palace": "Spouse",
+        "han": "\u592b\u59bb\u5bae",
+        "ko": "\ubd80\ucc98\uad81",
+        "branch": "\u5df3",
+        "birth_palace": "Travel",
+        "major_stars": [
+          "Tai Yang"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [],
+        "marks": [
+          {
+            "layer": "birth",
+            "transformation": "hua_lu",
+            "star": "Tai Yang"
+          }
+        ]
+      },
+      {
+        "palace": "Children",
+        "han": "\u5b50\u5973\u5bae",
+        "ko": "\uc790\ub140\uad81",
+        "branch": "\u8fb0",
+        "birth_palace": "Friends",
+        "major_stars": [
+          "Wu Qu"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [],
+        "marks": [
+          {
+            "layer": "birth",
+            "transformation": "hua_quan",
+            "star": "Wu Qu"
+          }
+        ]
+      },
+      {
+        "palace": "Wealth",
+        "han": "\u8ca1\u5e1b\u5bae",
+        "ko": "\uc7ac\ubc31\uad81",
+        "branch": "\u536f",
+        "birth_palace": "Career",
+        "major_stars": [
+          "Tian Tong"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Wen Chang",
+          "Tian Xi"
+        ],
+        "marks": [
+          {
+            "layer": "birth",
+            "transformation": "hua_ji",
+            "star": "Tian Tong"
+          },
+          {
+            "layer": "year",
+            "transformation": "hua_quan",
+            "star": "Tian Tong"
+          }
+        ]
+      },
+      {
+        "palace": "Health",
+        "han": "\u75be\u5384\u5bae",
+        "ko": "\uc9c8\uc561\uad81",
+        "branch": "\u5bc5",
+        "birth_palace": "Property",
+        "major_stars": [
+          "Qi Sha"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [],
+        "marks": []
+      },
+      {
+        "palace": "Travel",
+        "han": "\u9077\u79fb\u5bae",
+        "ko": "\ucc9c\uc774\uad81",
+        "branch": "\u4e11",
+        "birth_palace": "Fortune",
+        "major_stars": [
+          "Tian Liang"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Tian Kui"
+        ],
+        "marks": []
+      },
+      {
+        "palace": "Friends",
+        "han": "\u5974\u50d5\u5bae",
+        "ko": "\ub178\ubcf5\uad81",
+        "branch": "\u5b50",
+        "birth_palace": "Parents",
+        "major_stars": [
+          "Lian Zhen",
+          "Tian Xiang"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [],
+        "marks": []
+      },
+      {
+        "palace": "Career",
+        "han": "\u5b98\u797f\u5bae",
+        "ko": "\uad00\ub85d\uad81",
+        "branch": "\u4ea5",
+        "birth_palace": "Life",
+        "major_stars": [
+          "Ju Men"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Wen Qu"
+        ],
+        "marks": [
+          {
+            "layer": "year",
+            "transformation": "hua_ji",
+            "star": "Ju Men"
+          }
+        ]
+      },
+      {
+        "palace": "Property",
+        "han": "\u7530\u5b85\u5bae",
+        "ko": "\uc804\ud0dd\uad81",
+        "branch": "\u620c",
+        "birth_palace": "Siblings",
+        "major_stars": [
+          "Tan Lang"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Ling Xing"
+        ],
+        "marks": [
+          {
+            "layer": "decade",
+            "transformation": "hua_lu",
+            "star": "Tan Lang"
+          }
+        ]
+      },
+      {
+        "palace": "Fortune",
+        "han": "\u798f\u5fb7\u5bae",
+        "ko": "\ubcf5\ub355\uad81",
+        "branch": "\u9149",
+        "birth_palace": "Spouse",
+        "major_stars": [
+          "Tai Yin"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Qing Yang",
+          "Hong Luan"
+        ],
+        "marks": [
+          {
+            "layer": "birth",
+            "transformation": "hua_ke",
+            "star": "Tai Yin"
+          },
+          {
+            "layer": "decade",
+            "transformation": "hua_quan",
+            "star": "Tai Yin"
+          },
+          {
+            "layer": "year",
+            "transformation": "hua_lu",
+            "star": "Tai Yin"
+          }
+        ]
+      },
+      {
+        "palace": "Parents",
+        "han": "\u7236\u6bcd\u5bae",
+        "ko": "\ubd80\ubaa8\uad81",
+        "branch": "\u7533",
+        "birth_palace": "Children",
+        "major_stars": [
+          "Zi Wei",
+          "Tian Fu"
+        ],
+        "borrowed_stars": [],
+        "minor_stars": [
+          "Zuo Fu",
+          "Lu Cun",
+          "Huo Xing",
+          "Tian Ma"
+        ],
+        "marks": []
+      }
+    ],
+    "warnings": [
+      {
+        "rule": "geng",
+        "message": "the four transformations of \u5e9a years differ between editions (applied here: yin_tong)"
+      },
+      {
+        "topic": "daylight_saving",
+        "message": "daylight saving time was in force; the clock time is used as given, and standard time may fall in another two-hour period"
+      }
+    ]
+  }
+}

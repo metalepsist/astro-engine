@@ -1,0 +1,366 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "panchang",
+  "panchang": {
+    "tithi": {
+      "num": 10,
+      "name": "Dashami",
+      "paksha": "Krishna",
+      "note": "Krishna Paksha, Tithi 10 (Dashami)"
+    },
+    "nakshatra": {
+      "name": "Swati",
+      "lord": "Rahu",
+      "pada": 3
+    },
+    "yoga": {
+      "name": "Sukarma",
+      "nature": "auspicious \u2014 good actions, charity, virtuous deeds",
+      "note": "Sun-Moon combined longitude determines the Yoga"
+    },
+    "karana": {
+      "name": "Vishti",
+      "nature": "inauspicious (Bhadra) \u2014 avoid all auspicious activities",
+      "note": "Half-tithi Karana: Vishti"
+    }
+  },
+  "vedic_brief": {
+    "tithi": "Krishna Paksha, Tithi 10",
+    "system": "Vedic / Jyotisha \u2014 Lahiri sidereal, whole-sign (rashi) houses",
+    "ayanamsha_deg": 23.853,
+    "lagna": {
+      "sign": "Sagittarius",
+      "deg_in_sign": 16.146,
+      "lord": "Jupiter"
+    },
+    "janma_rashi": {
+      "sign": "Libra"
+    },
+    "janma_nakshatra": {
+      "name": "Swati",
+      "lord": "Rahu",
+      "deity": "Vayu",
+      "pada": 3,
+      "quality": "independence, flexibility, trade, self-made movement"
+    },
+    "atmakaraka": {
+      "planet": "Saturn",
+      "deg": 16.52,
+      "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
+    },
+    "sade_sati": {
+      "active": false,
+      "phase": null,
+      "note": "Saturn's 7.5-yr transit over natal Moon \u00b11 sign; challenging but transformative"
+    },
+    "planets": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "deg_in_sign": 16.146,
+        "abs_lon": 256.146,
+        "house": 1,
+        "retrograde": false,
+        "rashi_lord": "Jupiter",
+        "nakshatra": "Purva Ashadha",
+        "nakshatra_lord": "Venus",
+        "pada": 1,
+        "karaka": "Atma (soul), father, authority, vitality, government"
+      },
+      "Moon": {
+        "sign": "Libra",
+        "deg_in_sign": 14.978,
+        "abs_lon": 194.978,
+        "house": 11,
+        "retrograde": false,
+        "rashi_lord": "Venus",
+        "nakshatra": "Swati",
+        "nakshatra_lord": "Rahu",
+        "pada": 3,
+        "karaka": "mind, mother, emotions, the public, nourishment"
+      },
+      "Mercury": {
+        "sign": "Sagittarius",
+        "deg_in_sign": 7.471,
+        "abs_lon": 247.471,
+        "house": 1,
+        "retrograde": false,
+        "rashi_lord": "Jupiter",
+        "nakshatra": "Mula",
+        "nakshatra_lord": "Ketu",
+        "pada": 3,
+        "karaka": "speech, intellect, business, education"
+      },
+      "Venus": {
+        "sign": "Scorpio",
+        "deg_in_sign": 7.273,
+        "abs_lon": 217.273,
+        "house": 12,
+        "retrograde": false,
+        "rashi_lord": "Mars",
+        "nakshatra": "Anuradha",
+        "nakshatra_lord": "Saturn",
+        "pada": 2,
+        "karaka": "spouse, love, luxury, art, vehicles, pleasure"
+      },
+      "Mars": {
+        "sign": "Aquarius",
+        "deg_in_sign": 3.832,
+        "abs_lon": 303.832,
+        "house": 3,
+        "retrograde": false,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Dhanishtha",
+        "nakshatra_lord": "Mars",
+        "pada": 4,
+        "karaka": "energy, siblings, courage, land, conflict"
+      },
+      "Jupiter": {
+        "sign": "Aries",
+        "deg_in_sign": 1.409,
+        "abs_lon": 1.409,
+        "house": 5,
+        "retrograde": false,
+        "rashi_lord": "Mars",
+        "nakshatra": "Ashwini",
+        "nakshatra_lord": "Ketu",
+        "pada": 1,
+        "karaka": "wisdom, children, wealth, dharma, the guru"
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "deg_in_sign": 16.52,
+        "abs_lon": 16.52,
+        "house": 5,
+        "retrograde": true,
+        "rashi_lord": "Mars",
+        "nakshatra": "Bharani",
+        "nakshatra_lord": "Venus",
+        "pada": 1,
+        "karaka": "longevity, discipline, suffering, service, karma",
+        "dignity": "debilitated"
+      },
+      "Rahu": {
+        "sign": "Cancer",
+        "deg_in_sign": 11.21,
+        "abs_lon": 101.21,
+        "house": 8,
+        "retrograde": true,
+        "rashi_lord": "Moon",
+        "nakshatra": "Pushya",
+        "nakshatra_lord": "Saturn",
+        "pada": 3,
+        "karaka": "obsession, foreign things, illusion, sudden gain, ambition"
+      },
+      "Ketu": {
+        "sign": "Capricorn",
+        "deg_in_sign": 11.21,
+        "abs_lon": 281.21,
+        "house": 2,
+        "retrograde": true,
+        "rashi_lord": "Saturn",
+        "nakshatra": "Shravana",
+        "nakshatra_lord": "Moon",
+        "pada": 1,
+        "karaka": "liberation, spirituality, loss, past-life skill, moksha"
+      }
+    },
+    "vimshottari_dasha": {
+      "birth_dasha_lord": "Rahu",
+      "current_mahadasha": {
+        "lord": "Saturn",
+        "start": "2022-10-12",
+        "end": "2041-10-12",
+        "years": 19,
+        "is_current": true
+      },
+      "current_antardasha": {
+        "lord": "Mercury",
+        "start": "2025-10-14",
+        "end": "2028-06-23",
+        "is_current": true
+      },
+      "maha_timeline": [
+        {
+          "lord": "Rahu",
+          "start": "1988-10-12",
+          "end": "2006-10-12",
+          "years": 18,
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2006-10-12",
+          "end": "2022-10-12",
+          "years": 16,
+          "is_current": false
+        },
+        {
+          "lord": "Saturn",
+          "start": "2022-10-12",
+          "end": "2041-10-12",
+          "years": 19,
+          "is_current": true
+        },
+        {
+          "lord": "Mercury",
+          "start": "2041-10-12",
+          "end": "2058-10-12",
+          "years": 17,
+          "is_current": false
+        },
+        {
+          "lord": "Ketu",
+          "start": "2058-10-12",
+          "end": "2065-10-12",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2065-10-12",
+          "end": "2085-10-12",
+          "years": 20,
+          "is_current": false
+        },
+        {
+          "lord": "Sun",
+          "start": "2085-10-12",
+          "end": "2091-10-12",
+          "years": 6,
+          "is_current": false
+        },
+        {
+          "lord": "Moon",
+          "start": "2091-10-12",
+          "end": "2101-10-13",
+          "years": 10,
+          "is_current": false
+        },
+        {
+          "lord": "Mars",
+          "start": "2101-10-13",
+          "end": "2108-10-13",
+          "years": 7,
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2108-10-13",
+          "end": "2126-10-13",
+          "years": 18,
+          "is_current": false
+        }
+      ],
+      "antardasha_in_current_maha": [
+        {
+          "lord": "Saturn",
+          "start": "2022-10-12",
+          "end": "2025-10-14",
+          "is_current": false
+        },
+        {
+          "lord": "Mercury",
+          "start": "2025-10-14",
+          "end": "2028-06-23",
+          "is_current": true
+        },
+        {
+          "lord": "Ketu",
+          "start": "2028-06-23",
+          "end": "2029-08-02",
+          "is_current": false
+        },
+        {
+          "lord": "Venus",
+          "start": "2029-08-02",
+          "end": "2032-10-02",
+          "is_current": false
+        },
+        {
+          "lord": "Sun",
+          "start": "2032-10-02",
+          "end": "2033-09-14",
+          "is_current": false
+        },
+        {
+          "lord": "Moon",
+          "start": "2033-09-14",
+          "end": "2035-04-15",
+          "is_current": false
+        },
+        {
+          "lord": "Mars",
+          "start": "2035-04-15",
+          "end": "2036-05-24",
+          "is_current": false
+        },
+        {
+          "lord": "Rahu",
+          "start": "2036-05-24",
+          "end": "2039-03-31",
+          "is_current": false
+        },
+        {
+          "lord": "Jupiter",
+          "start": "2039-03-31",
+          "end": "2041-10-11",
+          "is_current": false
+        }
+      ]
+    },
+    "yogas": [
+      {
+        "name": "Budha-Aditya Yoga",
+        "rule": "Sun and Mercury conjoined in the same sign",
+        "effect": "sharp intellect, communication skill, administrative talent (weakened if Mercury combust)"
+      }
+    ],
+    "house_meanings": {
+      "1": "Tanu \u2014 self, body, personality, life-direction",
+      "2": "Dhana \u2014 wealth, family, speech, food, early life",
+      "3": "Sahaja \u2014 courage, siblings, effort, skills, communication",
+      "4": "Sukha \u2014 mother, home, happiness, vehicles, heart, schooling",
+      "5": "Putra \u2014 children, intelligence, romance, past-life merit (purva punya)",
+      "6": "Ari \u2014 enemies, debt, disease, service, daily work, obstacles overcome",
+      "7": "Yuvati \u2014 spouse, partnership, business, the public, travel",
+      "8": "Ayur \u2014 longevity, transformation, the hidden, inheritance, sudden events",
+      "9": "Bhagya \u2014 fortune, dharma, father, guru, higher learning, pilgrimage",
+      "10": "Karma \u2014 career, status, reputation, action in the world",
+      "11": "Labha \u2014 gains, income, networks, elder siblings, fulfilment of desire",
+      "12": "Vyaya \u2014 loss, expense, foreign lands, solitude, liberation, the bed"
+    }
+  }
+}

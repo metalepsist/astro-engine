@@ -1,0 +1,251 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "tibetan_year",
+  "tibetan_year": {
+    "system": "Tibetan elemental astrology ('byung-rtsis), Phugpa calendar",
+    "year_basis": "month_11",
+    "birth_year": {
+      "year": 1985,
+      "name": "Wood-Ox",
+      "animal": "Ox",
+      "gender": "female",
+      "polarity": "Yin",
+      "elements": {
+        "life_force": "Earth",
+        "body": "Iron",
+        "power": "Wood",
+        "luck": "Water",
+        "soul": "Fire"
+      },
+      "mewa": {
+        "body": {
+          "number": 6,
+          "color": "white",
+          "element": "Iron",
+          "direction": "NW"
+        },
+        "life": {
+          "number": 3,
+          "color": "blue",
+          "element": "Water",
+          "direction": "E"
+        },
+        "power": {
+          "number": 9,
+          "color": "maroon",
+          "element": "Fire",
+          "direction": "S"
+        }
+      },
+      "periods": {
+        "month_11": {
+          "start": "1984-12-23",
+          "end": "1985-12-11"
+        },
+        "losar": {
+          "start": "1985-02-20",
+          "end": "1986-02-08"
+        }
+      }
+    },
+    "target_year": {
+      "year": 2027,
+      "name": "Fire-Sheep",
+      "animal": "Sheep",
+      "gender": "female",
+      "polarity": "Yin",
+      "elements": {
+        "life_force": "Earth",
+        "body": "Water",
+        "power": "Fire",
+        "luck": "Fire",
+        "soul": "Fire"
+      },
+      "mewa": {
+        "body": {
+          "number": 9,
+          "color": "maroon",
+          "element": "Fire",
+          "direction": "S"
+        },
+        "life": {
+          "number": 6,
+          "color": "white",
+          "element": "Iron",
+          "direction": "NW"
+        },
+        "power": {
+          "number": 3,
+          "color": "blue",
+          "element": "Water",
+          "direction": "E"
+        }
+      },
+      "periods": {
+        "month_11": {
+          "start": "2026-12-09",
+          "end": "2027-12-27"
+        },
+        "losar": {
+          "start": "2027-02-07",
+          "end": "2028-02-25"
+        }
+      }
+    },
+    "forces": {
+      "life_force": {
+        "tibetan": "srog",
+        "reads": "vitality, danger to life",
+        "birth_element": "Earth",
+        "year_element": "Earth",
+        "relation": "same",
+        "stones": {
+          "white": 1,
+          "black": 0,
+          "symbol": "\u25cb",
+          "meaning": "slightly good"
+        }
+      },
+      "body": {
+        "tibetan": "lus",
+        "reads": "health and physical harm",
+        "birth_element": "Iron",
+        "year_element": "Water",
+        "relation": "child",
+        "stones": {
+          "white": 1,
+          "black": 1,
+          "symbol": "\u25cb\u25cf",
+          "meaning": "neutral"
+        }
+      },
+      "power": {
+        "tibetan": "dbang thang",
+        "reads": "success in work, business, wealth",
+        "birth_element": "Wood",
+        "year_element": "Fire",
+        "relation": "child",
+        "stones": {
+          "white": 1,
+          "black": 1,
+          "symbol": "\u25cb\u25cf",
+          "meaning": "neutral"
+        }
+      },
+      "luck": {
+        "tibetan": "klung rta",
+        "reads": "general fortune, travel, reputation",
+        "birth_element": "Water",
+        "year_element": "Fire",
+        "relation": "friend",
+        "stones": {
+          "white": 2,
+          "black": 0,
+          "symbol": "\u25cb\u25cb",
+          "meaning": "good"
+        }
+      },
+      "soul": {
+        "tibetan": "bla",
+        "reads": "stability of one's centre of life",
+        "birth_element": "Fire",
+        "year_element": "Fire",
+        "relation": "same",
+        "stones": {
+          "white": 0,
+          "black": 1,
+          "symbol": "\u25cf",
+          "meaning": "slightly bad"
+        }
+      }
+    },
+    "animal_relation": {
+      "animals": [
+        "Ox",
+        "Sheep"
+      ],
+      "distance": 6,
+      "tibetan": "bdun zur",
+      "meaning": "seventh-removed aspect (opposite sign)",
+      "stones": {
+        "white": 0,
+        "black": 3,
+        "symbol": "\u25cf\u25cf\u25cf"
+      },
+      "source_note": "stone marks from one source only (tibastro.be, sign relations)"
+    },
+    "obstacle_year": {
+      "is_obstacle_year": true,
+      "own_sign_year": false,
+      "opposite_sign_year": true
+    },
+    "age": {
+      "nominal_age": 43,
+      "gender": "female",
+      "parkha": {
+        "male": {
+          "name": "dwa",
+          "sign": "iron",
+          "direction": "W"
+        },
+        "female": {
+          "name": "dwa",
+          "sign": "iron",
+          "direction": "W"
+        }
+      }
+    },
+    "boundary": {
+      "tibetan_day": "1985-11-03",
+      "year_by_basis": {
+        "month_11": 1985,
+        "losar": 1985
+      },
+      "bases_differ": false,
+      "days_from_year_change": {
+        "month_11": -39,
+        "losar": -98
+      },
+      "near_boundary": false,
+      "timezone_sensitive": false,
+      "notes": []
+    },
+    "other_basis": {
+      "year_basis": "losar",
+      "differs": false,
+      "result": null
+    }
+  }
+}

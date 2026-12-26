@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1990-06-21 10:00",
+    "julian_day": 2448063.91667,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 1990,
+    "month": 6,
+    "day": 21,
+    "hour": 12,
+    "minute": 0,
+    "lat": 69.6492,
+    "lng": 18.9553,
+    "tz": "Europe/Oslo",
+    "gender": "man"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Europe/Oslo",
+    "utc_offset_applied": 2.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Gemini",
+      "moon": "Gemini",
+      "ascendant": "Virgo"
+    }
+  },
+  "mode": "moon_phase",
+  "moon_phase": {
+    "phase": "Waning Crescent",
+    "illumination": 2.8,
+    "age_days": 27.95,
+    "elongation_deg": 340.74,
+    "moon_sign": "Gemini",
+    "moon_degree": 10.519,
+    "cycle_meaning": "surrender, rest, reflection, preparation for renewal",
+    "note": "The Moon is in Waning Crescent phase at 2.8% illumination in Gemini. surrender, rest, reflection, preparation for renewal."
+  },
+  "upcoming_moon_phases": []
+}

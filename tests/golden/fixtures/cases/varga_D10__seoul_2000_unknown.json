@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown \u2014 defaulted to local noon; houses/Asc/Moon-degree are approximate",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "varga",
+  "varga": {
+    "system": "Varga D10 (Dasamsa)",
+    "note": "Career, profession, public status",
+    "varga": "D10",
+    "divisions": 10,
+    "varga_lagna": "Virgo",
+    "planets": {
+      "Sun": {
+        "longitude": 151.146,
+        "sign": "Virgo",
+        "degree_in_sign": 1.15
+      },
+      "Moon": {
+        "longitude": 302.978,
+        "sign": "Aquarius",
+        "degree_in_sign": 2.98
+      },
+      "Mercury": {
+        "longitude": 61.471,
+        "sign": "Gemini",
+        "degree_in_sign": 1.47
+      },
+      "Venus": {
+        "longitude": 151.273,
+        "sign": "Virgo",
+        "degree_in_sign": 1.27
+      },
+      "Mars": {
+        "longitude": 210.832,
+        "sign": "Scorpio",
+        "degree_in_sign": 0.83
+      },
+      "Jupiter": {
+        "longitude": 1.409,
+        "sign": "Aries",
+        "degree_in_sign": 1.41
+      },
+      "Saturn": {
+        "longitude": 151.52,
+        "sign": "Virgo",
+        "degree_in_sign": 1.52
+      },
+      "North Node": {
+        "longitude": 182.21,
+        "sign": "Libra",
+        "degree_in_sign": 2.21
+      },
+      "South Node": {
+        "longitude": 2.21,
+        "sign": "Aries",
+        "degree_in_sign": 2.21
+      }
+    },
+    "backend": "builtin"
+  }
+}

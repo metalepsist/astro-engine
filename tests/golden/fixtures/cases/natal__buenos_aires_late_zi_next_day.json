@@ -1,0 +1,294 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1972-07-21 02:30",
+    "julian_day": 2441519.60417,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+  },
+  "input": {
+    "name": null,
+    "year": 1972,
+    "month": 7,
+    "day": 20,
+    "hour": 23,
+    "minute": 30,
+    "lat": -34.6037,
+    "lng": -58.3816,
+    "tz": "America/Argentina/Buenos_Aires",
+    "gender": "m"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "America/Argentina/Buenos_Aires",
+    "utc_offset_applied": -3.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Cancer",
+      "moon": "Scorpio",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "natal",
+  "charts": {
+    "bazi": {
+      "system": "Chinese BaZi \u2014 Four Pillars of Destiny (solar-term corrected)",
+      "solar_year_used": 1972,
+      "four_pillars": {
+        "year": {
+          "stem": {
+            "han": "\u58ec",
+            "pinyin": "R\u00e9n",
+            "element": "Water",
+            "polarity": "Yang",
+            "nature": "the ocean/river \u2014 strategic, resourceful, flowing"
+          },
+          "branch": {
+            "han": "\u5b50",
+            "pinyin": "Z\u01d0",
+            "animal": "Rat",
+            "element": "Water",
+            "hidden_stems": [
+              "Gu\u01d0"
+            ],
+            "hours": "23:00\u201300:59"
+          }
+        },
+        "month": {
+          "stem": {
+            "han": "\u4e01",
+            "pinyin": "D\u012bng",
+            "element": "Fire",
+            "polarity": "Yin",
+            "nature": "the lamp/candle \u2014 focused, refined, illuminating"
+          },
+          "branch": {
+            "han": "\u672a",
+            "pinyin": "W\u00e8i",
+            "animal": "Goat",
+            "element": "Earth",
+            "hidden_stems": [
+              "J\u01d0",
+              "D\u012bng",
+              "Y\u01d0"
+            ],
+            "hours": "13:00\u201314:59"
+          }
+        },
+        "day": {
+          "stem": {
+            "han": "\u7678",
+            "pinyin": "Gu\u01d0",
+            "element": "Water",
+            "polarity": "Yin",
+            "nature": "the rain/mist \u2014 gentle, wise, penetrating, intuitive"
+          },
+          "branch": {
+            "han": "\u4e11",
+            "pinyin": "Ch\u01d2u",
+            "animal": "Ox",
+            "element": "Earth",
+            "hidden_stems": [
+              "J\u01d0",
+              "Gu\u01d0",
+              "X\u012bn"
+            ],
+            "hours": "01:00\u201302:59"
+          }
+        },
+        "hour": {
+          "stem": {
+            "han": "\u58ec",
+            "pinyin": "R\u00e9n",
+            "element": "Water",
+            "polarity": "Yang",
+            "nature": "the ocean/river \u2014 strategic, resourceful, flowing"
+          },
+          "branch": {
+            "han": "\u5b50",
+            "pinyin": "Z\u01d0",
+            "animal": "Rat",
+            "element": "Water",
+            "hidden_stems": [
+              "Gu\u01d0"
+            ],
+            "hours": "23:00\u201300:59"
+          }
+        }
+      },
+      "late_zi": {
+        "rule": "next_day",
+        "applies": true,
+        "other_day_pillar": "\u58ec\u5b50"
+      },
+      "day_master": {
+        "han": "\u7678",
+        "pinyin": "Gu\u01d0",
+        "element": "Water",
+        "polarity": "Yin",
+        "nature": "the rain/mist \u2014 gentle, wise, penetrating, intuitive",
+        "strength": "Strong",
+        "strength_ratio": 0.58
+      },
+      "element_balance": {
+        "Wood": 0.5,
+        "Fire": 1.5,
+        "Earth": 3.0,
+        "Metal": 0.5,
+        "Water": 6.5
+      },
+      "dominant_element": "Water",
+      "weakest_element": "Wood",
+      "favourable_elements": [
+        "Wood",
+        "Fire",
+        "Earth"
+      ],
+      "unfavourable_elements": [
+        "Metal",
+        "Water"
+      ],
+      "useful_god_note": "Day Master is strong \u2014 it benefits from Output, Wealth and Officer elements that channel and balance it.",
+      "element_advice": {
+        "Wood": "Strengthen with growth, learning, nature, green foods, the east, planning; weaken by pruning over-extension.",
+        "Fire": "Strengthen with sunlight, joy, social warmth, red, the south, expression; weaken by cooling impulsiveness.",
+        "Earth": "Strengthen with routine, grounding, yellow/brown foods, the centre, reliability; weaken by avoiding over-worry."
+      },
+      "ten_gods": {
+        "year": "Rob Wealth (\u52ab\u8ca1)",
+        "month": "Indirect Wealth (\u504f\u8ca1)",
+        "hour": "Rob Wealth (\u52ab\u8ca1)"
+      },
+      "luck_start": {
+        "solar_term": {
+          "name": "Li Qiu",
+          "han": "\u7acb\u79cb",
+          "ko": "\uc785\ucd94"
+        },
+        "days_to_term": 17.33,
+        "start_age": {
+          "years": 5,
+          "months": 9,
+          "days": 10
+        },
+        "start_age_rounded": 6,
+        "start_date": "1978-04-30",
+        "rule": "3 days = 1 year, 1 day = 4 months, 1 hour = 5 days",
+        "note": "the solar term is good to about 10 minutes, which moves the start by about a day",
+        "direction_assumed": false
+      },
+      "luck_pillars": [
+        {
+          "age": "5\u201314",
+          "approx_years": "1978\u20131987",
+          "start_date": "1978-04-30",
+          "stem": "W\u00f9",
+          "stem_element": "Earth",
+          "branch": "Monkey",
+          "branch_element": "Metal",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "15\u201324",
+          "approx_years": "1988\u20131997",
+          "start_date": "1988-04-30",
+          "stem": "J\u01d0",
+          "stem_element": "Earth",
+          "branch": "Rooster",
+          "branch_element": "Metal",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "25\u201334",
+          "approx_years": "1998\u20132007",
+          "start_date": "1998-04-30",
+          "stem": "G\u0113ng",
+          "stem_element": "Metal",
+          "branch": "Dog",
+          "branch_element": "Earth",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "35\u201344",
+          "approx_years": "2008\u20132017",
+          "start_date": "2008-04-30",
+          "stem": "X\u012bn",
+          "stem_element": "Metal",
+          "branch": "Pig",
+          "branch_element": "Water",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "45\u201354",
+          "approx_years": "2018\u20132027",
+          "start_date": "2018-04-30",
+          "stem": "R\u00e9n",
+          "stem_element": "Water",
+          "branch": "Rat",
+          "branch_element": "Water",
+          "direction": "forward",
+          "is_current": true
+        },
+        {
+          "age": "55\u201364",
+          "approx_years": "2028\u20132037",
+          "start_date": "2028-04-30",
+          "stem": "Gu\u01d0",
+          "stem_element": "Water",
+          "branch": "Ox",
+          "branch_element": "Earth",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "65\u201374",
+          "approx_years": "2038\u20132047",
+          "start_date": "2038-04-30",
+          "stem": "Ji\u01ce",
+          "stem_element": "Wood",
+          "branch": "Tiger",
+          "branch_element": "Wood",
+          "direction": "forward",
+          "is_current": false
+        },
+        {
+          "age": "75\u201384",
+          "approx_years": "2048\u20132057",
+          "start_date": "2048-04-30",
+          "stem": "Y\u01d0",
+          "stem_element": "Wood",
+          "branch": "Rabbit",
+          "branch_element": "Wood",
+          "direction": "forward",
+          "is_current": false
+        }
+      ],
+      "year_animal": "Rat",
+      "zodiac_compatibility": {
+        "best": [
+          "Dragon",
+          "Monkey",
+          "Ox"
+        ],
+        "clash": "Horse",
+        "harm": "Goat"
+      },
+      "current_year": {
+        "year": 2026,
+        "animal": "Horse",
+        "tai_sui": "Rat clashes (\u6c96) with the Horse year \u2014 expect movement, change, friction; channel it into deliberate transitions."
+      }
+    }
+  },
+  "life_phase": {
+    "current_age": 54.3,
+    "active_milestones": []
+  }
+}
