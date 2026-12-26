@@ -200,13 +200,6 @@ def function_outputs(engine: ModuleType) -> dict[str, Any]:
         out["tai_sui"] = {f"{a}/{b}": e.tai_sui(a, b) for a in animals for b in animals}
 
         out["namakaran"] = [e.namakaran(x * 1.7) for x in range(212)]
-        out["numerology"] = [
-            e.numerology(y, m, d, name)
-            for y in (1900, 1977, 1982, 1999, 2000, 2003, 2024)
-            for m in (1, 2, 9, 11, 12)
-            for d in (1, 9, 11, 22, 29)
-            for name in ("", "Kim Min Ji")
-        ]
         out["life_phase"] = [
             e.life_phase(FROZEN_NOW - timedelta(days=int(age * 365.25)))
             for age in [x * 0.5 for x in range(0, 200)]

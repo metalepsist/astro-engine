@@ -256,10 +256,9 @@ Bhava ruleset.
 
 ### Western baby-naming
 Western baby-naming fads come and go; the most astro-aligned modern trend is
-matching the child's chart to the **name's numerology** (Pythagorean, Chaldean,
-or Vedic) and the **initial letter's zodiacal sign ruler** (Aries = "A" names
-ruled by Mars). Less codified; the agent should be honest this is folk rather
-than classical.
+matching the child's chart to the **initial letter's zodiacal sign ruler**
+(Aries = "A" names ruled by Mars). Less codified; the agent should be honest
+this is folk rather than classical.
 
 ### Business naming
 For a business: cast the **inception chart** (engine `mode:"event"`), find

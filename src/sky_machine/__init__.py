@@ -30,7 +30,6 @@ from .fengshui.common import Facing, Moment
 from .fengshui.flying_stars import flying_star_chart
 from .fengshui.purple_white import purple_white
 from .inputs import normalize_birth, to_utc
-from .numerology import numerology
 from .planets import dignity_western
 from .profile import MODES, calculate_full_profile, event_chart
 from .qimen.chart import qimen_chart
@@ -69,7 +68,7 @@ from .ziwei.relationships import ziwei_compatibility
 from .ziwei.timing import ziwei_year
 from .zodiac import SIGNS, sign_of, whole_sign_house
 
-__version__ = "2.11.0"
+__version__ = "3.0.0"
 
 __all__ = [
     "Facing",
@@ -116,7 +115,6 @@ __all__ = [
     "norm180",
     "norm360",
     "normalize_birth",
-    "numerology",
     "obliquity",
     "panchang_elements",
     "part_of_fortune",

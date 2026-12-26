@@ -8,7 +8,7 @@ description: >-
   with grounded classical rulesets and counsels like a real astrologer. Use for
   horoscopes, natal/birth-chart readings, kundli, zodiac signs, nakshatras,
   compatibility/synastry, daily & yearly transits, vimshottari dasha, four pillars
-  of destiny, solar/lunar returns, navamsa/D9, panchang, moon phases, numerology,
+  of destiny, solar/lunar returns, navamsa/D9, panchang, moon phases,
   aspect patterns (Grand Trine, Yod, T-Square), Part of Fortune, Vertex, and
   "what do the stars say" questions about love, career, money, timing, health, or
   life purpose.
@@ -20,9 +20,8 @@ when_to_use: >-
   synastry, compatibility scoring, auspicious date/muhurta, "what's my luck this
   year", Zi Wei Dou Shu/Purple Star/jami dusu (자미두수), Tibetan or Buddhist astrology, Losar animal, Kalachakra, Mewa,
   Chiron/wounded healer, navamsa, D9 chart, vargottama, panchang, tithi, yoga,
-  karana, moon phase, new moon, full moon, numerology, life path number,
-  personal year, Grand Trine, T-Square, Yod, Kite, Grand Cross, stellium,
-  Part of Fortune, Vertex, fated encounters, or brings a love/career/money/crisis/
+  karana, moon phase, new moon, full moon, Grand Trine,
+  T-Square, Yod, Kite, Grand Cross, stellium, Part of Fortune, Vertex, fated encounters, or brings a love/career/money/crisis/
   health/purpose question through the stars. Also activate for: relocation or
   astrocartography, fertility/children, baby naming/Namakaran, family conflict,
   past lives or South Node/Ketu karma, "will I have kids", corporate/startup/event
@@ -35,7 +34,7 @@ allowed-tools: Bash(python3 *)
 argument-hint: "[birth details, or a question like 'am I compatible with…']"
 metadata:
   author: getbamboo
-  version: "2.11.0"
+  version: "3.0.0"
   category: divination
 ---
 
@@ -126,7 +125,6 @@ Other modes — set `"mode"`:
 - `"varga"` + `"varga":"D10"` — any Vedic divisional chart (D2 Hora, D3 Drekkana, D7 Saptamsa, D10 Dasamsa, D12 Dwadashamsa, D16–D60).
 - `"panchang"` — complete Vedic panchang: Tithi, Nakshatra, Yoga (27 solar yogas), Karana (11 karanas) with nature classifications.
 - `"moon_phase"` — current lunar phase, illumination %, age, and upcoming 4 phase events (new/full moons, quarters).
-- `"numerology"` — Life Path number, Personal Year, and (with `"full_name"`) Expression and Soul Urge numbers. Master numbers (11/22/33) preserved.
 - `"progressions"` + `"target_age":35` — secondary progressions (1 day = 1 year). The progressed chart reveals evolving identity, emotional needs, and life direction.
 - `"planetary_hours"` — Chaldean planetary hours for the day. Day/night hours ruled by planets in sequence — useful for electional timing.
 - `"transit_natal_aspects"` + `"transit_date":"2026-06-01"` — detailed listing of which transiting planets aspect which natal planets, with impact ratings and applying/separating status.
@@ -148,7 +146,6 @@ Extra natal options:
 - `"systems": ["tibetan"]` — adds the Tibetan birth year to a natal chart (not included by default).
 - `"bazi_late_zi": "next_day"` — changes the BaZi day at 23:00 instead of keeping the calendar day. Only matters for births at 23:00–23:59; `late_zi` in the output shows the other day pillar.
 - `"tibetan_year_basis": "losar"` — changes the Tibetan year at Losar instead of Tibetan month 11.
-- `"include_numerology": true` + optional `"full_name"` — adds a numerology block to the default natal output.
 - `"house_system": "equal"` — uses equal house system (30° from Ascendant) instead of whole-sign.
 
 Pick the systems that fit the request. Western for psychology/personality; Vedic for
@@ -182,7 +179,6 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | Navamsa / D9 / soul chart / marriage potential | `vedic.md` + use mode `"navamsa"` |
 | Panchang / tithi / auspicious day | `vedic.md` + use mode `"panchang"` |
 | Moon phase / new moon / full moon timing | `synastry-and-timing.md` + use mode `"moon_phase"` |
-| Numerology / life path number / personal year | Use mode `"numerology"` |
 | Aspect patterns / Grand Trine / Yod / T-Square / Mystic Rectangle | `western.md` (natal output includes `aspect_patterns`) |
 | Part of Fortune / Vertex / fated encounters | `western.md` (natal output includes `special_points`) |
 | Arabic Parts / Lots / Pars Spiritus / Pars Amoris | `western.md` (natal output includes `arabic_parts`) |

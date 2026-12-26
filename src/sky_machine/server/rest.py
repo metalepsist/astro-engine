@@ -53,9 +53,9 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "29 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "28 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
-        "panchang, moon_phase, numerology, progressions, planetary_hours, transit_natal_aspects, "
+        "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
         "bazhai, flying_stars, purple_white, qimen. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
@@ -236,8 +236,6 @@ class BirthData(BaseModel):
     target_age: Optional[int] = None
     planet: Optional[str] = None
     varga: Optional[str] = None
-    full_name: Optional[str] = None
-    include_numerology: bool = False
     bazi_late_zi: Optional[Literal["same_day", "next_day"]] = None
     tibetan_year_basis: Optional[Literal["month_11", "losar"]] = None
     ziwei_leap_month: Optional[Literal["split", "next_month"]] = None
@@ -277,13 +275,6 @@ class ProfileRequest(BaseModel):
     tz: str = "UTC"
 
 
-class NumerologyRequest(BaseModel):
-    year: int
-    month: int
-    day: int
-    full_name: str = ""
-
-
 class InteractMessage(BaseModel):
     role: str = Field(..., description="'user' or 'assistant'")
     content: str
@@ -321,7 +312,6 @@ TOOL_PRICING = {
     "varga": "$0.02",
     "panchang": "$0.02",
     "moon_phase": "$0.01",
-    "numerology": "$0.01",
     "progressions": "$0.03",
     "planetary_hours": "$0.01",
     "transit_natal_aspects": "$0.03",
@@ -393,7 +383,7 @@ async def root():
         "openapi": "/openapi.json",
         "health": "/health",
         "pricing": "/pricing",
-        "modes": 29,
+        "modes": 28,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit": f"{RATE_LIMIT}/{RATE_WINDOW_SEC}s" if RATE_LIMIT else "unlimited",
     }
@@ -405,9 +395,9 @@ async def health():
     return {
         "status": "ok",
         "version": VERSION,
-        "modes": 29,
-        "tools": 28,
-        "endpoints": 37,
+        "modes": 28,
+        "tools": 27,
+        "endpoints": 36,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -744,28 +734,6 @@ async def planetary_hours(request: BirthData, response: Response):
     return _run(params)
 
 
-@app.post("/numerology", dependencies=[Depends(get_api_key)])
-async def numerology(request: NumerologyRequest, response: Response):
-    """Life Path, Personal Year, Expression, Soul Urge."""
-    params = {
-        "year": request.year,
-        "month": request.month,
-        "day": request.day,
-        "hour": 12,
-        "minute": 0,
-        "lat": 0,
-        "lng": 0,
-        "tz": "UTC",
-        "time_known": False,
-        "systems": ["western"],
-        "mode": "numerology",
-    }
-    if request.full_name:
-        params["full_name"] = request.full_name
-    response.headers.update(_billing_header("numerology"))
-    return _run(params)
-
-
 @app.post("/profile", dependencies=[Depends(get_api_key)])
 async def save_profile(request: ProfileRequest, response: Response):
     """Save a user's birth profile to PROFILE_DIR for future sessions."""
@@ -904,13 +872,6 @@ INTENT_KEYWORDS = {
     "horary": ["horary", "should i", "is it a good time", "when should i"],
     "panchang": ["panchang", "tithi", "nakshatra today", "muhurta"],
     "moon_phase": ["moon phase", "moon today", "full moon", "new moon", "illumination"],
-    "numerology": [
-        "numerology",
-        "life path",
-        "personal year",
-        "expression number",
-        "soul urge",
-    ],
     "progressions": ["progressed", "progressions", "secondary progression"],
     "planetary_hours": ["planetary hour", "chaldean", "electional", "best time to"],
     "transit_natal_aspects": [
@@ -955,7 +916,6 @@ def _suggest_mode(text: str, profile: dict) -> dict:
         and "return" not in mode
         and "phase" not in mode
         and "hour" not in mode
-        and "numerology" not in mode
         and "tibetan" not in mode
         and "ziwei" not in mode
         and "bazhai" not in mode

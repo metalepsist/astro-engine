@@ -70,7 +70,6 @@ def test_every_mode_is_covered() -> None:
         "varga",
         "panchang",
         "moon_phase",
-        "numerology",
         "progressions",
         "planetary_hours",
         "transit_natal_aspects",
@@ -84,5 +83,5 @@ def test_every_mode_is_covered() -> None:
         "flying_stars",
         "purple_white",
         "qimen",
-    }  # the 29 modes of SKILL.md
+    }  # the 28 modes of SKILL.md
     assert documented <= modes

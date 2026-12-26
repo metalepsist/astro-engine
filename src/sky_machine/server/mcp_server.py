@@ -455,21 +455,6 @@ def get_moon_phase(
 
 
 @mcp.tool()
-def get_numerology(year: int, month: int, day: int, full_name: str = "") -> str:
-    """
-    Calculate core numerology: Life Path number, Personal Year, and
-    (if name provided) Expression and Soul Urge numbers.
-    Master numbers 11/22/33 are preserved (not reduced).
-    """
-    params = _birth(
-        year, month, day, 12, 0, 0, 0, "UTC", time_known=False, systems=["western"], mode="numerology"
-    )
-    if full_name:
-        params["full_name"] = full_name
-    return _chart(params)
-
-
-@mcp.tool()
 def get_composite_chart(
     year: int,
     month: int,

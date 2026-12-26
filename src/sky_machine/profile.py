@@ -17,7 +17,6 @@ from .fengshui.common import Facing, Moment
 from .fengshui.flying_stars import flying_star_chart
 from .fengshui.purple_white import purple_white
 from .inputs import BirthData, gender_of, local_datetime, normalize_birth, to_utc
-from .numerology import numerology
 from .qimen.chart import qimen_chart
 from .tibetan.chart import TibetanBirth, tibetan_chart
 from .tibetan.relationships import tibetan_compatibility
@@ -244,11 +243,6 @@ def _mode_navamsa(b: _Birth, result: dict[str, Any]) -> None:
     result["vedic_brief"] = vedic_chart(b.jd, b.lat, b.lng, b.local, b.time_known)
 
 
-def _mode_numerology(b: _Birth, result: dict[str, Any]) -> None:
-    d = b.data
-    result["numerology"] = numerology(d["year"], d["month"], d["day"], d.get("full_name", ""))
-
-
 def _mode_moon_phase(b: _Birth, result: dict[str, Any]) -> None:
     result["moon_phase"] = moon_phase(b.jd)
     result["upcoming_moon_phases"] = upcoming_moon_phases(b.jd, count=4)
@@ -383,12 +377,6 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
         except Exception:
             pass
 
-    if b.data.get("include_numerology"):
-        try:
-            _mode_numerology(b, result)
-        except Exception:
-            pass
-
 
 MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "natal": _mode_natal,
@@ -406,7 +394,6 @@ MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "varga": _mode_varga,
     "panchang": _mode_panchang,
     "moon_phase": _mode_moon_phase,
-    "numerology": _mode_numerology,
     "progressions": _mode_progressions,
     "planetary_hours": _mode_planetary_hours,
     "transit_natal_aspects": _mode_transit_natal_aspects,

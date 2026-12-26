@@ -345,10 +345,6 @@ def _build_cases() -> dict[str, dict[str, Any]]:
     cases["natal__buenos_aires_late_zi_next_day"] = _with(
         "buenos_aires_1972_late_night", systems=["bazi"], bazi_late_zi="next_day"
     )
-    cases["natal__nyc_with_numerology"] = _with(
-        "nyc_1990_male", include_numerology=True, full_name="Jane Q Public"
-    )
-    cases["natal__seoul_unknown_numerology_no_name"] = _with("seoul_2000_unknown", include_numerology=True)
     cases["natal__default_mode_explicit"] = _with("sydney_1985_female", mode="natal")
 
     people_for_modes = [
@@ -367,7 +363,6 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         cases[f"navamsa__{pid}"] = _with(pid, mode="navamsa")
         cases[f"panchang__{pid}"] = _with(pid, mode="panchang")
         cases[f"moon_phase__{pid}"] = _with(pid, mode="moon_phase")
-        cases[f"numerology__{pid}"] = _with(pid, mode="numerology")
         cases[f"planetary_hours__{pid}"] = _with(pid, mode="planetary_hours")
         cases[f"astrocartography__{pid}"] = _with(pid, mode="astrocartography")
         cases[f"event__{pid}"] = _with(pid, mode="event")
@@ -408,15 +403,6 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         cases[f"planetary_return_{planet.replace(' ', '_')}__nyc"] = _with(
             "nyc_1990_male", mode="planetary_return", planet=planet, target_year=2027
         )
-
-    # numerology with names (incl. master-number and non-ASCII characters)
-    for i, name in enumerate(
-        ["Jane Q Public", "Kim Min Ji", "Zoë O'Brien-Smith", "a", "Christopher Alexander Montgomery"]
-    ):
-        cases[f"numerology_name_{i}__nyc"] = _with("nyc_1990_male", mode="numerology", full_name=name)
-    cases["numerology__master_11"] = {"year": 1982, "month": 11, "day": 29, "mode": "numerology"}
-    cases["numerology__master_22"] = {"year": 1984, "month": 4, "day": 4, "mode": "numerology"}
-    cases["numerology__master_33"] = {"year": 1977, "month": 8, "day": 9, "mode": "numerology"}
 
     # relationship modes
     pairs = [
@@ -605,8 +591,6 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
     "navamsa": ("get_navamsa", dict(_SEOUL)),
     "panchang": ("get_panchang", dict(_SEOUL)),
     "moon_phase_dated": ("get_moon_phase", {"year": 2026, "month": 11, "day": 25}),
-    "numerology": ("get_numerology", {"year": 2000, "month": 1, "day": 1, "full_name": "Kim Min Ji"}),
-    "numerology_no_name": ("get_numerology", {"year": 2000, "month": 1, "day": 1}),
     "composite": ("get_composite_chart", dict(_NYC, **_PARTNER)),
     "progressions": ("get_progressions", dict(_NYC, target_age=40)),
     "planetary_return": ("get_planetary_return", dict(_NYC, planet="Saturn", target_year=2019)),
@@ -746,11 +730,6 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
     "panchang": ("POST", "/panchang", dict(_SEOUL)),
     "moon_phase": ("POST", "/moon-phase", dict(_SEOUL)),
     "planetary_hours": ("POST", "/planetary-hours", dict(_SEOUL)),
-    "numerology": (
-        "POST",
-        "/numerology",
-        {"year": 1990, "month": 6, "day": 15, "full_name": "Jane Q Public"},
-    ),
     "missing_field": ("POST", "/chart/natal", {"month": 1, "day": 1}),
     "reference_bad": ("GET", "/reference/tarot", None),
     "reference_vedic": ("GET", "/reference/vedic", None),

@@ -10,7 +10,7 @@ The MCP and REST servers are optional.
 src/sky_machine/             engine package (standard library only)
 ├── __init__.py              public API (calculate_full_profile, western_chart, bazi_chart …)
 ├── cli.py, __main__.py      command line (sky-machine / python -m sky_machine)
-├── profile.py               calculate_full_profile(), the entry point for all 29 modes
+├── profile.py               calculate_full_profile(), the entry point for all 28 modes
 ├── inputs.py                input cleanup (aliases such as lon→lng), local time → UTC
 ├── clock.py                 the current time, "today" (can be frozen in tests)
 ├── ephemeris.py             ephemeris: Julian day, planetary longitudes, precession (ayanamsha), ascendant and MC
@@ -56,10 +56,9 @@ src/sky_machine/             engine package (standard library only)
 ├── qimen/                   Qimen Dunjia (gimun dungap)
 │   ├── data.py              tables for chart numbers, stars, gates, deities and patterns
 │   └── chart.py             hour chart on the rotating plate
-├── numerology.py            numerology
 ├── references/              interpretation rules (.md, shipped with the package)
 └── server/                  optional install
-    ├── mcp_server.py        MCP server (28 tools, [mcp])
+    ├── mcp_server.py        MCP server (27 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
     └── common.py            references, profiles and geocoding shared by both servers
 astrology/                   Claude skill bundle (SKILL.md, consultation rules)
@@ -121,7 +120,7 @@ The output is JSON. These are the input fields:
 
 | Mode | Extra input | Result |
 |---|---|---|
-| `natal` | `include_numerology`, `full_name` | Natal chart with aspect patterns, special points, panchang, navamsa and doshas |
+| `natal` | | Natal chart with aspect patterns, special points, panchang, navamsa and doshas |
 | `transit` | `transit_date` (default: today) | How that day's sky affects the natal chart |
 | `transit_natal_aspects` | `transit_date` | List of transit-to-natal aspects with their impact |
 | `synastry` / `compatibility` / `composite` | `partner` | Comparison of two people / compatibility score from 0 to 100 / midpoint chart |
@@ -131,7 +130,6 @@ The output is JSON. These are the input fields:
 | `navamsa` / `varga` | `varga` (`D2`–`D60`) | Vedic divisional charts |
 | `panchang` | | Tithi, nakshatra, yoga, karana |
 | `moon_phase` | | Moon phase and the next four phases |
-| `numerology` | `full_name` | Numerology |
 | `planetary_hours` | | Planetary hours |
 | `astrocartography` | | Planetary lines (relocation astrology) |
 | `horary` | `question_time` (`YYYY-MM-DD HH:MM`), `question` | Chart for the moment a question was asked |
@@ -238,9 +236,9 @@ ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/sky-machine-mcp    # Stre
 ASTRO_MCP_TRANSPORT=sse .venv/bin/sky-machine-mcp                         # SSE
 ```
 
-The server has 28 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
+The server has 27 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
 `get_planetary_return`, `get_progressions`, `get_compatibility`, `get_composite_chart`, `get_navamsa`,
-`get_varga`, `get_panchang`, `get_moon_phase`, `get_numerology`, `get_planetary_hours`,
+`get_varga`, `get_panchang`, `get_moon_phase`, `get_planetary_hours`,
 `get_tibetan_chart`, `get_tibetan_year`, `get_tibetan_compatibility`,
 `get_ziwei_chart`, `get_ziwei_year`, `get_ziwei_compatibility`,
 `get_eight_mansions`, `get_flying_star_chart`, `get_purple_white_stars`, `get_qimen_chart`,
@@ -283,7 +281,7 @@ This starts the server over stdio, sends `initialize` → `tools/list` → `tool
 
 ```
 <<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Sky Machine", ...}}}
---- 28 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
+--- 27 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
 --- big three: {"sun": "Capricorn", "moon": "Scorpio", "ascendant": "Aries"}
 --- BaZi pillars (year month day hour): 己卯 丙子 戊午 戊午; day master 戊
 --- vedic janma nakshatra: Swati
@@ -308,9 +306,9 @@ make lint       # ruff format/check + mypy
 ```
 
 - The golden tests (`tests/golden/`) compare the engine's current output byte for byte with results saved in `tests/golden/fixtures/`. They cover:
-  - 185 engine inputs across all 29 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
+  - 170 engine inputs across all 28 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
   - 8 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
-  - 46 MCP tool outputs plus the tool list, and 39 REST responses
+  - 44 MCP tool outputs plus the tool list, and 38 REST responses
 - The comparison covers every field, with none removed or ignored. The engine uses "today" to determine the current dasha, luck pillar, Sade Sati and age, so the tests freeze it at `2026-11-25 09:30 UTC`.
   Only the raw floats from the ephemeris functions are rounded, to 10 decimal places, to allow for differences between operating systems' math libraries. The engine's own output is already rounded to 2–5 places.
 - Run `python -m tests.golden.generate` to regenerate the fixtures only when you change a calculation **on purpose**.
