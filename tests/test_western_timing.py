@@ -6,6 +6,7 @@ The births are made up. Sources are named at each test.
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+from fractions import Fraction
 from typing import Any
 
 import pytest
@@ -13,6 +14,7 @@ import pytest
 from sky_machine import calculate_full_profile, clock
 from sky_machine.inputs import InputError
 from sky_machine.western.native import RULERS, Native
+from sky_machine.western.zodiacal_releasing import YEARS, release
 from sky_machine.zodiac import SIGNS
 
 NYC = {"year": 1990, "month": 6, "day": 15, "hour": 14, "minute": 30, "lat": 40.7128, "lng": -74.006,
@@ -445,3 +447,143 @@ def test_firdaria_on_a_leap_day() -> None:
     periods = _run("firdaria", LEAP)["periods"]
     assert [p["start"] for p in periods[:3]] == ["2000-02-29", "2010-02-28", "2018-02-28"]
     assert periods[4]["start"] == "2040-02-29" and periods[-1]["end"] == "2075-02-28"
+
+
+# ── Zodiacal releasing: the worked examples of Valens, Anthologies IV (Riley) ──
+def _released(first: str, years: float, **kwargs: Any) -> list[tuple[str, float]]:
+    steps = release(SIGNS.index(first), Fraction(years) * 12, YEARS, **kwargs)
+    return [(SIGNS[s.sign], float(s.length)) for s in steps]
+
+
+def test_releasing_valens_iv_4_aries() -> None:
+    """ "Mars allots 15 years ... Next it assigns to Aquarius the remaining 11 months to fill out the 15"."""
+    months = [15, 8, 20, 25, 19, 20, 8, 15, 12, 27, 11]
+    assert _released("Aries", 15) == list(zip(SIGNS, months, strict=False))
+
+
+def test_releasing_valens_iv_4_gemini_goes_on_from_the_opposite_sign() -> None:
+    """ "the remaining 2 years 5 months are allotted beginning with Sagittarius"."""
+    steps = _released("Gemini", 20)
+    assert sum(m for _, m in steps[:12]) == 17 * 12 + 7
+    assert steps[12:] == [("Sagittarius", 12), ("Capricorn", 17)]
+    assert _released("Gemini", 20, loosing=False)[12:] == [("Gemini", 20), ("Cancer", 9)]
+    longer = {s for s in SIGNS if len(_released(s, YEARS[s])) > 12}
+    assert longer == {"Gemini", "Cancer", "Leo", "Virgo", "Capricorn", "Aquarius"}
+
+
+def test_releasing_valens_iv_8() -> None:
+    """The man who died in his 70th year: Fortune in Leo, Spirit in Scorpio."""
+    assert [YEARS[s] for s in ("Leo", "Virgo", "Libra", "Scorpio")] == [19, 20, 8, 15]
+    assert _released("Sagittarius", 7) == [
+        ("Sagittarius", 12), ("Capricorn", 27), ("Aquarius", 30), ("Pisces", 12), ("Aries", 3)
+    ]  # fmt: skip
+    assert YEARS["Scorpio"] + YEARS["Sagittarius"] == 27
+    assert YEARS["Scorpio"] + YEARS["Sagittarius"] + YEARS["Capricorn"] == 54
+    steps = _released("Aquarius", 30)[:11]
+    assert [m for _, m in steps] == [30, 12, 15, 8, 20, 25, 19, 20, 8, 15, 12]
+    assert 54 + sum(m for _, m in steps) / 12 == pytest.approx(69 + 4 / 12)
+
+
+def test_releasing_valens_iv_10_four_levels() -> None:
+    """Fortune in Pisces, 3 years 7 months 15 days: Jupiter (Pisces), Mercury (Gemini), Mars (Scorpio).
+
+    On the fourth level he stops at Taurus with 1 day 21 hours left. Its share is 1 day 16 hours by his own
+    table, so by the rule the last 5 hours belong to Gemini.
+    """
+    at, sign, length, unit = Fraction(3 * 360 + 7 * 30 + 15), "Pisces", Fraction(12), Fraction(360)
+    signs = []
+    for _ in range(3):
+        unit /= 12
+        steps = release(SIGNS.index(sign), length * 12, YEARS)
+        step = next(s for s in steps if s.start * unit <= at < (s.start + s.length) * unit)
+        at -= step.start * unit
+        sign, length = SIGNS[step.sign], step.length
+        signs.append((sign, float(at)))
+    assert signs[:2] == [("Gemini", 255), ("Scorpio", 25)]
+    taurus = next(s for s in steps if s.sign == 1)
+    assert float(25 - taurus.start * unit) == 1 + 21 / 24
+    assert float(taurus.length * unit) == pytest.approx(1 + 16 / 24)
+
+
+def test_releasing_year_of_valens_iv_9() -> None:
+    """ "33rd year ... in its 33rd full year with respect to the distribution, plus 23 days"."""
+    days = 32 * 365.25 + 215
+    assert divmod(days, 360) == (33, 23)
+    result = _run("zodiacal_releasing", NYC, releasing_from="spirit")["from_spirit"]
+    assert result["counted_from"] == "Capricorn"
+    born = date(1990, 6, 15)
+    ends = [row["end"] for row in result["level_1"][:3]]
+    assert ends == [(born + timedelta(days=360 * y)).isoformat() for y in (27, 57, 69)]
+    result = _run("zodiacal_releasing", NYC, releasing_year=365.25, releasing_capricorn=30)["from_spirit"]
+    assert result["level_1"][0]["end"] == "2020-06-15"
+
+
+@pytest.mark.parametrize("birth", [NYC, SYDNEY, LEAP, {**NYC, "hour": 23}, {**SYDNEY, "hour": 1}])
+def test_releasing_levels_fit_together(birth: dict[str, Any]) -> None:
+    result = _run("zodiacal_releasing", birth, target_date="2040-03-01")
+    fortune = result["lots"]["fortune"]
+    lots = {k: SIGNS.index(v["sign"]) * 30 + v["deg"] for k, v in result["lots"].items()}
+    asc = Native.from_data(dict(birth)).angles(Native.from_data(dict(birth)).jd)[0]
+    # the ascendant is halfway between the two lots
+    assert (lots["fortune"] + lots["spirit"] - 2 * asc + 180) % 360 - 180 == pytest.approx(0, abs=0.03)
+    for name in ("fortune", "spirit"):
+        r = result[f"from_{name}"]
+        assert r["level_1"][0]["sign"] == r["counted_from"]
+        one, two, three = (r["current"][f"level_{i}"] for i in (1, 2, 3))
+        assert one["start"] <= two["start"] <= three["start"] <= "2040-03-01"
+        assert "2040-03-01" <= three["end"] <= two["end"] <= one["end"]
+        for rows, whole in ((r["level_2"], one), (r["level_1"], None)):
+            assert all(a["end"] == b["start"] for a, b in zip(rows, rows[1:], strict=False))
+            if whole:
+                assert (rows[0]["start"], rows[-1]["end"]) == (whole["start"], whole["end"])
+        for row in r["level_1"] + r["level_2"]:
+            angle = (SIGNS.index(row["sign"]) - SIGNS.index(fortune["sign"])) % 12
+            assert ("peak" in row) == (angle in (0, 3, 6, 9))
+            assert ("strongest" in row.get("peak", "")) == (angle == 9)
+
+
+def test_releasing_both_lots_in_one_sign() -> None:
+    """Valens IV 4: "the forecasts of activity from the sign immediately following". Born near a new Moon."""
+    birth = {**NYC, "year": 1990, "month": 6, "day": 22, "hour": 14}
+    result = _run("zodiacal_releasing", birth)
+    assert result["lots"]["fortune"]["sign"] == result["lots"]["spirit"]["sign"]
+    first = SIGNS.index(result["from_fortune"]["counted_from"])
+    assert result["from_spirit"]["counted_from"] == SIGNS[(first + 1) % 12]
+    assert "both lots are in" in result["warnings"][0]
+    kept = _run("zodiacal_releasing", birth, releasing_same_sign="keep")
+    assert kept["from_spirit"]["level_1"] == kept["from_fortune"]["level_1"]
+
+
+def test_releasing_warns_near_the_edge_of_a_sign() -> None:
+    """Moving the birth by the minutes given must bring the other periods, and one minute less must not."""
+    seen = 0
+    for minute in range(0, 180, 10):
+        birth = {**NYC, "hour": 13 + minute // 60, "minute": minute % 60}
+        result = _run("zodiacal_releasing", birth, target_date="2030-01-01")
+        minutes = result["birth_time_margin"]["minutes_later"]
+        warned = "if_birth_time_is_off" in result
+        nearest = min(v for v in list(result["birth_time_margin"].values())[:2] + [99] if v is not None)
+        assert warned == (nearest <= 15)
+        if minutes is None or minutes > 15:
+            continue
+        seen += 1
+        other = result["if_birth_time_is_off"][-1]
+        for shift, same in ((minutes, True), (minutes - 1, False)):
+            at = datetime(1990, 6, 15, birth["hour"], birth["minute"]) + timedelta(minutes=shift)
+            moved = _run(
+                "zodiacal_releasing", {**NYC, "hour": at.hour, "minute": at.minute}, target_date="2030-01-01"
+            )
+            found = [moved[f"from_{n}"]["counted_from"] for n in ("fortune", "spirit")]
+            assert (found == [other[f"from_{n}"]["counted_from"] for n in ("fortune", "spirit")]) is same
+    assert seen >= 2
+
+
+def test_releasing_needs_time_and_place() -> None:
+    with pytest.raises(InputError, match="without the birth time: all periods are counted from the Lots"):
+        _run("zodiacal_releasing", _without_time(NYC))
+    with pytest.raises(InputError, match="without the birthplace"):
+        _run("zodiacal_releasing", {k: v for k, v in NYC.items() if k not in ("lat", "lng")})
+
+
+def test_releasing_does_not_call_a_peak_good() -> None:
+    assert "not a good time" in _run("zodiacal_releasing", NYC)["note"]

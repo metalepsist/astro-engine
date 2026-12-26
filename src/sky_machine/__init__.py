@@ -66,6 +66,7 @@ from .western.timing import (
     transit_to_natal_aspects,
     transits,
 )
+from .western.zodiacal_releasing import zodiacal_releasing
 from .ziwei.calendar import lunar_to_solar, solar_to_lunar
 from .ziwei.chart import ZiweiBirth, ZiweiRules, ziwei_chart
 from .ziwei.relationships import ziwei_compatibility
@@ -157,4 +158,5 @@ __all__ = [
     "ziwei_chart",
     "ziwei_compatibility",
     "ziwei_year",
+    "zodiacal_releasing",
 ]

@@ -1,0 +1,546 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "zodiacal_releasing",
+  "zodiacal_releasing": {
+    "rules": {
+      "lots": "day birth: Fortune = Ascendant + Moon - Sun, Spirit = Ascendant + Sun - Moon",
+      "years_of_the_signs": {
+        "Aries": 15,
+        "Taurus": 8,
+        "Gemini": 20,
+        "Cancer": 25,
+        "Leo": 19,
+        "Virgo": 20,
+        "Libra": 8,
+        "Scorpio": 15,
+        "Sagittarius": 12,
+        "Capricorn": 27,
+        "Aquarius": 30,
+        "Pisces": 12
+      },
+      "days_in_a_year": 360.0,
+      "loosing_of_the_bond": "after twelve signs the sub-periods go on from the sign opposite the first",
+      "both_lots_in_one_sign": "Spirit is counted from the next sign",
+      "peaks": "signs 1, 4, 7 and 10 from the Lot of Fortune, for both lots"
+    },
+    "target_date": "2026-11-25",
+    "lots": {
+      "fortune": {
+        "sign": "Aquarius",
+        "deg": 0.71
+      },
+      "spirit": {
+        "sign": "Gemini",
+        "deg": 18.34
+      }
+    },
+    "from_fortune": {
+      "about": "body, health, livelihood and what happens to the person",
+      "counted_from": "Aquarius",
+      "current": {
+        "level_1": {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2000-02-29",
+          "end": "2029-09-24",
+          "peak": "sign 1 from Fortune",
+          "natal_lord": {
+            "sign": "Taurus",
+            "deg": 12.32,
+            "house": 2,
+            "retrograde": false,
+            "dignity": ""
+          },
+          "natal_planets_there": [
+            "Venus",
+            "Uranus",
+            "Neptune"
+          ]
+        },
+        "level_2": {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2025-10-15",
+          "end": "2028-04-02",
+          "peak": "sign 1 from Fortune",
+          "natal_lord": {
+            "sign": "Taurus",
+            "deg": 12.32,
+            "house": 2,
+            "retrograde": false,
+            "dignity": ""
+          },
+          "natal_planets_there": [
+            "Venus",
+            "Uranus",
+            "Neptune"
+          ]
+        },
+        "level_3": {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2026-11-11",
+          "end": "2026-12-19",
+          "peak": "sign 10 from Fortune, the strongest"
+        }
+      },
+      "next_level_1": {
+        "sign": "Pisces",
+        "lord": "Jupiter",
+        "start": "2029-09-24",
+        "end": "2041-07-23"
+      },
+      "next_peak_level_2": null,
+      "next_loosing_of_the_bond": null,
+      "level_1": [
+        {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2000-02-29",
+          "end": "2029-09-24",
+          "peak": "sign 1 from Fortune"
+        },
+        {
+          "sign": "Pisces",
+          "lord": "Jupiter",
+          "start": "2029-09-24",
+          "end": "2041-07-23"
+        },
+        {
+          "sign": "Aries",
+          "lord": "Mars",
+          "start": "2041-07-23",
+          "end": "2056-05-05"
+        },
+        {
+          "sign": "Taurus",
+          "lord": "Venus",
+          "start": "2056-05-05",
+          "end": "2064-03-24",
+          "peak": "sign 4 from Fortune"
+        },
+        {
+          "sign": "Gemini",
+          "lord": "Mercury",
+          "start": "2064-03-24",
+          "end": "2083-12-10"
+        },
+        {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2083-12-10",
+          "end": "2108-08-01"
+        }
+      ],
+      "level_2": [
+        {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2000-02-29",
+          "end": "2002-08-17",
+          "peak": "sign 1 from Fortune"
+        },
+        {
+          "sign": "Pisces",
+          "lord": "Jupiter",
+          "start": "2002-08-17",
+          "end": "2003-08-12"
+        },
+        {
+          "sign": "Aries",
+          "lord": "Mars",
+          "start": "2003-08-12",
+          "end": "2004-11-04"
+        },
+        {
+          "sign": "Taurus",
+          "lord": "Venus",
+          "start": "2004-11-04",
+          "end": "2005-07-02",
+          "peak": "sign 4 from Fortune"
+        },
+        {
+          "sign": "Gemini",
+          "lord": "Mercury",
+          "start": "2005-07-02",
+          "end": "2007-02-22"
+        },
+        {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2007-02-22",
+          "end": "2009-03-13"
+        },
+        {
+          "sign": "Leo",
+          "lord": "Sun",
+          "start": "2009-03-13",
+          "end": "2010-10-04",
+          "peak": "sign 7 from Fortune"
+        },
+        {
+          "sign": "Virgo",
+          "lord": "Mercury",
+          "start": "2010-10-04",
+          "end": "2012-05-26"
+        },
+        {
+          "sign": "Libra",
+          "lord": "Venus",
+          "start": "2012-05-26",
+          "end": "2013-01-21"
+        },
+        {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2013-01-21",
+          "end": "2014-04-16",
+          "peak": "sign 10 from Fortune, the strongest"
+        },
+        {
+          "sign": "Sagittarius",
+          "lord": "Jupiter",
+          "start": "2014-04-16",
+          "end": "2015-04-11"
+        },
+        {
+          "sign": "Capricorn",
+          "lord": "Saturn",
+          "start": "2015-04-11",
+          "end": "2017-06-29"
+        },
+        {
+          "sign": "Leo",
+          "lord": "Sun",
+          "start": "2017-06-29",
+          "end": "2019-01-20",
+          "peak": "sign 7 from Fortune",
+          "loosing_of_the_bond": true
+        },
+        {
+          "sign": "Virgo",
+          "lord": "Mercury",
+          "start": "2019-01-20",
+          "end": "2020-09-11"
+        },
+        {
+          "sign": "Libra",
+          "lord": "Venus",
+          "start": "2020-09-11",
+          "end": "2021-05-09"
+        },
+        {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2021-05-09",
+          "end": "2022-08-02",
+          "peak": "sign 10 from Fortune, the strongest"
+        },
+        {
+          "sign": "Sagittarius",
+          "lord": "Jupiter",
+          "start": "2022-08-02",
+          "end": "2023-07-28"
+        },
+        {
+          "sign": "Capricorn",
+          "lord": "Saturn",
+          "start": "2023-07-28",
+          "end": "2025-10-15"
+        },
+        {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2025-10-15",
+          "end": "2028-04-02",
+          "peak": "sign 1 from Fortune"
+        },
+        {
+          "sign": "Pisces",
+          "lord": "Jupiter",
+          "start": "2028-04-02",
+          "end": "2029-03-28"
+        },
+        {
+          "sign": "Aries",
+          "lord": "Mars",
+          "start": "2029-03-28",
+          "end": "2029-09-24"
+        }
+      ]
+    },
+    "from_spirit": {
+      "about": "work, career and what the person sets out to do",
+      "counted_from": "Gemini",
+      "current": {
+        "level_1": {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2019-11-16",
+          "end": "2044-07-07",
+          "natal_lord": {
+            "sign": "Capricorn",
+            "deg": 1.02,
+            "house": 10,
+            "retrograde": false,
+            "dignity": "detriment"
+          },
+          "natal_planets_there": []
+        },
+        "level_2": {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2025-10-15",
+          "end": "2027-01-08",
+          "peak": "sign 10 from Fortune, the strongest",
+          "natal_lord": {
+            "sign": "Aries",
+            "deg": 12.94,
+            "house": 1,
+            "retrograde": false,
+            "dignity": "domicile (rulership)"
+          },
+          "natal_planets_there": []
+        },
+        "level_3": {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2026-09-27",
+          "end": "2026-11-29"
+        }
+      },
+      "next_level_1": {
+        "sign": "Leo",
+        "lord": "Sun",
+        "start": "2044-07-07",
+        "end": "2063-03-30",
+        "peak": "sign 7 from Fortune"
+      },
+      "next_peak_level_2": {
+        "sign": "Aquarius",
+        "lord": "Saturn",
+        "start": "2030-03-23",
+        "end": "2032-09-08",
+        "peak": "sign 1 from Fortune"
+      },
+      "next_loosing_of_the_bond": {
+        "sign": "Capricorn",
+        "lord": "Saturn",
+        "start": "2037-03-16",
+        "end": "2039-06-04",
+        "loosing_of_the_bond": true
+      },
+      "level_1": [
+        {
+          "sign": "Gemini",
+          "lord": "Mercury",
+          "start": "2000-02-29",
+          "end": "2019-11-16"
+        },
+        {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2019-11-16",
+          "end": "2044-07-07"
+        },
+        {
+          "sign": "Leo",
+          "lord": "Sun",
+          "start": "2044-07-07",
+          "end": "2063-03-30",
+          "peak": "sign 7 from Fortune"
+        },
+        {
+          "sign": "Virgo",
+          "lord": "Mercury",
+          "start": "2063-03-30",
+          "end": "2082-12-15"
+        },
+        {
+          "sign": "Libra",
+          "lord": "Venus",
+          "start": "2082-12-15",
+          "end": "2090-11-03"
+        },
+        {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2090-11-03",
+          "end": "2105-08-17",
+          "peak": "sign 10 from Fortune, the strongest"
+        }
+      ],
+      "level_2": [
+        {
+          "sign": "Cancer",
+          "lord": "Moon",
+          "start": "2019-11-16",
+          "end": "2021-12-05"
+        },
+        {
+          "sign": "Leo",
+          "lord": "Sun",
+          "start": "2021-12-05",
+          "end": "2023-06-28",
+          "peak": "sign 7 from Fortune"
+        },
+        {
+          "sign": "Virgo",
+          "lord": "Mercury",
+          "start": "2023-06-28",
+          "end": "2025-02-17"
+        },
+        {
+          "sign": "Libra",
+          "lord": "Venus",
+          "start": "2025-02-17",
+          "end": "2025-10-15"
+        },
+        {
+          "sign": "Scorpio",
+          "lord": "Mars",
+          "start": "2025-10-15",
+          "end": "2027-01-08",
+          "peak": "sign 10 from Fortune, the strongest"
+        },
+        {
+          "sign": "Sagittarius",
+          "lord": "Jupiter",
+          "start": "2027-01-08",
+          "end": "2028-01-03"
+        },
+        {
+          "sign": "Capricorn",
+          "lord": "Saturn",
+          "start": "2028-01-03",
+          "end": "2030-03-23"
+        },
+        {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2030-03-23",
+          "end": "2032-09-08",
+          "peak": "sign 1 from Fortune"
+        },
+        {
+          "sign": "Pisces",
+          "lord": "Jupiter",
+          "start": "2032-09-08",
+          "end": "2033-09-03"
+        },
+        {
+          "sign": "Aries",
+          "lord": "Mars",
+          "start": "2033-09-03",
+          "end": "2034-11-27"
+        },
+        {
+          "sign": "Taurus",
+          "lord": "Venus",
+          "start": "2034-11-27",
+          "end": "2035-07-25",
+          "peak": "sign 4 from Fortune"
+        },
+        {
+          "sign": "Gemini",
+          "lord": "Mercury",
+          "start": "2035-07-25",
+          "end": "2037-03-16"
+        },
+        {
+          "sign": "Capricorn",
+          "lord": "Saturn",
+          "start": "2037-03-16",
+          "end": "2039-06-04",
+          "loosing_of_the_bond": true
+        },
+        {
+          "sign": "Aquarius",
+          "lord": "Saturn",
+          "start": "2039-06-04",
+          "end": "2041-11-20",
+          "peak": "sign 1 from Fortune"
+        },
+        {
+          "sign": "Pisces",
+          "lord": "Jupiter",
+          "start": "2041-11-20",
+          "end": "2042-11-15"
+        },
+        {
+          "sign": "Aries",
+          "lord": "Mars",
+          "start": "2042-11-15",
+          "end": "2044-02-08"
+        },
+        {
+          "sign": "Taurus",
+          "lord": "Venus",
+          "start": "2044-02-08",
+          "end": "2044-07-07",
+          "peak": "sign 4 from Fortune"
+        }
+      ]
+    },
+    "birth_time_margin": {
+      "minutes_earlier": 2,
+      "minutes_later": 35,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "if_birth_time_is_off": [
+      {
+        "birth": "2 minutes earlier",
+        "from_fortune": {
+          "counted_from": "Capricorn",
+          "current_signs": [
+            "Aquarius",
+            "Aquarius"
+          ]
+        },
+        "from_spirit": {
+          "counted_from": "Gemini",
+          "current_signs": [
+            "Cancer",
+            "Scorpio"
+          ]
+        }
+      }
+    ],
+    "warnings": [
+      "a lot is close to the edge of a sign: with the birth 2 minutes earlier, the periods would be counted from another sign and all dates would change. Ask how exact the birth time is, and do not build on these periods if it is rounded"
+    ],
+    "note": "Level 1 is a chapter of years, level 2 a stretch of months, level 3 of weeks. A peak is a time that is busier and matters more, not a good time: whether it is pleasant depends on the planets in and around the sign. A loosing of the bond is a change of direction."
+  }
+}

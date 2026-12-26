@@ -596,6 +596,19 @@ def _build_cases() -> dict[str, dict[str, Any]]:
         target_date="2080-06-01",
     )
 
+    for pid in ["nyc_1990_male", "buenos_aires_1972_late_night", "delhi_2000_leap_day"]:
+        cases[f"zodiacal_releasing__{pid}"] = _with(pid, mode="zodiacal_releasing")
+    cases["zodiacal_releasing__other_rules"] = _with(
+        "nyc_1990_male",
+        mode="zodiacal_releasing",
+        releasing_from="spirit",
+        releasing_year="365.25",
+        releasing_capricorn="30",
+        releasing_loosing="none",
+        releasing_same_sign="keep",
+        target_date="2060-01-01",
+    )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -612,6 +625,7 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
     "ziwei_outside_calendar": _with("london_1901_old", mode="ziwei"),
     "flying_stars_without_facing": {"year": 2010, "month": 5, "day": 1, "mode": "flying_stars"},
     "qimen_unknown_time": _with("seoul_2000_unknown", mode="qimen"),
+    "zodiacal_releasing_unknown_time": _with("seoul_2000_unknown", mode="zodiacal_releasing"),
     "firdaria_unknown_time": _with("seoul_2000_unknown", mode="firdaria"),
     "profections_unknown_time": _with("seoul_2000_unknown", mode="profections"),
     "invalid_date": {"year": 2023, "month": 2, "day": 29},
@@ -826,6 +840,11 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
         "POST",
         "/chart/solar-arc",
         dict(_REST_BODY, start_date="2027-01-01", end_date="2027-12-31"),
+    ),
+    "chart_zodiacal_releasing": (
+        "POST",
+        "/chart/zodiacal-releasing",
+        {**_REST_BODY, "releasing_from": "spirit", "releasing_year": 365.25},
     ),
     "chart_firdaria": ("POST", "/chart/firdaria", dict(_REST_BODY)),
     "chart_profections_unknown_time": ("POST", "/chart/profections", dict(_SEOUL)),

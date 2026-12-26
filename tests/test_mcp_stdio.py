@@ -31,7 +31,7 @@ def test_stdio_initialize_list_and_call() -> None:
 
     init, tools, call = anyio.run(_roundtrip)
     assert init.serverInfo.name == "Sky Machine"
-    assert len(tools.tools) == 33
+    assert len(tools.tools) == 34
     assert {"get_astrology_chart", "get_tibetan_chart", "get_ziwei_chart", "geocode_city"} <= {
         t.name for t in tools.tools
     }

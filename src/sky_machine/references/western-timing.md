@@ -9,6 +9,7 @@ progressions are in `synastry-and-timing.md`.
 | --- | --- | --- |
 | "What is this year about?" | `profections`, then `solar_return` | which part of life is in the foreground from this birthday to the next, and which planet to watch |
 | "What kind of period am I in?" | `firdaria` | life is shared out among the planets in blocks of 7 to 13 years; this is the planet of the present block |
+| "Which chapter of my career am I in, when does it turn?" | `zodiacal_releasing` | life runs through the signs in chapters of 8 to 30 years, counted from a point worked out from the birth time |
 | "When could something big happen?" | `solar_arc`, then `transit_natal_aspects` for the months it names | the whole birth chart moves about 1° a year; dates are when a moved point meets a birth point |
 
 - **No technique here has a tested hit rate.** We know of no controlled study that confirms one. Give no
@@ -127,3 +128,49 @@ report them side by side without blending.
 §395 and the table at §438–439 (Wright), seen in the scan. Some of the days and hours in its last column do not follow
 from the years, so the engine divides the years itself. Abu Ma'shar IV 7 and the dispute about the nodes, as quoted in
 [Stellium, "Firdaria: Sources, Values, and Contested Points"](https://stellium.readthedocs.io/en/stable/methodology/research/firdaria.html).
+
+## 4. Zodiacal releasing — `mode:"zodiacal_releasing"`
+
+Life runs through the signs in chapters. The count starts from the sign of a lot: the **Lot of Spirit** for
+work, career and what the person sets out to do; the **Lot of Fortune** for body, health and livelihood. Each
+sign holds for a number of years (level 1), is divided among the signs in months (level 2), and again
+(level 3).
+
+| Aries | Taurus | Gemini | Cancer | Leo | Virgo | Libra | Scorpio | Sagittarius | Capricorn | Aquarius | Pisces |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15 | 8 | 20 | 25 | 19 | 20 | 8 | 15 | 12 | 27 | 30 | 12 |
+
+**Before anything else, ask how exact the birth time is.** A lot crosses a sign in about two hours. If
+`if_birth_time_is_off` is there, say that the dates hang on a few minutes, and do not build on them unless
+the time is from a record. Without a birth time there is no zodiacal releasing.
+
+**How to read it**
+1. Choose the lot by the question. Career: `from_spirit`. Health and livelihood: `from_fortune`.
+2. Level 1: name the chapter, its dates, its lord and the lord's condition in the birth chart.
+3. `peak` marks the signs in the 1st, 4th, 7th and 10th places from Fortune. In them things are **busier and
+   matter more**. That is not the same as good: a peak with Saturn or Mars badly placed can be the hardest
+   and most visible time of a career. Never call a peak a lucky time.
+4. `loosing_of_the_bond` is a change of direction within a chapter. It only happens in signs of more than
+   17 years and 7 months: Gemini, Cancer, Leo, Virgo, Capricorn, Aquarius. Null elsewhere is correct.
+5. Level 3 lasts weeks. Use it only to narrow down a level 2 period already found important.
+6. Ask about a past change of chapter first. If nothing changed then, say so and lean on it less.
+
+**Beside other systems.** Like the Vedic dasha and the BaZi luck pillars it gives long chapters, but it has
+one set for career and another for the body, and marks peaks and turning points inside them. It is more
+personal than `firdaria`, and much more easily upset by a wrong birth time.
+
+**Rules used, and why**
+
+| Question | Default | Other |
+| --- | --- | --- |
+| Lots | reversed in a night birth, as Valens does | — |
+| Capricorn | 27 years; Valens gives it 27 and Aquarius 30 | `"releasing_capricorn":"30"`, the minor years of Saturn |
+| Length of a year | 360 days, so the chapters move about five days a year against birthdays: Valens IV 9 | `"releasing_year":"365.25"`; after 40 years the two are 7 months apart |
+| After twelve signs (17 years 7 months in level 2) | go on from the sign opposite: Valens IV 4. He mentions that some used the trine, and rejects it | `"releasing_loosing":"none"` starts again from the first sign |
+| Both lots in one sign | Spirit is counted from the next sign: Valens IV 4 | `"releasing_same_sign":"keep"` |
+| Peaks | places from Fortune for both lots; Valens IV 7 calls the angles from Fortune the most effective, above all the 10th | — |
+
+**Sources**: Vettius Valens, *Anthologies* IV 4–10, in the
+[translation by Mark Riley](https://archive.org/details/vettius-valens-anthologies); the tests repeat his
+worked examples. The word "peak" and the reading of the loosing as a turning point follow present-day practice:
+[The Astrology Podcast 192](https://theastrologypodcast.com/2019/02/11/zodiacal-releasing-an-ancient-timing-technique/).

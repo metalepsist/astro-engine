@@ -53,11 +53,11 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "34 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "35 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
-        "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, "
+        "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, firdaria, zodiacal_releasing, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -291,6 +291,11 @@ class NativeRequest(BirthData):
     solar_arc_rate: Optional[str] = Field(None, description="true (default), naibod or degree")
     solar_arc_aspects: Optional[str] = Field(None, description="hard (default) or major")
     birth_sect: Optional[str] = Field(None, description="Firdaria: day or night, if the time is unknown")
+    releasing_from: Optional[str] = Field(None, description="both (default), spirit or fortune")
+    releasing_year: str | float | None = Field(None, description="Days: 360 (default) or 365.25")
+    releasing_capricorn: str | int | None = Field(None, description="Years: 27 (default) or 30")
+    releasing_loosing: Optional[str] = Field(None, description="opposite (default) or none")
+    releasing_same_sign: Optional[str] = Field(None, description="next_sign (default) or keep")
     firdaria_nodes: Optional[str] = Field(None, description="end (default), after_mars or none")
 
 
@@ -399,6 +404,7 @@ TOOL_PRICING = {
     "profections": "$0.02",
     "solar_arc": "$0.03",
     "firdaria": "$0.02",
+    "zodiacal_releasing": "$0.03",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -511,8 +517,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 33,
-        "endpoints": 42,
+        "tools": 34,
+        "endpoints": 43,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -574,7 +580,7 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (41) ───────────────────────────────────────────────────
+# ── Chart endpoints (42) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
 async def generic_chart(request: ChartRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
@@ -758,6 +764,12 @@ async def firdaria_periods(request: NativeRequest, response: Response):
     return _chart("firdaria", request, response)
 
 
+@app.post("/chart/zodiacal-releasing", dependencies=[Depends(get_api_key)])
+async def zodiacal_releasing_periods(request: NativeRequest, response: Response):
+    """Zodiacal releasing from Fortune and Spirit. Needs the birth time and place."""
+    return _chart("zodiacal_releasing", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -903,6 +915,7 @@ INTENT_KEYWORDS = {
     "profections": ["profection", "lord of the year", "프로펙션"],
     "solar_arc": ["solar arc", "솔라 아크"],
     "firdaria": ["firdaria", "firdar", "피르다리아"],
+    "zodiacal_releasing": ["zodiacal releasing", "aphesis", "조디아컬 릴리징"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

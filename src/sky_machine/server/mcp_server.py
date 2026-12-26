@@ -1087,6 +1087,43 @@ def get_firdaria(
     )
 
 
+@mcp.tool()
+def get_zodiacal_releasing(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    target_date: str | None = None,
+    releasing_from: str = "both",
+    releasing_year: str = "360",
+    releasing_capricorn: str = "27",
+    releasing_loosing: str = "opposite",
+    releasing_same_sign: str = "next_sign",
+) -> str:
+    """
+    Zodiacal releasing: chapters of life with dates, from the Lot of Spirit (career) and the Lot of Fortune
+    (body and livelihood), with peak periods and turning points. Needs an exact birth time and the place.
+    target_date is YYYY-MM-DD (default: today). releasing_from: both, spirit or fortune; releasing_year: 360
+    or 365.25 days; releasing_capricorn: 27 or 30 years; releasing_loosing: opposite or none;
+    releasing_same_sign: next_sign or keep. A peak is an important and busy time, not a good one. Relay the
+    warnings: a few minutes of birth time can change everything.
+    """
+    return _native(
+        "zodiacal_releasing",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        target_date=target_date,
+        releasing_from=releasing_from,
+        releasing_year=releasing_year,
+        releasing_capricorn=releasing_capricorn,
+        releasing_loosing=releasing_loosing,
+        releasing_same_sign=releasing_same_sign,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1096,6 +1133,7 @@ _STRICT_TOOLS = (
     "get_profections",
     "get_solar_arc",
     "get_firdaria",
+    "get_zodiacal_releasing",
 )
 
 

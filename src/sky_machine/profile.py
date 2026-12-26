@@ -54,6 +54,8 @@ from .western.timing import (
     transit_to_natal_aspects,
     transits,
 )
+from .western.zodiacal_releasing import FIELDS as RELEASING_FIELDS
+from .western.zodiacal_releasing import zodiacal_releasing
 from .ziwei.chart import ZiweiBirth, ZiweiRules, ziwei_chart
 from .ziwei.relationships import ziwei_compatibility
 from .ziwei.timing import ziwei_year
@@ -398,6 +400,7 @@ NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "profections": profections,
     "solar_arc": solar_arc,
     "firdaria": firdaria,
+    "zodiacal_releasing": zodiacal_releasing,
 }
 
 
@@ -456,6 +459,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "profections": PROFECTION_FIELDS,
     "solar_arc": SOLAR_ARC_FIELDS,
     "firdaria": FIRDARIA_FIELDS,
+    "zodiacal_releasing": RELEASING_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.
