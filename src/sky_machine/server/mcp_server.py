@@ -1,7 +1,7 @@
 """MCP (Model Context Protocol) server exposing the engine as tools.
 
-Run ``astro-engine-mcp`` (or ``python -m astro_engine.server.mcp_server``).
-Requires the ``mcp`` extra: ``pip install 'astro-engine[mcp]'``.
+Run ``sky-machine-mcp`` (or ``python -m sky_machine.server.mcp_server``).
+Requires the ``mcp`` extra: ``pip install 'sky-machine[mcp]'``.
 
 Environment:
   ASTRO_MCP_TRANSPORT  stdio (default) | sse | http (Streamable HTTP)
@@ -23,7 +23,7 @@ try:
     from mcp.server.fastmcp import FastMCP
 except ImportError:  # pragma: no cover - depends on the environment
     print(
-        "ERROR: the 'mcp' package is required: pip install 'astro-engine[mcp]'",
+        "ERROR: the 'mcp' package is required: pip install 'sky-machine[mcp]'",
         file=sys.stderr,
     )
     raise SystemExit(1) from None
@@ -36,7 +36,7 @@ HOST = os.environ.get("ASTRO_MCP_HOST", "0.0.0.0")
 PORT = int(os.environ.get("ASTRO_MCP_PORT") or os.environ.get("PORT") or "8765")
 
 # host/port live in mcp.settings; FastMCP.run() does not accept them.
-mcp = FastMCP("Astrology Engine", host=HOST, port=PORT)
+mcp = FastMCP("Sky Machine", host=HOST, port=PORT)
 
 _REFERENCE_FILES = {
     "western": "western",
@@ -222,7 +222,7 @@ def geocode_city(city_name: str) -> str:
     Use this to look up coordinates if the user only provides a city name.
     """
     try:
-        found = geocode(city_name, user_agent="Astro-MCP", timeout=10)
+        found = geocode(city_name, user_agent="Sky-Machine-MCP", timeout=10)
     except Exception as e:
         return f"Error geocoding city: {e}"
     if found is None:
@@ -975,7 +975,7 @@ def main() -> None:
     # stdout carries the stdio protocol, so logs go to stderr
     logging.basicConfig(level=logging.INFO, stream=sys.stderr)
     logging.getLogger("astrology-mcp").info(
-        "Starting Astrology MCP server (transport=%s, host=%s, port=%s)",
+        "Starting Sky Machine MCP server (transport=%s, host=%s, port=%s)",
         transport,
         HOST,
         PORT,

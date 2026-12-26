@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-import astro_engine
-from astro_engine.cli import main
+import sky_machine
+from sky_machine.cli import main
 from tests.golden import harness
 from tests.golden.cases import CASES
 
@@ -31,21 +31,19 @@ def _expected(case_id: str) -> str:
     ],
 )
 def test_json_argument(case_id: str) -> None:
-    out = harness.run_cli(main, astro_engine, ["--json", json.dumps(CASES[case_id])])
+    out = harness.run_cli(main, sky_machine, ["--json", json.dumps(CASES[case_id])])
     assert out == _expected(case_id)
 
 
 def test_file_argument(tmp_path: Path) -> None:
     path = tmp_path / "birth.json"
     path.write_text(json.dumps(CASES["natal__busan_1995_january"]), encoding="utf-8")
-    assert harness.run_cli(main, astro_engine, ["--file", str(path)]) == _expected(
-        "natal__busan_1995_january"
-    )
+    assert harness.run_cli(main, sky_machine, ["--file", str(path)]) == _expected("natal__busan_1995_january")
 
 
 def test_demo_without_arguments() -> None:
     # the demo input is the demo chart (fixture natal__nyc_1990_male)
-    assert harness.run_cli(main, astro_engine, []) == _expected("natal__nyc_1990_male")
+    assert harness.run_cli(main, sky_machine, []) == _expected("natal__nyc_1990_male")
 
 
 def test_example_file_matches_fixture() -> None:
@@ -56,10 +54,10 @@ def test_example_file_matches_fixture() -> None:
 @pytest.mark.parametrize(
     "cmd",
     [
-        [sys.executable, "-m", "astro_engine"],
-        [sys.executable, str(ROOT / "astrology" / "scripts" / "astro_engine.py")],
+        [sys.executable, "-m", "sky_machine"],
+        [sys.executable, str(ROOT / "astrology" / "scripts" / "sky_machine.py")],
     ],
-    ids=["python -m astro_engine", "legacy skill script"],
+    ids=["python -m sky_machine", "skill script"],
 )
 def test_entry_points_run(cmd: list[str]) -> None:
     proc = subprocess.run(

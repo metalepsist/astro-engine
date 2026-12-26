@@ -14,14 +14,14 @@ from typing import Any
 
 import pytest
 
-from astro_engine import calculate_full_profile, clock
-from astro_engine.ephemeris import julian_day
-from astro_engine.fengshui.bazhai import bazhai_chart, life_trigram
-from astro_engine.fengshui.common import Facing, Moment, fly
-from astro_engine.fengshui.data import AROUND, MOUNTAINS, PALACES
-from astro_engine.fengshui.flying_stars import flying_star_chart, house_stars, patterns, period_of
-from astro_engine.fengshui.purple_white import month_star, purple_white, year_star
-from astro_engine.inputs import InputError
+from sky_machine import calculate_full_profile, clock
+from sky_machine.ephemeris import julian_day
+from sky_machine.fengshui.bazhai import bazhai_chart, life_trigram
+from sky_machine.fengshui.common import Facing, Moment, fly
+from sky_machine.fengshui.data import AROUND, MOUNTAINS, PALACES
+from sky_machine.fengshui.flying_stars import flying_star_chart, house_stars, patterns, period_of
+from sky_machine.fengshui.purple_white import month_star, purple_white, year_star
+from sky_machine.inputs import InputError
 
 TABLES = json.loads((Path(__file__).parent / "fengshui_tables.json").read_text(encoding="utf-8"))
 KST = timedelta(hours=9)

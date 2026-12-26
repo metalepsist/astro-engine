@@ -14,13 +14,13 @@ _GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search?name={}&count=1&f
 
 def reference_names() -> list[str]:
     """Names of the bundled interpretation references (file stems)."""
-    folder = resources.files("astro_engine") / "references"
+    folder = resources.files("sky_machine") / "references"
     return sorted(p.name[:-3] for p in folder.iterdir() if p.name.endswith(".md"))
 
 
 def read_reference(name: str) -> str:
     """Text of ``references/<name>.md`` (raises ``FileNotFoundError`` if absent)."""
-    return (resources.files("astro_engine") / "references" / f"{name}.md").read_text(encoding="utf-8")
+    return (resources.files("sky_machine") / "references" / f"{name}.md").read_text(encoding="utf-8")
 
 
 def load_profiles(path: str) -> dict[str, Any]:

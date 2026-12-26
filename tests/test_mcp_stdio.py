@@ -18,7 +18,7 @@ from mcp.client.stdio import stdio_client  # noqa: E402
 
 
 async def _roundtrip() -> tuple[Any, Any, Any]:
-    server = StdioServerParameters(command=sys.executable, args=["-m", "astro_engine.server.mcp_server"])
+    server = StdioServerParameters(command=sys.executable, args=["-m", "sky_machine.server.mcp_server"])
     async with stdio_client(server) as (read, write), ClientSession(read, write) as session:
         init = await session.initialize()
         tools = await session.list_tools()
@@ -30,7 +30,7 @@ def test_stdio_initialize_list_and_call() -> None:
     import anyio
 
     init, tools, call = anyio.run(_roundtrip)
-    assert init.serverInfo.name == "Astrology Engine"
+    assert init.serverInfo.name == "Sky Machine"
     assert len(tools.tools) == 28
     assert {"get_astrology_chart", "get_tibetan_chart", "get_ziwei_chart", "geocode_city"} <= {
         t.name for t in tools.tools

@@ -3,4 +3,4 @@
 #   ./examples/run.sh                 # 2000-01-01 서울, 출생 시각 모름
 #   ./examples/run.sh my_input.json   # 다른 입력
 cd "$(dirname "$0")/.." || exit 1
-PYTHONPATH=src exec python3 -m astro_engine --file "${1:-examples/seoul_2000-01-01.json}"
+PYTHONPATH=src exec python3 -m sky_machine --file "${1:-examples/seoul_2000-01-01.json}"

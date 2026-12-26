@@ -6,10 +6,10 @@ from datetime import datetime
 
 import pytest
 
-from astro_engine import ascendant_mc, ayanamsha_lahiri, julian_day, navamsa_chart, panchang_elements
-from astro_engine.vedic.panchang import karana_name
-from astro_engine.vedic.vargas import navamsa_lon, navamsa_sign_index
-from astro_engine.zodiac import SIGNS
+from sky_machine import ascendant_mc, ayanamsha_lahiri, julian_day, navamsa_chart, panchang_elements
+from sky_machine.vedic.panchang import karana_name
+from sky_machine.vedic.vargas import navamsa_lon, navamsa_sign_index
+from sky_machine.zodiac import SIGNS
 
 MOVABLE = ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"]
 

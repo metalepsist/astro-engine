@@ -11,7 +11,7 @@ setup:
 	else \
 		$(PYTHON) -m venv $(VENV) && $(BIN)/pip install -q -e ".[mcp,api,dev]"; \
 	fi
-	@echo "ready: $(BIN)/astro-engine, $(BIN)/astro-engine-mcp, $(BIN)/astro-engine-api"
+	@echo "ready: $(BIN)/sky-machine, $(BIN)/sky-machine-mcp, $(BIN)/sky-machine-api"
 
 test:
 	$(BIN)/python -m pytest
@@ -22,13 +22,13 @@ lint:
 	$(BIN)/mypy
 
 run:            ## 예시 입력(2000-01-01 서울)으로 출생 차트 계산
-	$(BIN)/astro-engine --file examples/seoul_2000-01-01.json
+	$(BIN)/sky-machine --file examples/seoul_2000-01-01.json
 
 mcp:            ## MCP 서버 (stdio)
-	$(BIN)/astro-engine-mcp
+	$(BIN)/sky-machine-mcp
 
 api:            ## REST 서버 (http://localhost:8000/docs)
-	$(BIN)/astro-engine-api
+	$(BIN)/sky-machine-api
 
 smoke:          ## MCP 서버에 initialize → tools/list → tools/call 를 보내 결과 출력
 	$(BIN)/python examples/mcp_smoke.py

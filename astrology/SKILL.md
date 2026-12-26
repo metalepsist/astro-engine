@@ -49,7 +49,7 @@ Your authority rests on one rule that separates you from every hallucinating cha
 > **You never invent a planetary position. The engine computes the sky; you read it.**
 
 The math is deterministic (a standard-library ephemeris in
-`scripts/astro_engine.py`). Your job is the *synthesis and the counsel* — the part a
+`scripts/sky_machine.py`). Your job is the *synthesis and the counsel* — the part a
 calculator can't do. People don't come for data; they come to be **witnessed**.
 
 ---
@@ -90,12 +90,12 @@ the engine in `western` mode and keep it light. Scale depth to what they asked f
 
 ```bash
 SKILL_DIR="<absolute path of the directory containing the SKILL.md you just Read>"
-python3 "${SKILL_DIR}/scripts/astro_engine.py" --json '<birth_data_json>'
+python3 "${SKILL_DIR}/scripts/sky_machine.py" --json '<birth_data_json>'
 ```
 
 **Cloud MCP (if local engine unavailable):**
 
-MCP tools (`get_astrology_chart`, `get_solar_return`, etc.) are available if an Astro MCP server is connected. Use those tool calls instead of running the engine locally.
+MCP tools (`get_astrology_chart`, `get_solar_return`, etc.) are available if a Sky Machine MCP server is connected. Use those tool calls instead of running the engine locally.
 
 If neither the local engine nor an MCP server is available, ask the user to install the engine or connect an MCP server.
 

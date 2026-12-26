@@ -13,11 +13,11 @@ from typing import Any
 
 import pytest
 
-from astro_engine import calculate_full_profile, clock
-from astro_engine.bazi.chart import bazi_chart, luck_start
-from astro_engine.ephemeris import jd_to_datetime, julian_day
-from astro_engine.inputs import InputError
-from astro_engine.solar_terms import SOLAR_TERMS, TERM_ERROR_MINUTES, current_term, next_term
+from sky_machine import calculate_full_profile, clock
+from sky_machine.bazi.chart import bazi_chart, luck_start
+from sky_machine.ephemeris import jd_to_datetime, julian_day
+from sky_machine.inputs import InputError
+from sky_machine.solar_terms import SOLAR_TERMS, TERM_ERROR_MINUTES, current_term, next_term
 
 HKT = timedelta(hours=8)
 #: (longitude 285° first) month/day hour:minute of the 24 terms of 2015.
@@ -196,7 +196,7 @@ def test_direction_and_time_that_are_not_known() -> None:
 
 
 def test_leap_day_start_stays_in_the_month() -> None:
-    from astro_engine.bazi.chart import _add_months
+    from sky_machine.bazi.chart import _add_months
 
     assert _add_months(date(2020, 2, 29), 12) == date(2021, 2, 28)
     assert _add_months(date(2020, 1, 31), 1) == date(2020, 2, 29)

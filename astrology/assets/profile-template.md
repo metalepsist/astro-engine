@@ -30,7 +30,7 @@ metadata:
 
 **Notes from past readings:** <the central paradox, the question they keep asking, what landed>
 
-To recompute: run `scripts/astro_engine.py` with the birth data above.
+To recompute: run `scripts/sky_machine.py` with the birth data above.
 ```
 
 ## MEMORY.md pointer line

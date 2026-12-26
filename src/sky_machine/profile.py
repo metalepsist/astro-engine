@@ -426,7 +426,7 @@ MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
 def calculate_full_profile(data: BirthData) -> dict[str, Any]:
     """Run ``data["mode"]`` (default ``"natal"``; unknown modes fall back to natal).
 
-    ``data`` is normalised in place (see :func:`~astro_engine.inputs.normalize_birth`).
+    ``data`` is normalised in place (see :func:`~sky_machine.inputs.normalize_birth`).
     The clock is pinned for the duration of the call so every "current"
     flag in one result refers to the same instant.
     """

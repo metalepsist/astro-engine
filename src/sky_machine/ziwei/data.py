@@ -80,7 +80,7 @@ HUO_LING_START = [(2, 10), (3, 10), (1, 3), (9, 10)]
 #: Branch of Tian Ma by year branch modulo 4, in the same order.
 TIAN_MA_BRANCH = [2, 11, 8, 5]
 
-#: Na yin element of a stem-branch pair, numbered as in :func:`~astro_engine.ziwei.chart.bureau_of`.
+#: Na yin element of a stem-branch pair, numbered as in :func:`~sky_machine.ziwei.chart.bureau_of`.
 BUREAUS: list[tuple[int, str, str, str]] = [
     (3, "Wood", "木三局", "목3국"),
     (4, "Metal", "金四局", "금4국"),

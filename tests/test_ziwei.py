@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from astro_engine import (
+from sky_machine import (
     ZiweiBirth,
     ZiweiRules,
     calculate_full_profile,
@@ -23,13 +23,13 @@ from astro_engine import (
     solar_to_lunar,
     ziwei_chart,
 )
-from astro_engine.inputs import InputError
-from astro_engine.ziwei.calendar import FIRST_DAY, LAST_DAY, MONTHS, LunarDate
-from astro_engine.ziwei.chart import Layout, bureau_of, zi_wei_branch
-from astro_engine.ziwei.data import BRANCHES, MAJOR_STARS, STAR_GROUPS, STARS, STEMS
-from astro_engine.ziwei.lunar_table import MONTH_LABELS, MONTH_LENGTHS
-from astro_engine.ziwei.relationships import tai_sui_overlay
-from astro_engine.ziwei.timing import ziwei_year
+from sky_machine.inputs import InputError
+from sky_machine.ziwei.calendar import FIRST_DAY, LAST_DAY, MONTHS, LunarDate
+from sky_machine.ziwei.chart import Layout, bureau_of, zi_wei_branch
+from sky_machine.ziwei.data import BRANCHES, MAJOR_STARS, STAR_GROUPS, STARS, STEMS
+from sky_machine.ziwei.lunar_table import MONTH_LABELS, MONTH_LENGTHS
+from sky_machine.ziwei.relationships import tai_sui_overlay
+from sky_machine.ziwei.timing import ziwei_year
 
 IZTRO = json.loads((Path(__file__).parent / "iztro_charts.json").read_text(encoding="utf-8"))
 WOMAN_1990 = {

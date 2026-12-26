@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 _SCRIPT = """
 import sys
-import astro_engine
+import sky_machine
 try:
-    import astro_engine.server.mcp_server  # noqa: F401
+    import sky_machine.server.mcp_server  # noqa: F401
 except ImportError:
     pass
 for mode in ("natal", "solar_return", "transit", "panchang", "event"):
-    astro_engine.calculate_full_profile({
+    sky_machine.calculate_full_profile({
         "year": 1990, "month": 6, "day": 15, "hour": 14, "minute": 30,
         "lat": 40.71, "lng": -74.0, "tz": "America/New_York", "mode": mode,
     })

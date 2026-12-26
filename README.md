@@ -1,15 +1,15 @@
-# astro-engine
+# sky-machine
 
-astro-engine calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars) and Qimen Dunjia (奇門遁甲).
+sky-machine calculates Western (tropical), Vedic (Jyotisha, Lahiri sidereal) and BaZi charts, Tibetan elemental astrology ('byung-rtsis), Zi Wei Dou Shu (紫微斗數, Purple Star), feng shui (Eight Mansions, flying stars) and Qimen Dunjia (奇門遁甲).
 It works out planetary positions from astronomical formulas. The engine uses **only the Python standard library**, so there is nothing to install beyond Python 3.10 or later.
 The MCP and REST servers are optional.
 
 ## Layout
 
 ```
-src/astro_engine/            engine package (standard library only)
+src/sky_machine/             engine package (standard library only)
 ├── __init__.py              public API (calculate_full_profile, western_chart, bazi_chart …)
-├── cli.py, __main__.py      command line (astro-engine / python -m astro_engine)
+├── cli.py, __main__.py      command line (sky-machine / python -m sky_machine)
 ├── profile.py               calculate_full_profile(), the entry point for all 29 modes
 ├── inputs.py                input cleanup (aliases such as lon→lng), local time → UTC
 ├── clock.py                 the current time, "today" (can be frozen in tests)
@@ -64,8 +64,8 @@ src/astro_engine/            engine package (standard library only)
     └── common.py            references, profiles and geocoding shared by both servers
 astrology/                   Claude skill bundle (SKILL.md, consultation rules)
 ├── SKILL.md, README.md, assets/
-├── references -> ../src/astro_engine/references
-└── scripts/astro_engine.py  thin wrapper so the commands in SKILL.md work as written
+├── references -> ../src/sky_machine/references
+└── scripts/sky_machine.py   thin wrapper so the commands in SKILL.md work as written
 examples/                    sample input, run.sh, MCP check script
 tests/                       golden tests, CLI and MCP tests
 ```
@@ -88,7 +88,7 @@ make setup        # creates .venv, then pip install -e ".[mcp,api,dev]" (uses uv
 You can also install only what you need.
 
 ```sh
-pip install -e .              # engine + astro-engine command (no dependencies)
+pip install -e .              # engine + sky-machine command (no dependencies)
 pip install -e ".[mcp]"       # + MCP server
 pip install -e ".[api]"       # + REST server
 ```
@@ -96,10 +96,10 @@ pip install -e ".[api]"       # + REST server
 ## Command line
 
 ```sh
-astro-engine --json '{"year":2000,"month":1,"day":1,"lat":37.5665,"lng":126.978,"tz":"Asia/Seoul","time_known":false}'
-astro-engine --file examples/seoul_2000-01-01.json
-python -m astro_engine --file birth.json     # without installing: PYTHONPATH=src python3 -m astro_engine ...
-astro-engine                                 # no input: sample chart (New York, 1990-06-15)
+sky-machine --json '{"year":2000,"month":1,"day":1,"lat":37.5665,"lng":126.978,"tz":"Asia/Seoul","time_known":false}'
+sky-machine --file examples/seoul_2000-01-01.json
+python -m sky_machine --file birth.json      # without installing: PYTHONPATH=src python3 -m sky_machine ...
+sky-machine                                  # no input: sample chart (New York, 1990-06-15)
 ```
 
 The output is JSON. These are the input fields:
@@ -147,14 +147,14 @@ The output is JSON. These are the input fields:
 | `qimen` | | Qimen Dunjia hour chart for the given moment: chart number, chief star and gate, eight palaces, patterns. Needs the time |
 | `event` | `subject`, `kind`, `place` | Chart for the moment something began, such as a company founding or an event |
 
-For the interpretation rules, see [astrology/SKILL.md](astrology/SKILL.md) and `src/astro_engine/references/`.
+For the interpretation rules, see [astrology/SKILL.md](astrology/SKILL.md) and `src/sky_machine/references/`.
 
 ### Tibetan elemental astrology
 
 ```sh
-astro-engine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"mode":"tibetan"}'
-astro-engine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"mode":"tibetan_year","target_year":2027}'
-astro-engine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"gender":"male","mode":"tibetan_compatibility","partner":{"year":1992,"month":8,"day":12,"tz":"Asia/Seoul","time_known":false,"gender":"female"}}'
+sky-machine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"mode":"tibetan"}'
+sky-machine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"mode":"tibetan_year","target_year":2027}'
+sky-machine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_known":false,"gender":"male","mode":"tibetan_compatibility","partner":{"year":1992,"month":8,"day":12,"tz":"Asia/Seoul","time_known":false,"gender":"female"}}'
 ```
 
 - The astrological year starts on day 1 of Tibetan month 11 (December or the first days of January), not at Losar or at the BaZi year change. Set `tibetan_year_basis` to `losar` for the civil New Year.
@@ -167,8 +167,8 @@ astro-engine --json '{"year":1990,"month":8,"day":2,"tz":"Asia/Seoul","time_know
 ### Zi Wei Dou Shu
 
 ```sh
-astro-engine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul","gender":"female","mode":"ziwei"}'
-astro-engine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul","mode":"ziwei_compatibility","partner":{"year":1988,"month":6,"day":21,"time_known":false}}'
+sky-machine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul","gender":"female","mode":"ziwei"}'
+sky-machine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul","mode":"ziwei_compatibility","partner":{"year":1988,"month":6,"day":21,"time_known":false}}'
 ```
 
 - Give the Gregorian date. It is converted with the **Korean** lunar calendar, which covers 1939-12-11 to 2050-12-13; other dates are an error. The Chinese calendar differs in 97 of these 1,373 months, so charts from Chinese sites can differ.
@@ -192,9 +192,9 @@ astro-engine --json '{"year":1990,"month":5,"day":7,"hour":14,"tz":"Asia/Seoul",
 ### Feng shui
 
 ```sh
-astro-engine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","gender":"female","mode":"bazhai"}'
-astro-engine --json '{"year":2010,"month":5,"day":1,"tz":"Asia/Seoul","facing":172.5,"target_year":2026,"mode":"flying_stars"}'
-astro-engine --json '{"year":2026,"month":3,"day":10,"tz":"Asia/Seoul","mode":"purple_white"}'
+sky-machine --json '{"year":1990,"month":5,"day":7,"tz":"Asia/Seoul","gender":"female","mode":"bazhai"}'
+sky-machine --json '{"year":2010,"month":5,"day":1,"tz":"Asia/Seoul","facing":172.5,"target_year":2026,"mode":"flying_stars"}'
+sky-machine --json '{"year":2026,"month":3,"day":10,"tz":"Asia/Seoul","mode":"purple_white"}'
 ```
 
 - All three count the year from Li Chun. A birth or completion on the day of Li Chun is flagged when the time does not settle it. For births between Li Chun and the lunar new year, `bazhai` also gives the result of the other basis.
@@ -206,7 +206,7 @@ astro-engine --json '{"year":2026,"month":3,"day":10,"tz":"Asia/Seoul","mode":"p
 ### Qimen Dunjia
 
 ```sh
-astro-engine --json '{"year":2026,"month":3,"day":10,"hour":14,"minute":20,"tz":"Asia/Seoul","mode":"qimen"}'
+sky-machine --json '{"year":2026,"month":3,"day":10,"hour":14,"minute":20,"tz":"Asia/Seoul","mode":"qimen"}'
 ```
 
 - The date and time are those of the question, on the local clock where it is asked. An unknown time is refused.
@@ -218,7 +218,7 @@ astro-engine --json '{"year":2026,"month":3,"day":10,"hour":14,"minute":20,"tz":
 
 ```python
 from datetime import datetime
-from astro_engine import calculate_full_profile, clock
+from sky_machine import calculate_full_profile, clock
 
 chart = calculate_full_profile({"year": 2000, "month": 1, "day": 1,
                                 "lat": 37.5665, "lng": 126.978, "tz": "Asia/Seoul",
@@ -233,9 +233,9 @@ with clock.frozen(datetime(2026, 1, 1)):   # freeze "today" for reproducible res
 
 ```sh
 make setup
-.venv/bin/astro-engine-mcp                   # stdio (default)
-ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/astro-engine-mcp   # Streamable HTTP
-ASTRO_MCP_TRANSPORT=sse .venv/bin/astro-engine-mcp                        # SSE
+.venv/bin/sky-machine-mcp                    # stdio (default)
+ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/sky-machine-mcp    # Streamable HTTP
+ASTRO_MCP_TRANSPORT=sse .venv/bin/sky-machine-mcp                         # SSE
 ```
 
 The server has 28 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
@@ -252,15 +252,15 @@ Profiles are saved in `~/.astro_profiles.json`. `geocode_city` calls the Open-Me
 Run `make setup` in your clone, then register the executable by its absolute path.
 
 ```sh
-claude mcp add astro -- "$(pwd)/.venv/bin/astro-engine-mcp"              # this project only (local)
-claude mcp add --scope user astro -- "$(pwd)/.venv/bin/astro-engine-mcp" # all projects
-claude mcp list                                                         # check the connection
+claude mcp add sky-machine -- "$(pwd)/.venv/bin/sky-machine-mcp"               # this project only (local)
+claude mcp add --scope user sky-machine -- "$(pwd)/.venv/bin/sky-machine-mcp"  # all projects
+claude mcp list                                                                # check the connection
 ```
 
 With uv, you don't need the virtual environment path.
 
 ```sh
-claude mcp add astro -- uv run --directory "$(pwd)" --extra mcp astro-engine-mcp
+claude mcp add sky-machine -- uv run --directory "$(pwd)" --extra mcp sky-machine-mcp
 ```
 
 To keep the registration in a repository, put it in `.mcp.json` at the project root. `claude mcp add --scope project` writes to the same file.
@@ -268,7 +268,7 @@ To keep the registration in a repository, put it in `.mcp.json` at the project r
 ```json
 {
   "mcpServers": {
-    "astro": { "command": "/absolute/path/to/astro-engine/.venv/bin/astro-engine-mcp" }
+    "sky-machine": { "command": "/absolute/path/to/sky-machine/.venv/bin/sky-machine-mcp" }
   }
 }
 ```
@@ -282,7 +282,7 @@ make smoke      # = .venv/bin/python examples/mcp_smoke.py
 This starts the server over stdio, sends `initialize` → `tools/list` → `tools/call` (a natal chart for the sample input) as JSON-RPC, and prints the exchange.
 
 ```
-<<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Astrology Engine", ...}}}
+<<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Sky Machine", ...}}}
 --- 28 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
 --- big three: {"sun": "Capricorn", "moon": "Scorpio", "ascendant": "Aries"}
 --- BaZi pillars (year month day hour): 己卯 丙子 戊午 戊午; day master 戊
@@ -292,12 +292,12 @@ This starts the server over stdio, sends `initialize` → `tools/list` → `tool
 ## REST server
 
 ```sh
-.venv/bin/astro-engine-api          # http://localhost:8000/docs  (set PORT to change the port)
+.venv/bin/sky-machine-api           # http://localhost:8000/docs  (set PORT to change the port)
 curl -s localhost:8000/chart/natal -H 'content-type: application/json' \
   -d @examples/seoul_2000-01-01.json | head
 ```
 
-Settings such as `ASTRO_API_KEY` (requires a key), `ASTRO_RATE_LIMIT` and `ASTRO_PROFILE_DIR` are listed at the top of [rest.py](src/astro_engine/server/rest.py).
+Settings such as `ASTRO_API_KEY` (requires a key), `ASTRO_RATE_LIMIT` and `ASTRO_PROFILE_DIR` are listed at the top of [rest.py](src/sky_machine/server/rest.py).
 The MCP server is mounted here too, at `/mcp/sse`.
 
 ## Tests
@@ -334,10 +334,10 @@ Some calculation rules and their sources:
 
 - **Karana**: half-tithi 0 is Kimstughna, 1–56 cycle through the seven movable karanas (Bava…Vishti), and 57–59 are Shakuni, Chatushpada and Naga. A name is returned even when the Sun–Moon elongation is 336° or more. Source: Wikipedia, "Karaṇa (pañcāṅga)".
 - **Navamsa (D9)**: following the Parashara rule, counting starts from Aries for fire signs, Capricorn for earth, Libra for air and Cancer for water. The navamsa ascendant comes from the sidereal ascendant. If the birth time is unknown, it is returned as `sign: null`, `available: false`. Source: BPHS chapter 6 (movable signs count from the sign itself, fixed signs from the 9th, dual signs from the 5th).
-- **BaZi**: the year and month pillars change when the Sun's apparent longitude reaches the solar term, within 10 minutes of the times published by the Hong Kong Observatory. The hour stem at 23:00–23:59 comes from the next day. The first luck pillar starts after the distance from birth to the solar term, at 3 days = 1 year. See [bazi.md](src/astro_engine/references/bazi.md).
-- **Tibetan years**: year boundaries follow the Phugpa calendar with exact fractions, and the year elements and mewas follow appendix E of the same paper. A leap month 11 counts with the new year. Source: S. Janson, "Tibetan Calendar Mathematics" (arXiv 1401.6285). The other sources are listed in [tibetan.md](src/astro_engine/references/tibetan.md).
-- **Zi Wei Dou Shu**: placement follows current San He practice, which starts the first ten-year period in the life palace. Lunar dates are those of the Korea Astronomy and Space Science Institute. The sources and how far to trust them are in [ziwei.md](src/astro_engine/references/ziwei.md).
-- **Feng shui**: the defaults are the most common ones. The sources, and what could not be checked, are in [fengshui.md](src/astro_engine/references/fengshui.md).
-- **Qimen Dunjia**: the choice of method and its sources are in [qimen.md](src/astro_engine/references/qimen.md).
+- **BaZi**: the year and month pillars change when the Sun's apparent longitude reaches the solar term, within 10 minutes of the times published by the Hong Kong Observatory. The hour stem at 23:00–23:59 comes from the next day. The first luck pillar starts after the distance from birth to the solar term, at 3 days = 1 year. See [bazi.md](src/sky_machine/references/bazi.md).
+- **Tibetan years**: year boundaries follow the Phugpa calendar with exact fractions, and the year elements and mewas follow appendix E of the same paper. A leap month 11 counts with the new year. Source: S. Janson, "Tibetan Calendar Mathematics" (arXiv 1401.6285). The other sources are listed in [tibetan.md](src/sky_machine/references/tibetan.md).
+- **Zi Wei Dou Shu**: placement follows current San He practice, which starts the first ten-year period in the life palace. Lunar dates are those of the Korea Astronomy and Space Science Institute. The sources and how far to trust them are in [ziwei.md](src/sky_machine/references/ziwei.md).
+- **Feng shui**: the defaults are the most common ones. The sources, and what could not be checked, are in [fengshui.md](src/sky_machine/references/fengshui.md).
+- **Qimen Dunjia**: the choice of method and its sources are in [qimen.md](src/sky_machine/references/qimen.md).
 
 The weekday rulers used for planetary hours and horary, and the synastry score, are simple heuristics.

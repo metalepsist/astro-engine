@@ -1,4 +1,4 @@
-"""Command line interface: ``astro-engine --json '<birth data>'``."""
+"""Command line interface: ``sky-machine --json '<birth data>'``."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ DEMO_INPUT: dict[str, Any] = {
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="astro-engine",
+        prog="sky-machine",
         description="Deterministic charts (Western, Vedic, BaZi, Tibetan, Zi Wei, feng shui, Qimen), as JSON",
         epilog=f"modes: {', '.join(MODES)}",
     )

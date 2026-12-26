@@ -11,9 +11,9 @@ from typing import Any
 
 import pytest
 
-from astro_engine import calculate_full_profile, clock, tibetan_year
-from astro_engine.inputs import InputError
-from astro_engine.tibetan.calendar import (
+from sky_machine import calculate_full_profile, clock, tibetan_year
+from sky_machine.inputs import InputError
+from sky_machine.tibetan.calendar import (
     leap_month,
     lunar_day_end,
     month_start,
@@ -21,10 +21,10 @@ from astro_engine.tibetan.calendar import (
     year_of,
     year_start,
 )
-from astro_engine.tibetan.chart import animal_relation, element_relation, year_elements
-from astro_engine.tibetan.data import ELEMENTS, MEWA_PAIRS
-from astro_engine.tibetan.relationships import mewa_pair
-from astro_engine.tibetan.timing import parkha_by_age
+from sky_machine.tibetan.chart import animal_relation, element_relation, year_elements
+from sky_machine.tibetan.data import ELEMENTS, MEWA_PAIRS
+from sky_machine.tibetan.relationships import mewa_pair
+from sky_machine.tibetan.timing import parkha_by_age
 from tests.janson_tables import LOSAR_FROM_1927, YEAR_CYCLE
 
 FORCE_KEYS = ["life_force", "body", "power", "luck", "soul"]

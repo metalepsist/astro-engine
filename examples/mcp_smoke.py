@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Talk to the MCP server over stdio with raw JSON-RPC and print the transcript.
 
-    python examples/mcp_smoke.py            # uses `python -m astro_engine.server.mcp_server`
+    python examples/mcp_smoke.py            # uses `python -m sky_machine.server.mcp_server`
     python examples/mcp_smoke.py --full     # print the whole tool result
 
 Sends initialize → notifications/initialized → tools/list → tools/call
@@ -23,7 +23,7 @@ def main() -> int:
     birth = json.loads((ROOT / "examples" / "seoul_2000-01-01.json").read_text())
     birth.pop("systems", None)
     proc = subprocess.Popen(
-        [sys.executable, "-m", "astro_engine.server.mcp_server"],
+        [sys.executable, "-m", "sky_machine.server.mcp_server"],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,

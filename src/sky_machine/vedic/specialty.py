@@ -101,7 +101,7 @@ def kaalsarpa_dosha(jd: float, lat: float, lng: float, time_known: bool = True) 
 def namakaran(moon_lon_sidereal: float) -> dict[str, Any]:
     """Classical first syllable for a name from the Moon's nakshatra pada.
 
-    Takes the *sidereal* Moon (tropical − :func:`~astro_engine.ayanamsha_lahiri`).
+    Takes the *sidereal* Moon (tropical − :func:`~sky_machine.ayanamsha_lahiri`).
     """
     nak = NAKSHATRAS[int(moon_lon_sidereal // NAK_ARC) % 27]
     pada = int((moon_lon_sidereal % NAK_ARC) // PADA_ARC) + 1

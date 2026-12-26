@@ -1,4 +1,4 @@
-"""``python -m astro_engine`` → the CLI."""
+"""``python -m sky_machine`` → the CLI."""
 
 from .cli import main
 

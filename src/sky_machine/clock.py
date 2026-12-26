@@ -12,7 +12,7 @@ from collections.abc import Iterator
 from contextvars import ContextVar
 from datetime import datetime, timezone
 
-_frozen: ContextVar[datetime | None] = ContextVar("astro_engine_frozen_now", default=None)
+_frozen: ContextVar[datetime | None] = ContextVar("sky_machine_frozen_now", default=None)
 
 
 def now() -> datetime:

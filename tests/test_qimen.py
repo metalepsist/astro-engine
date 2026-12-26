@@ -13,12 +13,12 @@ from typing import Any
 
 import pytest
 
-from astro_engine import calculate_full_profile
-from astro_engine.ephemeris import julian_day
-from astro_engine.inputs import InputError
-from astro_engine.qimen.chart import Plate, pair, qimen_chart, third_of
-from astro_engine.qimen.data import CHART_NUMBERS, DEITIES, GATES, STARS
-from astro_engine.solar_terms import SOLAR_TERMS
+from sky_machine import calculate_full_profile
+from sky_machine.ephemeris import julian_day
+from sky_machine.inputs import InputError
+from sky_machine.qimen.chart import Plate, pair, qimen_chart, third_of
+from sky_machine.qimen.data import CHART_NUMBERS, DEITIES, GATES, STARS
+from sky_machine.solar_terms import SOLAR_TERMS
 
 CST = timedelta(hours=8)
 

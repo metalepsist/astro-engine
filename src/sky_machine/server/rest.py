@@ -1,7 +1,7 @@
 """REST API (FastAPI) for the engine.
 
-Run ``astro-engine-api`` (or ``uvicorn astro_engine.server.rest:app``).
-Requires the ``api`` extra: ``pip install 'astro-engine[api]'``.
+Run ``sky-machine-api`` (or ``uvicorn sky_machine.server.rest:app``).
+Requires the ``api`` extra: ``pip install 'sky-machine[api]'``.
 
 Free by default. Environment:
   ASTRO_API_KEY=sk_live_xxx        → require this key (``Authorization`` header) on data endpoints
@@ -9,7 +9,7 @@ Free by default. Environment:
   ASTRO_RATE_WINDOW=3600           → rate-limit window in seconds
   ASTRO_PROFILE_DIR=/data/profiles → where saved profiles are persisted (container-safe)
   ASTRO_LOG_LEVEL=INFO             → log level
-  PORT=8000                        → listen port for ``astro-engine-api``
+  PORT=8000                        → listen port for ``sky-machine-api``
 
 The MCP server is also mounted: SSE at ``/mcp/sse`` and a minimal JSON-RPC
 shim (initialize, tools/list) at ``/streamable-mcp``.
@@ -50,7 +50,7 @@ log = logging.getLogger("astrology-api")
 
 # ── App ──────────────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="Astrology API",
+    title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
         "29 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
@@ -387,7 +387,7 @@ def _run(data: dict):
 @app.get("/")
 async def root():
     return {
-        "name": "Astrology API",
+        "name": "Sky Machine API",
         "version": VERSION,
         "docs": "/docs",
         "openapi": "/openapi.json",
@@ -441,7 +441,7 @@ async def ready():
 
 @app.get("/version")
 async def version():
-    return {"version": VERSION, "engine": "astro_engine"}
+    return {"version": VERSION, "engine": "sky_machine"}
 
 
 @app.get("/metrics")
@@ -822,7 +822,7 @@ async def geocode(city: str, response: Response):
     Uses the public open-meteo geocoding API. If the network is unavailable
     in your environment, pass lat/lng directly to chart endpoints instead."""
     try:
-        found = _geocode(city, user_agent="Astro-API", timeout=5)
+        found = _geocode(city, user_agent="Sky-Machine-API", timeout=5)
     except Exception as e:
         raise HTTPException(status_code=503, detail=f"Geocoding service unavailable: {e}") from e
     if found is None:
@@ -1111,7 +1111,7 @@ async def mcp_streamable_http(request: Request):
                     "capabilities": {
                         "tools": {"listChanged": False},
                     },
-                    "serverInfo": {"name": "Astrology Engine", "version": VERSION},
+                    "serverInfo": {"name": "Sky Machine", "version": VERSION},
                 },
             }
         )

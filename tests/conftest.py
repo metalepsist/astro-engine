@@ -15,15 +15,15 @@ os.environ.setdefault("ASTRO_PROFILE_DIR", tempfile.mkdtemp(prefix="astro-profil
 
 @pytest.fixture(scope="session")
 def engine() -> ModuleType:
-    import astro_engine
+    import sky_machine
 
-    return astro_engine
+    return sky_machine
 
 
 @pytest.fixture(scope="session")
 def mcp_module(engine: ModuleType) -> Any:
     pytest.importorskip("mcp")
-    from astro_engine.server import mcp_server
+    from sky_machine.server import mcp_server
 
     return mcp_server
 
@@ -32,6 +32,6 @@ def mcp_module(engine: ModuleType) -> Any:
 def rest_app(engine: ModuleType, mcp_module: Any) -> Any:
     pytest.importorskip("fastapi")
     pytest.importorskip("httpx")
-    from astro_engine.server.rest import app
+    from sky_machine.server.rest import app
 
     return app

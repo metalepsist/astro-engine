@@ -18,13 +18,13 @@ from .cases import CASES, ERROR_CASES
 
 
 def _load_package() -> tuple[Any, Any, Any]:
-    import astro_engine
-    from astro_engine.server import mcp_server as server
+    import sky_machine
+    from sky_machine.server import mcp_server as server
 
     os.environ["ASTRO_PROFILE_DIR"] = tempfile.mkdtemp()
-    from astro_engine.server.rest import app
+    from sky_machine.server.rest import app
 
-    return astro_engine, server, app
+    return sky_machine, server, app
 
 
 def _write(path: Path, text: str) -> None:

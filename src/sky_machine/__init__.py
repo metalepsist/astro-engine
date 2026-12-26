@@ -1,8 +1,8 @@
-"""astro_engine — deterministic Western, Vedic, BaZi, Tibetan, Zi Wei, feng shui and Qimen calculations.
+"""sky_machine — deterministic Western, Vedic, BaZi, Tibetan, Zi Wei, feng shui and Qimen calculations.
 
 Pure standard library (Python 3.10+); no third-party ephemeris is used.
 
-    >>> from astro_engine import calculate_full_profile
+    >>> from sky_machine import calculate_full_profile
     >>> chart = calculate_full_profile({"year": 1990, "month": 6, "day": 15,
     ...     "hour": 14, "minute": 30, "lat": 40.71, "lng": -74.0, "tz": "America/New_York"})
 
