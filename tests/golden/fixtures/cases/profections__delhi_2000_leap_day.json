@@ -1,0 +1,214 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "profections",
+  "profections": {
+    "rules": {
+      "counted_from": "ascendant",
+      "houses": "whole_sign",
+      "basis": "each year has one whole sign, whatever the degree of the starting point",
+      "house_numbers": "counted from the ascendant, which is in house 1 at age 0",
+      "year_changes": "on the birthday; without a 29 February, on the day the Sun returns (28 February or 1 March)",
+      "months": "the year in 12 equal parts, the first in the sign of the year",
+      "rulers": "the seven traditional planets"
+    },
+    "counted_from": {
+      "sign": "Aries",
+      "deg": 9.53
+    },
+    "target_date": "2026-11-25",
+    "year": {
+      "age": 26,
+      "start": "2026-02-28",
+      "end": "2027-02-28",
+      "house": 3,
+      "sign": "Gemini",
+      "topics": "Communication, siblings, short trips, local life, early learning, the mind",
+      "lord_of_the_year": {
+        "planet": "Mercury",
+        "natal": {
+          "sign": "Pisces",
+          "deg": 12.89,
+          "house": 12,
+          "retrograde": true,
+          "dignity": "detriment"
+        }
+      },
+      "natal_planets_there": [],
+      "sun_returns_utc": "2026-02-28 10:06"
+    },
+    "month": {
+      "start": "2026-10-29",
+      "end": "2026-11-28",
+      "house": 11,
+      "sign": "Aquarius",
+      "lord": "Saturn"
+    },
+    "months": [
+      {
+        "start": "2026-02-28",
+        "end": "2026-03-30",
+        "house": 3,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      },
+      {
+        "start": "2026-03-30",
+        "end": "2026-04-29",
+        "house": 4,
+        "sign": "Cancer",
+        "lord": "Moon"
+      },
+      {
+        "start": "2026-04-29",
+        "end": "2026-05-30",
+        "house": 5,
+        "sign": "Leo",
+        "lord": "Sun"
+      },
+      {
+        "start": "2026-05-30",
+        "end": "2026-06-29",
+        "house": 6,
+        "sign": "Virgo",
+        "lord": "Mercury"
+      },
+      {
+        "start": "2026-06-29",
+        "end": "2026-07-30",
+        "house": 7,
+        "sign": "Libra",
+        "lord": "Venus"
+      },
+      {
+        "start": "2026-07-30",
+        "end": "2026-08-29",
+        "house": 8,
+        "sign": "Scorpio",
+        "lord": "Mars"
+      },
+      {
+        "start": "2026-08-29",
+        "end": "2026-09-28",
+        "house": 9,
+        "sign": "Sagittarius",
+        "lord": "Jupiter"
+      },
+      {
+        "start": "2026-09-28",
+        "end": "2026-10-29",
+        "house": 10,
+        "sign": "Capricorn",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2026-10-29",
+        "end": "2026-11-28",
+        "house": 11,
+        "sign": "Aquarius",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2026-11-28",
+        "end": "2026-12-29",
+        "house": 12,
+        "sign": "Pisces",
+        "lord": "Jupiter"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2027-01-28",
+        "house": 1,
+        "sign": "Aries",
+        "lord": "Mars"
+      },
+      {
+        "start": "2027-01-28",
+        "end": "2027-02-28",
+        "house": 2,
+        "sign": "Taurus",
+        "lord": "Venus"
+      }
+    ],
+    "nearby_years": [
+      {
+        "age": 25,
+        "start": "2025-02-28",
+        "end": "2026-02-28",
+        "house": 2,
+        "sign": "Taurus",
+        "lord": "Venus"
+      },
+      {
+        "age": 26,
+        "start": "2026-02-28",
+        "end": "2027-02-28",
+        "house": 3,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      },
+      {
+        "age": 27,
+        "start": "2027-02-28",
+        "end": "2028-02-29",
+        "house": 4,
+        "sign": "Cancer",
+        "lord": "Moon"
+      },
+      {
+        "age": 28,
+        "start": "2028-02-29",
+        "end": "2029-02-28",
+        "house": 5,
+        "sign": "Leo",
+        "lord": "Sun"
+      },
+      {
+        "age": 29,
+        "start": "2029-02-28",
+        "end": "2030-02-28",
+        "house": 6,
+        "sign": "Virgo",
+        "lord": "Mercury"
+      }
+    ],
+    "birth_time_margin": {
+      "minutes_earlier": 27,
+      "minutes_later": 60,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [],
+    "note": "The sign shows which part of life is in the foreground this year, and the condition of its lord in the birth chart how it goes. Transits to and from the lord matter more in its year. It gives a theme, not an event."
+  }
+}

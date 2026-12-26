@@ -52,6 +52,7 @@ from .western.points import (
     upcoming_moon_phases,
     vertex,
 )
+from .western.profections import profections
 from .western.relationships import compatibility_score, composite_chart, synastry
 from .western.specialty import astrocartography, horary, planetary_hours
 from .western.timing import (
@@ -123,6 +124,7 @@ __all__ = [
     "part_of_fortune",
     "planetary_hours",
     "planetary_return",
+    "profections",
     "purple_white",
     "qimen_chart",
     "retrograde_table",

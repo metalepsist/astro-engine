@@ -1,0 +1,214 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "profections",
+  "profections": {
+    "rules": {
+      "counted_from": "ascendant",
+      "houses": "whole_sign",
+      "basis": "each year has one whole sign, whatever the degree of the starting point",
+      "house_numbers": "counted from the ascendant, which is in house 1 at age 0",
+      "year_changes": "on the birthday",
+      "months": "the year in 12 equal parts, the first in the sign of the year",
+      "rulers": "the seven traditional planets"
+    },
+    "counted_from": {
+      "sign": "Scorpio",
+      "deg": 25.25
+    },
+    "target_date": "2026-11-25",
+    "year": {
+      "age": 41,
+      "start": "2026-11-03",
+      "end": "2027-11-03",
+      "house": 6,
+      "sign": "Aries",
+      "topics": "Health, daily work, routine, service, habits, the body's maintenance",
+      "lord_of_the_year": {
+        "planet": "Mars",
+        "natal": {
+          "sign": "Libra",
+          "deg": 3.88,
+          "house": 12,
+          "retrograde": false,
+          "dignity": "detriment"
+        }
+      },
+      "natal_planets_there": [],
+      "sun_returns_utc": "2026-11-02 18:17"
+    },
+    "month": {
+      "start": "2026-11-03",
+      "end": "2026-12-03",
+      "house": 6,
+      "sign": "Aries",
+      "lord": "Mars"
+    },
+    "months": [
+      {
+        "start": "2026-11-03",
+        "end": "2026-12-03",
+        "house": 6,
+        "sign": "Aries",
+        "lord": "Mars"
+      },
+      {
+        "start": "2026-12-03",
+        "end": "2027-01-02",
+        "house": 7,
+        "sign": "Taurus",
+        "lord": "Venus"
+      },
+      {
+        "start": "2027-01-02",
+        "end": "2027-02-02",
+        "house": 8,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      },
+      {
+        "start": "2027-02-02",
+        "end": "2027-03-04",
+        "house": 9,
+        "sign": "Cancer",
+        "lord": "Moon"
+      },
+      {
+        "start": "2027-03-04",
+        "end": "2027-04-04",
+        "house": 10,
+        "sign": "Leo",
+        "lord": "Sun"
+      },
+      {
+        "start": "2027-04-04",
+        "end": "2027-05-04",
+        "house": 11,
+        "sign": "Virgo",
+        "lord": "Mercury"
+      },
+      {
+        "start": "2027-05-04",
+        "end": "2027-06-03",
+        "house": 12,
+        "sign": "Libra",
+        "lord": "Venus"
+      },
+      {
+        "start": "2027-06-03",
+        "end": "2027-07-04",
+        "house": 1,
+        "sign": "Scorpio",
+        "lord": "Mars"
+      },
+      {
+        "start": "2027-07-04",
+        "end": "2027-08-03",
+        "house": 2,
+        "sign": "Sagittarius",
+        "lord": "Jupiter"
+      },
+      {
+        "start": "2027-08-03",
+        "end": "2027-09-03",
+        "house": 3,
+        "sign": "Capricorn",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2027-09-03",
+        "end": "2027-10-03",
+        "house": 4,
+        "sign": "Aquarius",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2027-10-03",
+        "end": "2027-11-03",
+        "house": 5,
+        "sign": "Pisces",
+        "lord": "Jupiter"
+      }
+    ],
+    "nearby_years": [
+      {
+        "age": 40,
+        "start": "2025-11-03",
+        "end": "2026-11-03",
+        "house": 5,
+        "sign": "Pisces",
+        "lord": "Jupiter"
+      },
+      {
+        "age": 41,
+        "start": "2026-11-03",
+        "end": "2027-11-03",
+        "house": 6,
+        "sign": "Aries",
+        "lord": "Mars"
+      },
+      {
+        "age": 42,
+        "start": "2027-11-03",
+        "end": "2028-11-03",
+        "house": 7,
+        "sign": "Taurus",
+        "lord": "Venus"
+      },
+      {
+        "age": 43,
+        "start": "2028-11-03",
+        "end": "2029-11-03",
+        "house": 8,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      },
+      {
+        "age": 44,
+        "start": "2029-11-03",
+        "end": "2030-11-03",
+        "house": 9,
+        "sign": "Cancer",
+        "lord": "Moon"
+      }
+    ],
+    "birth_time_margin": {
+      "minutes_earlier": null,
+      "minutes_later": 17,
+      "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+    },
+    "warnings": [],
+    "note": "The sign shows which part of life is in the foreground this year, and the condition of its lord in the birth chart how it goes. Transits to and from the lord matter more in its year. It gives a theme, not an event."
+  }
+}

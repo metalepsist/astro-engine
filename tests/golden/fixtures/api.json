@@ -10246,6 +10246,460 @@
       "detail": "Qimen Dunjia needs the time of day: pass hour (and time_known true)"
     }
   },
+  "chart_profections": {
+    "status": 200,
+    "price": "$0.02",
+    "tool": "profections",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "profections",
+      "profections": {
+        "rules": {
+          "counted_from": "ascendant",
+          "houses": "whole_sign",
+          "basis": "each year has one whole sign, whatever the degree of the starting point",
+          "house_numbers": "counted from the ascendant, which is in house 1 at age 0",
+          "year_changes": "on the birthday",
+          "months": "the year in 12 equal parts, the first in the sign of the year",
+          "rulers": "the seven traditional planets"
+        },
+        "counted_from": {
+          "sign": "Libra",
+          "deg": 13.69
+        },
+        "target_date": "2030-01-01",
+        "year": {
+          "age": 39,
+          "start": "2029-06-15",
+          "end": "2030-06-15",
+          "house": 4,
+          "sign": "Capricorn",
+          "topics": "Home, roots, family, ancestry, the inner foundation, one parent",
+          "lord_of_the_year": {
+            "planet": "Saturn",
+            "natal": {
+              "sign": "Capricorn",
+              "deg": 23.99,
+              "house": 4,
+              "retrograde": true,
+              "dignity": "domicile (rulership)"
+            }
+          },
+          "natal_planets_there": [
+            "Saturn",
+            "Uranus",
+            "Neptune"
+          ],
+          "sun_returns_utc": "2029-06-15 04:41"
+        },
+        "month": {
+          "start": "2029-12-14",
+          "end": "2030-01-13",
+          "house": 10,
+          "sign": "Cancer",
+          "lord": "Moon"
+        },
+        "months": [
+          {
+            "start": "2029-06-15",
+            "end": "2029-07-15",
+            "house": 4,
+            "sign": "Capricorn",
+            "lord": "Saturn"
+          },
+          {
+            "start": "2029-07-15",
+            "end": "2029-08-14",
+            "house": 5,
+            "sign": "Aquarius",
+            "lord": "Saturn"
+          },
+          {
+            "start": "2029-08-14",
+            "end": "2029-09-14",
+            "house": 6,
+            "sign": "Pisces",
+            "lord": "Jupiter"
+          },
+          {
+            "start": "2029-09-14",
+            "end": "2029-10-14",
+            "house": 7,
+            "sign": "Aries",
+            "lord": "Mars"
+          },
+          {
+            "start": "2029-10-14",
+            "end": "2029-11-14",
+            "house": 8,
+            "sign": "Taurus",
+            "lord": "Venus"
+          },
+          {
+            "start": "2029-11-14",
+            "end": "2029-12-14",
+            "house": 9,
+            "sign": "Gemini",
+            "lord": "Mercury"
+          },
+          {
+            "start": "2029-12-14",
+            "end": "2030-01-13",
+            "house": 10,
+            "sign": "Cancer",
+            "lord": "Moon"
+          },
+          {
+            "start": "2030-01-13",
+            "end": "2030-02-13",
+            "house": 11,
+            "sign": "Leo",
+            "lord": "Sun"
+          },
+          {
+            "start": "2030-02-13",
+            "end": "2030-03-15",
+            "house": 12,
+            "sign": "Virgo",
+            "lord": "Mercury"
+          },
+          {
+            "start": "2030-03-15",
+            "end": "2030-04-15",
+            "house": 1,
+            "sign": "Libra",
+            "lord": "Venus"
+          },
+          {
+            "start": "2030-04-15",
+            "end": "2030-05-15",
+            "house": 2,
+            "sign": "Scorpio",
+            "lord": "Mars"
+          },
+          {
+            "start": "2030-05-15",
+            "end": "2030-06-15",
+            "house": 3,
+            "sign": "Sagittarius",
+            "lord": "Jupiter"
+          }
+        ],
+        "nearby_years": [
+          {
+            "age": 38,
+            "start": "2028-06-15",
+            "end": "2029-06-15",
+            "house": 3,
+            "sign": "Sagittarius",
+            "lord": "Jupiter"
+          },
+          {
+            "age": 39,
+            "start": "2029-06-15",
+            "end": "2030-06-15",
+            "house": 4,
+            "sign": "Capricorn",
+            "lord": "Saturn"
+          },
+          {
+            "age": 40,
+            "start": "2030-06-15",
+            "end": "2031-06-15",
+            "house": 5,
+            "sign": "Aquarius",
+            "lord": "Saturn"
+          },
+          {
+            "age": 41,
+            "start": "2031-06-15",
+            "end": "2032-06-15",
+            "house": 6,
+            "sign": "Pisces",
+            "lord": "Jupiter"
+          },
+          {
+            "age": 42,
+            "start": "2032-06-15",
+            "end": "2033-06-15",
+            "house": 7,
+            "sign": "Aries",
+            "lord": "Mars"
+          }
+        ],
+        "birth_time_margin": {
+          "minutes_earlier": null,
+          "minutes_later": null,
+          "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+        },
+        "warnings": [],
+        "note": "The sign shows which part of life is in the foreground this year, and the condition of its lord in the birth chart how it goes. Transits to and from the lord matter more in its year. It gives a theme, not an event."
+      }
+    }
+  },
+  "chart_profections_unknown_time": {
+    "status": 400,
+    "price": null,
+    "tool": null,
+    "body": {
+      "detail": "The profection from the ascendant cannot be calculated without the birth time: every year is counted from the sign that point is in, and it passes through all twelve signs in a day. \"profection_from\": \"sun\" works without the time, but it is another way of counting. Pass hour and minute (and time_known true); noon is not used in its place"
+    }
+  },
+  "chart_generic_profections": {
+    "status": 200,
+    "price": "$0.02",
+    "tool": "profections",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "profections",
+      "ignored_fields": [
+        "target"
+      ],
+      "input_warning": "mode 'profections' does not read these fields, so they changed nothing: target (did you mean target_date?). Its own fields are target_date, profection_from, profection_houses",
+      "profections": {
+        "rules": {
+          "counted_from": "ascendant",
+          "houses": "whole_sign",
+          "basis": "each year has one whole sign, whatever the degree of the starting point",
+          "house_numbers": "counted from the ascendant, which is in house 1 at age 0",
+          "year_changes": "on the birthday",
+          "months": "the year in 12 equal parts, the first in the sign of the year",
+          "rulers": "the seven traditional planets"
+        },
+        "counted_from": {
+          "sign": "Libra",
+          "deg": 13.69
+        },
+        "target_date": "2026-11-25",
+        "year": {
+          "age": 36,
+          "start": "2026-06-15",
+          "end": "2027-06-15",
+          "house": 1,
+          "sign": "Libra",
+          "topics": "Self, body, identity, vitality, first impressions, how the world sees you",
+          "lord_of_the_year": {
+            "planet": "Venus",
+            "natal": {
+              "sign": "Taurus",
+              "deg": 19.1,
+              "house": 8,
+              "retrograde": false,
+              "dignity": "domicile (rulership)"
+            }
+          },
+          "natal_planets_there": [],
+          "sun_returns_utc": "2026-06-15 11:17"
+        },
+        "month": {
+          "start": "2026-11-14",
+          "end": "2026-12-14",
+          "house": 6,
+          "sign": "Pisces",
+          "lord": "Jupiter"
+        },
+        "months": [
+          {
+            "start": "2026-06-15",
+            "end": "2026-07-15",
+            "house": 1,
+            "sign": "Libra",
+            "lord": "Venus"
+          },
+          {
+            "start": "2026-07-15",
+            "end": "2026-08-14",
+            "house": 2,
+            "sign": "Scorpio",
+            "lord": "Mars"
+          },
+          {
+            "start": "2026-08-14",
+            "end": "2026-09-14",
+            "house": 3,
+            "sign": "Sagittarius",
+            "lord": "Jupiter"
+          },
+          {
+            "start": "2026-09-14",
+            "end": "2026-10-14",
+            "house": 4,
+            "sign": "Capricorn",
+            "lord": "Saturn"
+          },
+          {
+            "start": "2026-10-14",
+            "end": "2026-11-14",
+            "house": 5,
+            "sign": "Aquarius",
+            "lord": "Saturn"
+          },
+          {
+            "start": "2026-11-14",
+            "end": "2026-12-14",
+            "house": 6,
+            "sign": "Pisces",
+            "lord": "Jupiter"
+          },
+          {
+            "start": "2026-12-14",
+            "end": "2027-01-13",
+            "house": 7,
+            "sign": "Aries",
+            "lord": "Mars"
+          },
+          {
+            "start": "2027-01-13",
+            "end": "2027-02-13",
+            "house": 8,
+            "sign": "Taurus",
+            "lord": "Venus"
+          },
+          {
+            "start": "2027-02-13",
+            "end": "2027-03-15",
+            "house": 9,
+            "sign": "Gemini",
+            "lord": "Mercury"
+          },
+          {
+            "start": "2027-03-15",
+            "end": "2027-04-15",
+            "house": 10,
+            "sign": "Cancer",
+            "lord": "Moon"
+          },
+          {
+            "start": "2027-04-15",
+            "end": "2027-05-15",
+            "house": 11,
+            "sign": "Leo",
+            "lord": "Sun"
+          },
+          {
+            "start": "2027-05-15",
+            "end": "2027-06-15",
+            "house": 12,
+            "sign": "Virgo",
+            "lord": "Mercury"
+          }
+        ],
+        "nearby_years": [
+          {
+            "age": 35,
+            "start": "2025-06-15",
+            "end": "2026-06-15",
+            "house": 12,
+            "sign": "Virgo",
+            "lord": "Mercury"
+          },
+          {
+            "age": 36,
+            "start": "2026-06-15",
+            "end": "2027-06-15",
+            "house": 1,
+            "sign": "Libra",
+            "lord": "Venus"
+          },
+          {
+            "age": 37,
+            "start": "2027-06-15",
+            "end": "2028-06-15",
+            "house": 2,
+            "sign": "Scorpio",
+            "lord": "Mars"
+          },
+          {
+            "age": 38,
+            "start": "2028-06-15",
+            "end": "2029-06-15",
+            "house": 3,
+            "sign": "Sagittarius",
+            "lord": "Jupiter"
+          },
+          {
+            "age": 39,
+            "start": "2029-06-15",
+            "end": "2030-06-15",
+            "house": 4,
+            "sign": "Capricorn",
+            "lord": "Saturn"
+          }
+        ],
+        "birth_time_margin": {
+          "minutes_earlier": null,
+          "minutes_later": null,
+          "note": "the result changes if the birth was this many minutes earlier or later; null: no change within 60 minutes"
+        },
+        "warnings": [],
+        "note": "The sign shows which part of life is in the foreground this year, and the condition of its lord in the birth chart how it goes. Transits to and from the lord matter more in its year. It gives a theme, not an event."
+      }
+    }
+  },
   "astrocartography": {
     "status": 200,
     "price": "$0.03",
@@ -11451,7 +11905,7 @@
     "price": null,
     "tool": null,
     "body": {
-      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'ziwei']"
+      "detail": "System must be one of ['bazi', 'consultation', 'fengshui', 'health', 'qimen', 'specialty-systems', 'synastry-and-timing', 'tibetan', 'vedic', 'western', 'western-timing', 'ziwei']"
     }
   },
   "reference_vedic": {
@@ -11497,6 +11951,7 @@
         "flying_stars": "$0.02",
         "purple_white": "$0.02",
         "qimen": "$0.02",
+        "profections": "$0.02",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",
@@ -12308,6 +12763,7 @@
         "instruction": "Interpret the structured chart data above. Do NOT invent positions, aspects, or houses. Use the references at /reference/{system} to ground your language. If a mode returned no usable data, say so honestly.",
         "available_references": [
           "western",
+          "western-timing",
           "vedic",
           "bazi",
           "tibetan",

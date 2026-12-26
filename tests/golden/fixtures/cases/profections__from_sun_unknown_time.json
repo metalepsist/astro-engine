@@ -1,0 +1,211 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-01-01 03:00",
+    "julian_day": 2451544.625,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 1,
+    "day": 1,
+    "hour": null,
+    "minute": null,
+    "lat": 37.5665,
+    "lng": 126.978,
+    "tz": "Asia/Seoul",
+    "gender": null
+  },
+  "time_info": {
+    "time_known": false,
+    "note": "birth time unknown: what depends on it is left out or refused",
+    "tz_used": "Asia/Seoul",
+    "utc_offset_applied": 9.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Capricorn",
+      "moon": "Scorpio",
+      "ascendant": null
+    }
+  },
+  "mode": "profections",
+  "profections": {
+    "rules": {
+      "counted_from": "sun",
+      "houses": "whole_sign",
+      "basis": "each year has one whole sign, whatever the degree of the starting point",
+      "house_numbers": "counted from the sun, which is in house 1 at age 0",
+      "year_changes": "on the birthday",
+      "months": "the year in 12 equal parts, the first in the sign of the year",
+      "rulers": "the seven traditional planets"
+    },
+    "counted_from": {
+      "sign": "Capricorn",
+      "deg": 9.99
+    },
+    "target_date": "2030-06-01",
+    "year": {
+      "age": 30,
+      "start": "2030-01-01",
+      "end": "2031-01-01",
+      "house": 7,
+      "sign": "Cancer",
+      "topics": "Partnership, marriage, open enemies, contracts, the significant other",
+      "lord_of_the_year": {
+        "planet": "Moon",
+        "natal": {
+          "sign": "Scorpio",
+          "deg": 8.83,
+          "retrograde": false,
+          "dignity": "fall"
+        }
+      },
+      "natal_planets_there": [],
+      "sun_returns_utc": "2029-12-31 09:47"
+    },
+    "month": {
+      "start": "2030-05-02",
+      "end": "2030-06-02",
+      "house": 11,
+      "sign": "Scorpio",
+      "lord": "Mars"
+    },
+    "months": [
+      {
+        "start": "2030-01-01",
+        "end": "2030-01-31",
+        "house": 7,
+        "sign": "Cancer",
+        "lord": "Moon"
+      },
+      {
+        "start": "2030-01-31",
+        "end": "2030-03-02",
+        "house": 8,
+        "sign": "Leo",
+        "lord": "Sun"
+      },
+      {
+        "start": "2030-03-02",
+        "end": "2030-04-02",
+        "house": 9,
+        "sign": "Virgo",
+        "lord": "Mercury"
+      },
+      {
+        "start": "2030-04-02",
+        "end": "2030-05-02",
+        "house": 10,
+        "sign": "Libra",
+        "lord": "Venus"
+      },
+      {
+        "start": "2030-05-02",
+        "end": "2030-06-02",
+        "house": 11,
+        "sign": "Scorpio",
+        "lord": "Mars"
+      },
+      {
+        "start": "2030-06-02",
+        "end": "2030-07-02",
+        "house": 12,
+        "sign": "Sagittarius",
+        "lord": "Jupiter"
+      },
+      {
+        "start": "2030-07-02",
+        "end": "2030-08-01",
+        "house": 1,
+        "sign": "Capricorn",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2030-08-01",
+        "end": "2030-09-01",
+        "house": 2,
+        "sign": "Aquarius",
+        "lord": "Saturn"
+      },
+      {
+        "start": "2030-09-01",
+        "end": "2030-10-01",
+        "house": 3,
+        "sign": "Pisces",
+        "lord": "Jupiter"
+      },
+      {
+        "start": "2030-10-01",
+        "end": "2030-11-01",
+        "house": 4,
+        "sign": "Aries",
+        "lord": "Mars"
+      },
+      {
+        "start": "2030-11-01",
+        "end": "2030-12-01",
+        "house": 5,
+        "sign": "Taurus",
+        "lord": "Venus"
+      },
+      {
+        "start": "2030-12-01",
+        "end": "2031-01-01",
+        "house": 6,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      }
+    ],
+    "nearby_years": [
+      {
+        "age": 29,
+        "start": "2029-01-01",
+        "end": "2030-01-01",
+        "house": 6,
+        "sign": "Gemini",
+        "lord": "Mercury"
+      },
+      {
+        "age": 30,
+        "start": "2030-01-01",
+        "end": "2031-01-01",
+        "house": 7,
+        "sign": "Cancer",
+        "lord": "Moon"
+      },
+      {
+        "age": 31,
+        "start": "2031-01-01",
+        "end": "2032-01-01",
+        "house": 8,
+        "sign": "Leo",
+        "lord": "Sun"
+      },
+      {
+        "age": 32,
+        "start": "2032-01-01",
+        "end": "2033-01-01",
+        "house": 9,
+        "sign": "Virgo",
+        "lord": "Mercury"
+      },
+      {
+        "age": 33,
+        "start": "2033-01-01",
+        "end": "2034-01-01",
+        "house": 10,
+        "sign": "Libra",
+        "lord": "Venus"
+      }
+    ],
+    "warnings": [
+      "without a birth time the count starts from the sun, not from the ascendant as usual: house 1 is the sign of the sun, and the result differs from the usual one"
+    ],
+    "note": "The sign shows which part of life is in the foreground this year, and the condition of its lord in the birth chart how it goes. Transits to and from the lord matter more in its year. It gives a theme, not an event."
+  }
+}

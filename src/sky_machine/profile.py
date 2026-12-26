@@ -26,6 +26,7 @@ from .vedic.panchang import panchang_elements
 from .vedic.specialty import kaalsarpa_dosha, mangal_dosha
 from .vedic.vargas import navamsa_chart, varga_chart
 from .western.chart import equal_houses, western_chart
+from .western.native import Native
 from .western.patterns import detect_aspect_patterns
 from .western.points import (
     black_moon_lilith,
@@ -36,6 +37,8 @@ from .western.points import (
     upcoming_moon_phases,
     vertex,
 )
+from .western.profections import FIELDS as PROFECTION_FIELDS
+from .western.profections import profections
 from .western.relationships import compatibility_score, composite_chart, synastry
 from .western.specialty import astrocartography, horary, planetary_hours
 from .western.timing import (
@@ -385,6 +388,20 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
             result.setdefault("extras_errors", {})["vedic"] = repr(e)
 
 
+#: Modes that read the birth themselves: they refuse what cannot be calculated without a birth time or
+#: place, never fill in noon, and name the fields they do not read.
+NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
+    "profections": profections,
+}
+
+
+def _native_mode(mode: str) -> Callable[[_Birth, dict[str, Any]], None]:
+    def handler(b: _Birth, result: dict[str, Any]) -> None:
+        result[mode] = NATIVE_MODES[mode](b.data)
+
+    return handler
+
+
 _BIRTH_MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "natal": _mode_natal,
     "transit": _mode_transit,
@@ -414,6 +431,7 @@ _BIRTH_MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "flying_stars": _mode_flying_stars,
     "purple_white": _mode_purple_white,
     "qimen": _mode_qimen,
+    **{mode: _native_mode(mode) for mode in NATIVE_MODES},
 }
 
 #: Modes about the sky alone. They read their own fields and need no birth data.
@@ -429,7 +447,14 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "date_search": ("start_date", "end_date", "conditions"),
     "eclipses": ("start_date", "end_date", "kind"),
     "retrogrades": ("start_date", "end_date", "planet"),
+    "profections": PROFECTION_FIELDS,
 }
+_ANY_MODE_FIELDS = ("mode", "systems", "name")
+#: The birth itself, with the aliases that ``normalize_birth`` reads.
+_BIRTH_FIELDS = (
+    *("year", "month", "day", "date", "hour", "minute", "time", "time_known"),
+    *("lat", "latitude", "lng", "lon", "long", "longitude", "tz", "utc_offset", "gender"),
+)
 
 
 def _unread_fields(mode: str, data: BirthData) -> dict[str, Any]:
@@ -437,7 +462,11 @@ def _unread_fields(mode: str, data: BirthData) -> dict[str, Any]:
     fields = MODE_FIELDS.get(mode)
     if fields is None:
         return {}
-    ignored = sorted(str(k) for k in data if k not in (*fields, "mode", "systems", "name"))
+    known = (*fields, *_ANY_MODE_FIELDS, *(() if mode in SKY_MODES else _BIRTH_FIELDS))
+    ignored = sorted(str(k) for k in data if k not in known)
+    if "partner" in fields and isinstance(data.get("partner"), dict):
+        own = (*_ANY_MODE_FIELDS, *_BIRTH_FIELDS)
+        ignored += sorted(f"partner.{k}" for k in data["partner"] if k not in own)
     if not ignored:
         return {}
     meant = {k: next((f for f in fields if f.startswith(f"{k}_")), None) for k in ignored}
@@ -447,6 +476,17 @@ def _unread_fields(mode: str, data: BirthData) -> dict[str, Any]:
         "input_warning": f"mode {mode!r} does not read these fields, so they changed nothing: {named}. "
         f"Its own fields are {', '.join(fields)}",
     }
+
+
+def _without_guesses(
+    native: Native, time_info: dict[str, Any], ascendant: str | None, moon: str | None
+) -> tuple[dict[str, Any], str | None, str | None]:
+    """Leave out of the common part of the result what the birth data do not settle."""
+    if not native.time_known:
+        time_info = {**time_info, "note": "birth time unknown: what depends on it is left out or refused"}
+        if len({sign_of(body_longitudes(jd)[0]["Moon"])[0] for jd in native.span}) > 1:
+            moon = None
+    return time_info, ascendant if native.has_place else None, moon
 
 
 #: Every mode, by name.
@@ -477,6 +517,8 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
                 mode: SKY_MODES[mode](data),
             }
         data = normalize_birth(data)
+        if mode in NATIVE_MODES and data.get("hour") is None:
+            data["time_known"] = False
         birth_utc, tinfo = to_utc(data)
         jd = julian_day(birth_utc)
         lat = data.get("lat", 0.0)
@@ -485,6 +527,9 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
         lons, _, backend = body_longitudes(jd)
         # without a birth time the ascendant could be any sign
         ascendant = sign_of(ascendant_mc(jd, lat, lng)[0])[0] if b.time_known else None
+        moon: str | None = sign_of(lons["Moon"])[0]
+        if mode in NATIVE_MODES:
+            tinfo, ascendant, moon = _without_guesses(Native.from_data(data), tinfo, ascendant, moon)
         result: dict[str, Any] = {
             "_meta": {
                 "engine_backend": backend,
@@ -500,7 +545,7 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
             "summary": {
                 "big_three": {
                     "sun": sign_of(lons["Sun"])[0],
-                    "moon": sign_of(lons["Moon"])[0],
+                    "moon": moon,
                     "ascendant": ascendant,
                 }
             },
@@ -509,5 +554,6 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
         if mode not in MODES:
             result["mode_error"] = f"unsupported mode: {mode!r}; this is a natal chart"
             result["supported_modes"] = list(MODES)
+        result.update(_unread_fields(mode, data))
         _BIRTH_MODES.get(mode, _mode_natal)(b, result)
         return result

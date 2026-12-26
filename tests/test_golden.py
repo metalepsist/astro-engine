@@ -86,5 +86,6 @@ def test_every_mode_is_covered() -> None:
         "date_search",
         "eclipses",
         "retrogrades",
-    }  # the 31 modes of SKILL.md
+        "profections",
+    }  # the 32 modes of SKILL.md
     assert documented <= modes

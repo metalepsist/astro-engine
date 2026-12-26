@@ -40,6 +40,7 @@ mcp = FastMCP("Sky Machine", host=HOST, port=PORT)
 
 _REFERENCE_FILES = {
     "western": "western",
+    "western-timing": "western-timing",
     "vedic": "vedic",
     "bazi": "bazi",
     "tibetan": "tibetan",
@@ -147,8 +148,8 @@ def get_astrology_reference(system: str) -> str:
     """
     Retrieve authentic interpretation guidelines for a specific astrological system.
     Use this to ground your readings instead of hallucinating meanings.
-    Valid systems: 'western', 'vedic', 'bazi', 'tibetan', 'ziwei', 'fengshui', 'qimen', 'health', 'synastry',
-    'consultation'.
+    Valid systems: 'western', 'western-timing', 'vedic', 'bazi', 'tibetan', 'ziwei', 'fengshui', 'qimen',
+    'health', 'synastry', 'consultation'.
     """
     name = _REFERENCE_FILES.get(system.lower())
     if not name:
@@ -845,6 +846,26 @@ def get_ziwei_compatibility(
     return _ziwei("ziwei_compatibility", person, leap_month, late_zi, geng, ren, partner=partner)
 
 
+def _native(
+    mode: str,
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None,
+    minute: int,
+    lat: float | None,
+    lng: float | None,
+    tz: str | None,
+    **extra: Any,
+) -> str:
+    """Run a mode that must know what was left out: no default hour, place or time zone."""
+    params = {"hour": hour, "lat": lat, "lng": lng, "tz": tz, **extra}
+    if hour is not None:
+        params["minute"] = minute
+    given = {k: v for k, v in params.items() if v is not None}
+    return _chart({"mode": mode, "year": year, "month": month, "day": day, **given})
+
+
 def _facing(facing: str | None, magnetic_declination: float | None) -> dict[str, Any]:
     return {"facing": facing, "magnetic_declination": magnetic_declination}
 
@@ -975,9 +996,44 @@ def get_retrogrades(
     return _chart({"mode": "retrogrades", "planet": planet, "start_date": start_date, "end_date": end_date})
 
 
+@mcp.tool()
+def get_profections(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    target_date: str | None = None,
+    profection_from: str = "ascendant",
+    profection_houses: str = "whole_sign",
+) -> str:
+    """
+    Annual profections: the part of life in the foreground in one year of life (birthday to birthday), the
+    planet that is lord of that year, and the twelve months. For "what is this year about?".
+    target_date is YYYY-MM-DD (default: today). Needs the birth time and place; leave an unknown hour out, and
+    the refusal says why. profection_from: ascendant, sun, moon, fortune or midheaven ("sun" works without a
+    birth time). profection_houses: whole_sign or equal. Relay the warnings.
+    """
+    return _native(
+        "profections",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        target_date=target_date,
+        profection_from=profection_from,
+        profection_houses=profection_houses,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
-_STRICT_TOOLS = ("search_dates", "get_eclipses", "get_retrogrades")
+_STRICT_TOOLS = (
+    "search_dates",
+    "get_eclipses",
+    "get_retrogrades",
+    "get_profections",
+)
 
 
 def _refuse_unknown_arguments() -> None:

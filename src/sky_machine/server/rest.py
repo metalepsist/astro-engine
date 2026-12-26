@@ -34,7 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .. import __version__
 from ..inputs import InputError
-from ..profile import MODES, SKY_MODES, calculate_full_profile
+from ..profile import MODES, NATIVE_MODES, SKY_MODES, calculate_full_profile
 from . import mcp_server as _mcp_mod
 from .common import geocode as _geocode
 from .common import load_profiles, read_reference, save_profiles
@@ -53,11 +53,12 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "31 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "32 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
-        "bazhai, flying_stars, purple_white, qimen, date_search, eclipses, retrogrades. "
+        "bazhai, flying_stars, purple_white, qimen, profections, "
+        "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
         "Free by default. Set ASTRO_API_KEY to monetize."
@@ -270,6 +271,27 @@ class PartnerRequest(BirthData):
     partner: Optional[PartnerData] = None
 
 
+class OpenPartner(PartnerData):
+    model_config = ConfigDict(extra="allow")
+
+
+class NativeRequest(BirthData):
+    """For the modes that refuse to guess. Leave out what is unknown: no default hour, place or zone is
+    used. Fields that do not exist come back in `ignored_fields`."""
+
+    model_config = ConfigDict(extra="allow")
+
+    target_date: Optional[str] = Field(None, description="YYYY-MM-DD. Default: today")
+    profection_from: Optional[str] = Field(
+        None, description="ascendant (default), sun, moon, fortune or midheaven"
+    )
+    profection_houses: Optional[str] = Field(None, description="whole_sign (default) or equal")
+
+
+class ChartRequest(NativeRequest):
+    partner: Optional[OpenPartner] = None
+
+
 class EclipsesRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -368,6 +390,7 @@ TOOL_PRICING = {
     "flying_stars": "$0.02",
     "purple_white": "$0.02",
     "qimen": "$0.02",
+    "profections": "$0.02",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -394,12 +417,17 @@ def _drop_default_hour(request: BirthData, params: dict) -> dict:
     """For Zi Wei Dou Shu and Qimen Dunjia, leave out an hour the client did not send.
 
     The models default it to 12, and those charts must refuse an unknown time instead of using noon.
+    The modes that read the birth themselves get none of the defaults.
     """
     mode = params.get("mode", "")
+    partner = getattr(request, "partner", None)
+    if mode in NATIVE_MODES:
+        if partner is not None:
+            params["partner"] = partner.model_dump(exclude_unset=True, exclude_none=True)
+        return {k: v for k, v in params.items() if k in request.model_fields_set or k in ("mode", "systems")}
     if "ziwei" in mode or mode == "qimen" or "ziwei" in params.get("systems", []):
         if "hour" not in request.model_fields_set:
             params.pop("hour", None)
-        partner = getattr(request, "partner", None)
         if partner is not None and "hour" not in partner.model_fields_set:
             params["partner"].pop("hour", None)
     return params
@@ -422,8 +450,13 @@ def _run(data: dict):
 def _params(request: BirthData) -> dict:
     """The fields the client sent, ready for the engine."""
     params = request.model_dump(exclude_none=True)
+    if isinstance(request, ChartRequest) and request.mode not in NATIVE_MODES:
+        for name in request.model_extra or {}:  # the other modes never saw unknown fields
+            params.pop(name, None)
+        for name in (request.partner.model_extra or {}) if request.partner else {}:
+            params["partner"].pop(name, None)
     sent: list[tuple[BaseModel, dict]] = [(request, params)]
-    if isinstance(request, PartnerRequest) and request.partner:
+    if isinstance(request, (PartnerRequest, ChartRequest)) and request.partner:
         sent.append((request.partner, params["partner"]))
     for model, values in sent:  # the default tz must not override an offset
         if "utc_offset" in values and "tz" not in model.model_fields_set:
@@ -470,8 +503,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 30,
-        "endpoints": 39,
+        "tools": 31,
+        "endpoints": 40,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -533,9 +566,9 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (38) ───────────────────────────────────────────────────
+# ── Chart endpoints (39) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
-async def generic_chart(request: PartnerRequest, response: Response):
+async def generic_chart(request: ChartRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
     params = _params(request)
     mode = params.get("mode", "natal")
@@ -699,6 +732,12 @@ async def qimen(request: BirthData, response: Response):
     return _chart("qimen", request, response)
 
 
+@app.post("/chart/profections", dependencies=[Depends(get_api_key)])
+async def profections_chart(request: NativeRequest, response: Response):
+    """Annual profections: the sign, house and lord of a year of life. Needs the birth time and place."""
+    return _chart("profections", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -826,6 +865,7 @@ async def get_reference(system: str, response: Response):
         "tibetan",
         "vedic",
         "western",
+        "western-timing",
         "ziwei",
     ]
     if system not in allowed:
@@ -840,6 +880,7 @@ async def get_reference(system: str, response: Response):
 
 # ── /interact — chat-style poke endpoint ───────────────────────────────────
 INTENT_KEYWORDS = {
+    "profections": ["profection", "lord of the year", "프로펙션"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],
@@ -1025,6 +1066,7 @@ async def interact(request: InteractRequest, response: Response):
             ),
             "available_references": [
                 "western",
+                "western-timing",
                 "vedic",
                 "bazi",
                 "tibetan",

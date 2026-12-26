@@ -568,6 +568,13 @@ def _build_cases() -> dict[str, dict[str, Any]]:
     # The sky alone, without birth data
     cases.update(SKY_CASES)
 
+    # Western techniques that refuse to guess
+    for pid in ["nyc_1990_male", "sydney_1985_female", "delhi_2000_leap_day"]:
+        cases[f"profections__{pid}"] = _with(pid, mode="profections")
+    cases["profections__from_sun_unknown_time"] = _with(
+        "seoul_2000_unknown", mode="profections", profection_from="sun", target_date="2030-06-01"
+    )
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -584,6 +591,7 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
     "ziwei_outside_calendar": _with("london_1901_old", mode="ziwei"),
     "flying_stars_without_facing": {"year": 2010, "month": 5, "day": 1, "mode": "flying_stars"},
     "qimen_unknown_time": _with("seoul_2000_unknown", mode="qimen"),
+    "profections_unknown_time": _with("seoul_2000_unknown", mode="profections"),
     "invalid_date": {"year": 2023, "month": 2, "day": 29},
     "date_search_without_conditions": {
         "mode": "date_search",
@@ -715,6 +723,11 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
     ),
     "eclipses": ("get_eclipses", {"start_date": "2026-01-01", "end_date": "2026-12-31"}),
     "retrogrades_now": ("get_retrogrades", {"planet": "Mercury"}),
+    "profections": (
+        "get_profections",
+        dict(_NYC, target_date="2026-07-01", profection_houses="equal"),
+    ),
+    "profections_unknown_time": ("get_profections", {"year": 2000, "month": 1, "day": 1}),
     "tibetan_error": ("get_tibetan_year", {"year": 1990, "month": 8, "day": 2, "target_year": 1980}),
 }
 
@@ -784,6 +797,9 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
     "chart_purple_white": ("POST", "/chart/purple-white", {"year": 2026, "month": 3, "day": 10}),
     "chart_qimen": ("POST", "/chart/qimen", dict(_REST_BODY)),
     "chart_qimen_unknown_time": ("POST", "/chart/qimen", dict(_SEOUL)),
+    "chart_profections": ("POST", "/chart/profections", dict(_REST_BODY, target_date="2030-01-01")),
+    "chart_profections_unknown_time": ("POST", "/chart/profections", dict(_SEOUL)),
+    "chart_generic_profections": ("POST", "/chart", dict(_REST_BODY, mode="profections", target="2030")),
     "astrocartography": ("POST", "/astrocartography", dict(_REST_BODY)),
     "panchang": ("POST", "/panchang", dict(_SEOUL)),
     "moon_phase": ("POST", "/moon-phase", dict(_SEOUL)),
