@@ -40,6 +40,8 @@ from .western.points import (
 from .western.profections import FIELDS as PROFECTION_FIELDS
 from .western.profections import profections
 from .western.relationships import compatibility_score, composite_chart, synastry
+from .western.solar_arc import FIELDS as SOLAR_ARC_FIELDS
+from .western.solar_arc import solar_arc
 from .western.specialty import astrocartography, horary, planetary_hours
 from .western.timing import (
     life_phase,
@@ -392,6 +394,7 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
 #: place, never fill in noon, and name the fields they do not read.
 NATIVE_MODES: dict[str, Callable[[BirthData], dict[str, Any]]] = {
     "profections": profections,
+    "solar_arc": solar_arc,
 }
 
 
@@ -448,6 +451,7 @@ MODE_FIELDS: dict[str, tuple[str, ...]] = {
     "eclipses": ("start_date", "end_date", "kind"),
     "retrogrades": ("start_date", "end_date", "planet"),
     "profections": PROFECTION_FIELDS,
+    "solar_arc": SOLAR_ARC_FIELDS,
 }
 _ANY_MODE_FIELDS = ("mode", "systems", "name")
 #: The birth itself, with the aliases that ``normalize_birth`` reads.

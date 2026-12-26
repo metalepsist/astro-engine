@@ -1026,6 +1026,38 @@ def get_profections(
     )
 
 
+@mcp.tool()
+def get_solar_arc(
+    year: int,
+    month: int,
+    day: int,
+    hour: int | None = None,
+    minute: int = 0,
+    lat: float | None = None,
+    lng: float | None = None,
+    tz: str | None = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
+    solar_arc_rate: str = "true",
+    solar_arc_aspects: str = "hard",
+) -> str:
+    """
+    Solar arc directions: the dates on which points of the birth chart, all moved forward by about 1 degree a
+    year, come into exact aspect with the birth chart. For "around when could something big happen?".
+    Dates are YYYY-MM-DD (default: three years from today). Works without a birth time, but then without the
+    Ascendant, Midheaven and Moon: leave an unknown hour out. solar_arc_rate: true, naibod or degree.
+    solar_arc_aspects: hard or major. Present the dates as the middle of a period, never as certain.
+    """
+    return _native(
+        "solar_arc",
+        *(year, month, day, hour, minute, lat, lng, tz),
+        start_date=start_date,
+        end_date=end_date,
+        solar_arc_rate=solar_arc_rate,
+        solar_arc_aspects=solar_arc_aspects,
+    )
+
+
 #: Tools that refuse an argument they do not have. FastMCP drops such arguments without a word, and a
 #: misspelt date would then give the default period. The other tools keep that behaviour.
 _STRICT_TOOLS = (
@@ -1033,6 +1065,7 @@ _STRICT_TOOLS = (
     "get_eclipses",
     "get_retrogrades",
     "get_profections",
+    "get_solar_arc",
 )
 
 

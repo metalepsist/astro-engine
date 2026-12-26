@@ -197,3 +197,134 @@ def test_profection_houses_differ_only_in_the_planets_switched_on() -> None:
 def test_profection_errors(fields: dict[str, Any], message: str) -> None:
     with pytest.raises(InputError, match=message):
         _run("profections", NYC, **fields)
+
+
+# ── Solar arc ───────────────────────────────────────────────────────────────
+#: JPL Horizons (DE441), geocentric apparent ecliptic longitude of date (quantity 31), retrieved 2026-12-26,
+#: for the made-up birth SYDNEY, 1985-11-02 19:45 UT, and the Sun 0, 20, 40, 60 and 80 days later.
+HORIZONS_SUN = (220.3322417, 240.4589923, 260.7382328, 281.1047484, 301.4829732)
+HORIZONS = {
+    "Sun": 220.3322417,
+    "Moon": 95.6557294,
+    "Mercury": 242.6518710,
+    "Venus": 201.4903931,
+    "Mars": 183.8775020,
+    "Jupiter": 308.6166990,
+    "Saturn": 238.3265464,
+    "Uranus": 256.0175331,
+    "Neptune": 271.5532229,
+    "Pluto": 214.9095882,
+}
+
+
+def _horizons_arc(days: float) -> float:
+    """The Sun's motion after ``days``, from a polynomial through the five values."""
+    x = [0, 20, 40, 60, 80]
+    total = 0.0
+    for i, value in enumerate(HORIZONS_SUN):
+        term = value
+        for j in range(5):
+            if j != i:
+                term *= (days - x[j]) / (x[i] - x[j])
+        total += term
+    return total - HORIZONS_SUN[0]
+
+
+def _expected_dates() -> dict[tuple[str, str, int], datetime]:
+    out = {}
+    for a, lon_a in HORIZONS.items():
+        for b, lon_b in HORIZONS.items():
+            for angle in range(0, 360, 45):
+                arc = (lon_b + angle - lon_a) % 360
+                if a == b or not _horizons_arc(1) < arc < _horizons_arc(79):
+                    continue
+                low, high = 0.0, 80.0
+                while high - low > 1e-6:
+                    middle = (low + high) / 2
+                    low, high = (middle, high) if _horizons_arc(middle) < arc else (low, middle)
+                out[a, b, min(angle, 360 - angle)] = datetime(1985, 11, 2, 19, 45) + timedelta(low * 365.2422)
+    return out
+
+
+def test_solar_arc_dates_from_horizons_positions() -> None:
+    angles = {"conjunction": 0, "semisquare": 45, "square": 90, "sesquiquadrate": 135, "opposition": 180}
+    rows: list[dict[str, Any]] = []
+    for start in range(1986, 2064, 20):
+        fields = {"start_date": f"{start}-01-01", "end_date": f"{start + 19}-12-31"}
+        rows += _run("solar_arc", SYDNEY, **fields)["exact_in_range"]
+    found = {(r["directed"], r["natal"], angles[r["aspect"]]): r for r in rows}
+    expected = _expected_dates()
+    assert len(expected) > 100
+    for key, moment in expected.items():
+        assert abs(datetime.fromisoformat(found[key]["exact"]) - moment) <= timedelta(days=3), key
+
+
+def test_solar_arc_rates() -> None:
+    """0°59'08" and 1° a year; the true arc is slowest for births before July, when the Sun is slowest."""
+    at_40 = {
+        rate: _run("solar_arc", NYC, start_date="2030-06-15", end_date="2030-06-16", solar_arc_rate=rate)[
+            "arc_at_start"
+        ]
+        for rate in ("true", "naibod", "degree")
+    }
+    assert at_40["naibod"] == pytest.approx(40 * (59 / 60 + 8.33 / 3600), abs=0.02)
+    assert at_40["degree"] == pytest.approx(40, abs=0.02)
+    assert 38.0 < at_40["true"] < 38.5  # 40 days at 0°57' to 0°57'30"
+
+
+def test_solar_arc_moves_with_the_birth_time_as_stated() -> None:
+    def dates(minute: int) -> dict[tuple[str, ...], str]:
+        rows = _run("solar_arc", {**NYC, "minute": minute}, start_date="2010-01-01", end_date="2035-12-31")
+        return {(r["directed"], r["aspect"], r["natal"]): r for r in rows["exact_in_range"]}
+
+    now, later = dates(30), dates(34)
+    angles = [k for k in now if k in later and {"Ascendant", "Midheaven"} & set(k)]
+    assert len(angles) > 20
+    for key in angles:
+        moved = datetime.fromisoformat(later[key]["exact"]) - datetime.fromisoformat(now[key]["exact"])
+        assert abs(moved.days) == pytest.approx(4 * now[key]["days_per_minute_of_birth_time"], abs=12)
+    planets = [k for k in now if k in later and not {"Ascendant", "Midheaven", "Moon"} & set(k)]
+    assert all(now[k]["days_per_minute_of_birth_time"] <= 0.5 for k in planets)
+
+
+def test_solar_arc_without_a_birth_time() -> None:
+    fields = {"start_date": "2010-01-01", "end_date": "2029-12-31"}
+    result = _run("solar_arc", _without_time(NYC), **fields)
+    assert [x["point"] for x in result["left_out"]] == ["Ascendant and Midheaven", "Moon"]
+    rows = result["exact_in_range"]
+    assert not {"Ascendant", "Midheaven", "Moon"} & {r[k] for r in rows for k in ("directed", "natal")}
+    for hour in (0, 23):  # the real date lies within the stated uncertainty, whatever the hour
+        timed = {
+            (r["directed"], r["aspect"], r["natal"]): r["exact"]
+            for r in _run("solar_arc", {**NYC, "hour": hour}, **fields)["exact_in_range"]
+        }
+        for r in rows:
+            exact = timed.get((r["directed"], r["aspect"], r["natal"]))
+            if exact:
+                off = abs((datetime.fromisoformat(exact) - datetime.fromisoformat(r["exact"])).days)
+                assert off <= r["uncertain_by_days"] + 3, r
+
+
+def test_solar_arc_across_0_aries_and_on_a_leap_day() -> None:
+    result = _run("solar_arc", LEAP, start_date="2000-02-29", end_date="2030-02-28")
+    assert result["arc_at_start"] == 0 and 29 < result["arc_at_end"] < 31
+    exact = [r["exact"] for r in result["exact_in_range"]]
+    assert exact == sorted(exact)
+    # the natal Sun is at 9° Pisces: the directed Sun passes 0° Aries after 20 or 21 years
+    later = _run("solar_arc", LEAP, start_date="2022-01-01")
+    assert later["directed_positions_at_start"]["Sun"]["sign"] == "Aries"
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ({"start_date": "2030-01-01", "end_date": "2029-01-01"}, "is before start_date"),
+        ({"start_date": "1980-01-01"}, "before the birth"),
+        ({"end_date": "2150-01-01"}, "up to the age of 120"),
+        ({"start_date": "1990-06-15", "end_date": "2100-01-01"}, "more than 200 dates"),
+        ({"solar_arc_rate": "mean"}, "must be one of true, naibod, degree"),
+    ],
+)
+def test_solar_arc_errors(fields: dict[str, Any], message: str) -> None:
+    with pytest.raises(InputError, match=message):
+        _run("solar_arc", NYC, **fields)

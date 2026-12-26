@@ -10469,6 +10469,236 @@
       }
     }
   },
+  "chart_solar_arc": {
+    "status": 200,
+    "price": "$0.03",
+    "tool": "solar_arc",
+    "body": {
+      "_meta": {
+        "engine_backend": "builtin",
+        "birth_utc": "1990-06-15 18:30",
+        "julian_day": 2448058.27083,
+        "computed_on": "2026-11-25",
+        "house_system": "whole-sign",
+        "node_type": "mean",
+        "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+      },
+      "input": {
+        "name": null,
+        "year": 1990,
+        "month": 6,
+        "day": 15,
+        "hour": 14,
+        "minute": 30,
+        "lat": 40.7128,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "gender": "male"
+      },
+      "time_info": {
+        "time_known": true,
+        "tz_used": "America/New_York",
+        "utc_offset_applied": -4.0
+      },
+      "summary": {
+        "big_three": {
+          "sun": "Gemini",
+          "moon": "Pisces",
+          "ascendant": "Libra"
+        }
+      },
+      "mode": "solar_arc",
+      "solar_arc": {
+        "rules": {
+          "arc": "true",
+          "arc_is": "the distance the Sun moved in as many days after birth as years have passed",
+          "aspects": [
+            "conjunction",
+            "semisquare",
+            "square",
+            "sesquiquadrate",
+            "opposition"
+          ],
+          "orb": "1\u00b0 before and after, about a year each way",
+          "direction": "forward only"
+        },
+        "range": {
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31"
+        },
+        "arc_at_start": 34.87,
+        "arc_at_end": 35.82,
+        "exact_in_range": [
+          {
+            "directed": "Moon",
+            "aspect": "square",
+            "natal": "Saturn",
+            "exact": "2027-03-03",
+            "arc": 35.03,
+            "within_1_degree": {
+              "from": "2026-02-14",
+              "to": "2028-03-19"
+            },
+            "days_per_minute_of_birth_time": 3.6
+          },
+          {
+            "directed": "Mercury",
+            "aspect": "square",
+            "natal": "Mars",
+            "exact": "2027-03-23",
+            "arc": 35.08,
+            "within_1_degree": {
+              "from": "2026-03-06",
+              "to": "2028-04-08"
+            },
+            "days_per_minute_of_birth_time": 0.3
+          },
+          {
+            "directed": "Venus",
+            "aspect": "conjunction",
+            "natal": "Sun",
+            "exact": "2027-06-13",
+            "arc": 35.29,
+            "within_1_degree": {
+              "from": "2026-05-26",
+              "to": "2028-06-29"
+            },
+            "days_per_minute_of_birth_time": 0.1
+          },
+          {
+            "directed": "Neptune",
+            "aspect": "square",
+            "natal": "Venus",
+            "exact": "2027-07-18",
+            "arc": 35.39,
+            "within_1_degree": {
+              "from": "2026-07-01",
+              "to": "2028-08-04"
+            },
+            "days_per_minute_of_birth_time": 0.3
+          },
+          {
+            "directed": "Ascendant",
+            "aspect": "opposition",
+            "natal": "Venus",
+            "exact": "2027-07-25",
+            "arc": 35.4,
+            "within_1_degree": {
+              "from": "2026-07-08",
+              "to": "2028-08-10"
+            },
+            "days_per_minute_of_birth_time": 75.5
+          },
+          {
+            "directed": "Venus",
+            "aspect": "sesquiquadrate",
+            "natal": "North Node",
+            "exact": "2027-10-02",
+            "arc": 35.58,
+            "within_1_degree": {
+              "from": "2026-09-14",
+              "to": "2028-10-18"
+            },
+            "days_per_minute_of_birth_time": 0.3
+          }
+        ],
+        "within_1_degree_but_exact_outside_range": [
+          {
+            "directed": "Mars",
+            "aspect": "opposition",
+            "natal": "Pluto",
+            "exact": "2026-04-06",
+            "arc": 34.16,
+            "within_1_degree": {
+              "from": "2025-03-19",
+              "to": "2027-04-23"
+            },
+            "days_per_minute_of_birth_time": 0.2
+          },
+          {
+            "directed": "Saturn",
+            "aspect": "sesquiquadrate",
+            "natal": "Ascendant",
+            "exact": "2026-10-20",
+            "arc": 34.68,
+            "within_1_degree": {
+              "from": "2025-10-03",
+              "to": "2027-11-07"
+            },
+            "days_per_minute_of_birth_time": 75.9
+          },
+          {
+            "directed": "Saturn",
+            "aspect": "semisquare",
+            "natal": "Neptune",
+            "exact": "2026-10-27",
+            "arc": 34.69,
+            "within_1_degree": {
+              "from": "2025-10-10",
+              "to": "2027-11-13"
+            },
+            "days_per_minute_of_birth_time": 0.0
+          }
+        ],
+        "directed_positions_at_start": {
+          "Sun": {
+            "sign": "Cancer",
+            "deg": 29.25
+          },
+          "Moon": {
+            "sign": "Aries",
+            "deg": 23.85
+          },
+          "Mercury": {
+            "sign": "Cancer",
+            "deg": 11.02
+          },
+          "Venus": {
+            "sign": "Gemini",
+            "deg": 23.96
+          },
+          "Mars": {
+            "sign": "Taurus",
+            "deg": 16.1
+          },
+          "Jupiter": {
+            "sign": "Leo",
+            "deg": 20.81
+          },
+          "Saturn": {
+            "sign": "Aquarius",
+            "deg": 28.88
+          },
+          "Uranus": {
+            "sign": "Aquarius",
+            "deg": 13.02
+          },
+          "Neptune": {
+            "sign": "Aquarius",
+            "deg": 18.57
+          },
+          "Pluto": {
+            "sign": "Sagittarius",
+            "deg": 20.26
+          },
+          "North Node": {
+            "sign": "Pisces",
+            "deg": 14.54
+          },
+          "Ascendant": {
+            "sign": "Scorpio",
+            "deg": 18.55
+          },
+          "Midheaven": {
+            "sign": "Leo",
+            "deg": 20.78
+          }
+        },
+        "precision_note": "dates are UTC. With an exact birth time they are good to a few days. The birth time matters more: days_per_minute_of_birth_time says how far a date moves for each minute the birth time is off. Read a date as the middle of a period of months, not as a day on which something happens",
+        "note": "Any year has some contacts, so a contact by itself says little. Give weight to those with the Ascendant, the Midheaven, the Sun and the Moon, and to several in the same months."
+      }
+    }
+  },
   "chart_profections_unknown_time": {
     "status": 400,
     "price": null,
@@ -11952,6 +12182,7 @@
         "purple_white": "$0.02",
         "qimen": "$0.02",
         "profections": "$0.02",
+        "solar_arc": "$0.03",
         "date_search": "$0.03",
         "eclipses": "$0.01",
         "retrogrades": "$0.01",

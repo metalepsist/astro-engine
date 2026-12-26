@@ -1,0 +1,417 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "2000-02-29 02:45",
+    "julian_day": 2451603.61458,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": null,
+    "year": 2000,
+    "month": 2,
+    "day": 29,
+    "hour": 8,
+    "minute": 15,
+    "lat": 28.6139,
+    "lng": 77.209,
+    "tz": "Asia/Kolkata",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Asia/Kolkata",
+    "utc_offset_applied": 5.5
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Pisces",
+      "moon": "Capricorn",
+      "ascendant": "Aries"
+    }
+  },
+  "mode": "solar_arc",
+  "solar_arc": {
+    "rules": {
+      "arc": "naibod",
+      "arc_is": "the Sun's mean motion, 0\u00b059'08\" for each year of life",
+      "aspects": [
+        "conjunction",
+        "sextile",
+        "square",
+        "trine",
+        "opposition"
+      ],
+      "orb": "1\u00b0 before and after, about a year each way",
+      "direction": "forward only"
+    },
+    "range": {
+      "start_date": "2030-01-01",
+      "end_date": "2031-12-31"
+    },
+    "arc_at_start": 29.41,
+    "arc_at_end": 31.38,
+    "exact_in_range": [
+      {
+        "directed": "Jupiter",
+        "aspect": "sextile",
+        "natal": "North Node",
+        "exact": "2030-01-09",
+        "arc": 29.44,
+        "within_1_degree": {
+          "from": "2029-01-04",
+          "to": "2031-01-15"
+        },
+        "days_per_minute_of_birth_time": 0.1
+      },
+      {
+        "directed": "Pluto",
+        "aspect": "trine",
+        "natal": "Saturn",
+        "exact": "2030-02-02",
+        "arc": 29.5,
+        "within_1_degree": {
+          "from": "2029-01-28",
+          "to": "2031-02-08"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Sun",
+        "aspect": "conjunction",
+        "natal": "Ascendant",
+        "exact": "2030-04-21",
+        "arc": 29.71,
+        "within_1_degree": {
+          "from": "2029-04-16",
+          "to": "2031-04-27"
+        },
+        "days_per_minute_of_birth_time": 131.3
+      },
+      {
+        "directed": "Mercury",
+        "aspect": "trine",
+        "natal": "Pluto",
+        "exact": "2030-07-17",
+        "arc": 29.94,
+        "within_1_degree": {
+          "from": "2029-07-11",
+          "to": "2031-07-22"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "Mars",
+        "aspect": "sextile",
+        "natal": "Mercury",
+        "exact": "2030-07-22",
+        "arc": 29.96,
+        "within_1_degree": {
+          "from": "2029-07-17",
+          "to": "2031-07-28"
+        },
+        "days_per_minute_of_birth_time": 0.4
+      },
+      {
+        "directed": "Mercury",
+        "aspect": "conjunction",
+        "natal": "Mars",
+        "exact": "2030-08-22",
+        "arc": 30.04,
+        "within_1_degree": {
+          "from": "2029-08-16",
+          "to": "2031-08-27"
+        },
+        "days_per_minute_of_birth_time": 0.4
+      },
+      {
+        "directed": "Pluto",
+        "aspect": "sextile",
+        "natal": "Mercury",
+        "exact": "2030-08-27",
+        "arc": 30.06,
+        "within_1_degree": {
+          "from": "2029-08-22",
+          "to": "2031-09-02"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "Pluto",
+        "aspect": "square",
+        "natal": "Mars",
+        "exact": "2030-09-11",
+        "arc": 30.1,
+        "within_1_degree": {
+          "from": "2029-09-06",
+          "to": "2031-09-17"
+        },
+        "days_per_minute_of_birth_time": 0.2
+      },
+      {
+        "directed": "Ascendant",
+        "aspect": "sextile",
+        "natal": "Sun",
+        "exact": "2030-11-21",
+        "arc": 30.29,
+        "within_1_degree": {
+          "from": "2029-11-16",
+          "to": "2031-11-27"
+        },
+        "days_per_minute_of_birth_time": 131.3
+      },
+      {
+        "directed": "Saturn",
+        "aspect": "opposition",
+        "natal": "Pluto",
+        "exact": "2031-02-08",
+        "arc": 30.5,
+        "within_1_degree": {
+          "from": "2030-02-02",
+          "to": "2032-02-13"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Mars",
+        "aspect": "square",
+        "natal": "Venus",
+        "exact": "2031-02-26",
+        "arc": 30.55,
+        "within_1_degree": {
+          "from": "2030-02-20",
+          "to": "2032-03-02"
+        },
+        "days_per_minute_of_birth_time": 0.1
+      },
+      {
+        "directed": "Saturn",
+        "aspect": "square",
+        "natal": "Mercury",
+        "exact": "2031-03-01",
+        "arc": 30.56,
+        "within_1_degree": {
+          "from": "2030-02-23",
+          "to": "2032-03-05"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "North Node",
+        "aspect": "trine",
+        "natal": "Jupiter",
+        "exact": "2031-03-04",
+        "arc": 30.56,
+        "within_1_degree": {
+          "from": "2030-02-26",
+          "to": "2032-03-08"
+        },
+        "days_per_minute_of_birth_time": 0.1
+      },
+      {
+        "directed": "Mercury",
+        "aspect": "sextile",
+        "natal": "Venus",
+        "exact": "2031-03-13",
+        "arc": 30.59,
+        "within_1_degree": {
+          "from": "2030-03-07",
+          "to": "2032-03-18"
+        },
+        "days_per_minute_of_birth_time": 0.6
+      },
+      {
+        "directed": "Saturn",
+        "aspect": "sextile",
+        "natal": "Mars",
+        "exact": "2031-03-16",
+        "arc": 30.6,
+        "within_1_degree": {
+          "from": "2030-03-10",
+          "to": "2032-03-20"
+        },
+        "days_per_minute_of_birth_time": 0.2
+      },
+      {
+        "directed": "Neptune",
+        "aspect": "sextile",
+        "natal": "Midheaven",
+        "exact": "2031-06-02",
+        "arc": 30.81,
+        "within_1_degree": {
+          "from": "2030-05-27",
+          "to": "2032-06-06"
+        },
+        "days_per_minute_of_birth_time": 85.4
+      },
+      {
+        "directed": "Moon",
+        "aspect": "opposition",
+        "natal": "North Node",
+        "exact": "2031-07-27",
+        "arc": 30.96,
+        "within_1_degree": {
+          "from": "2030-07-21",
+          "to": "2032-07-31"
+        },
+        "days_per_minute_of_birth_time": 3.1
+      },
+      {
+        "directed": "Saturn",
+        "aspect": "trine",
+        "natal": "Venus",
+        "exact": "2031-10-05",
+        "arc": 31.15,
+        "within_1_degree": {
+          "from": "2030-09-30",
+          "to": "2032-10-10"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      }
+    ],
+    "within_1_degree_but_exact_outside_range": [
+      {
+        "directed": "Venus",
+        "aspect": "sextile",
+        "natal": "Saturn",
+        "exact": "2029-06-08",
+        "arc": 28.85,
+        "within_1_degree": {
+          "from": "2028-06-02",
+          "to": "2030-06-13"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "North Node",
+        "aspect": "trine",
+        "natal": "Moon",
+        "exact": "2029-08-17",
+        "arc": 29.04,
+        "within_1_degree": {
+          "from": "2028-08-12",
+          "to": "2030-08-23"
+        },
+        "days_per_minute_of_birth_time": 3.1
+      },
+      {
+        "directed": "Midheaven",
+        "aspect": "conjunction",
+        "natal": "Neptune",
+        "exact": "2029-10-11",
+        "arc": 29.19,
+        "within_1_degree": {
+          "from": "2028-10-06",
+          "to": "2030-10-17"
+        },
+        "days_per_minute_of_birth_time": 85.4
+      },
+      {
+        "directed": "Venus",
+        "aspect": "square",
+        "natal": "Pluto",
+        "exact": "2029-12-10",
+        "arc": 29.35,
+        "within_1_degree": {
+          "from": "2028-12-05",
+          "to": "2030-12-16"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "Mars",
+        "aspect": "conjunction",
+        "natal": "Saturn",
+        "exact": "2029-12-28",
+        "arc": 29.4,
+        "within_1_degree": {
+          "from": "2028-12-23",
+          "to": "2031-01-03"
+        },
+        "days_per_minute_of_birth_time": 0.2
+      },
+      {
+        "directed": "Venus",
+        "aspect": "conjunction",
+        "natal": "Mercury",
+        "exact": "2029-12-31",
+        "arc": 29.41,
+        "within_1_degree": {
+          "from": "2028-12-25",
+          "to": "2031-01-05"
+        },
+        "days_per_minute_of_birth_time": 0.6
+      },
+      {
+        "directed": "Moon",
+        "aspect": "square",
+        "natal": "Jupiter",
+        "exact": "2032-02-21",
+        "arc": 31.52,
+        "within_1_degree": {
+          "from": "2031-02-16",
+          "to": "2033-02-26"
+        },
+        "days_per_minute_of_birth_time": 3.0
+      }
+    ],
+    "directed_positions_at_start": {
+      "Sun": {
+        "sign": "Aries",
+        "deg": 9.23
+      },
+      "Moon": {
+        "sign": "Aquarius",
+        "deg": 0.39
+      },
+      "Mercury": {
+        "sign": "Aries",
+        "deg": 12.3
+      },
+      "Venus": {
+        "sign": "Pisces",
+        "deg": 12.89
+      },
+      "Mars": {
+        "sign": "Taurus",
+        "deg": 12.34
+      },
+      "Jupiter": {
+        "sign": "Gemini",
+        "deg": 1.91
+      },
+      "Saturn": {
+        "sign": "Gemini",
+        "deg": 11.74
+      },
+      "Uranus": {
+        "sign": "Pisces",
+        "deg": 17.51
+      },
+      "Neptune": {
+        "sign": "Pisces",
+        "deg": 4.74
+      },
+      "Pluto": {
+        "sign": "Capricorn",
+        "deg": 12.24
+      },
+      "North Node": {
+        "sign": "Virgo",
+        "deg": 1.35
+      },
+      "Ascendant": {
+        "sign": "Taurus",
+        "deg": 8.94
+      },
+      "Midheaven": {
+        "sign": "Aquarius",
+        "deg": 5.55
+      }
+    },
+    "precision_note": "dates are UTC. With an exact birth time they are good to a few days. The birth time matters more: days_per_minute_of_birth_time says how far a date moves for each minute the birth time is off. Read a date as the middle of a period of months, not as a day on which something happens",
+    "note": "Any year has some contacts, so a contact by itself says little. Give weight to those with the Ascendant, the Midheaven, the Sun and the Moon, and to several in the same months."
+  }
+}

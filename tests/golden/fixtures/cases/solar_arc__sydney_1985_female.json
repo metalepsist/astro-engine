@@ -1,0 +1,321 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "birth_utc": "1985-11-02 19:45",
+    "julian_day": 2446372.32292,
+    "computed_on": "2026-11-25",
+    "house_system": "whole-sign",
+    "node_type": "mean",
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
+  },
+  "input": {
+    "name": "Sydney",
+    "year": 1985,
+    "month": 11,
+    "day": 3,
+    "hour": 6,
+    "minute": 45,
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "tz": "Australia/Sydney",
+    "gender": "female"
+  },
+  "time_info": {
+    "time_known": true,
+    "tz_used": "Australia/Sydney",
+    "utc_offset_applied": 11.0
+  },
+  "summary": {
+    "big_three": {
+      "sun": "Scorpio",
+      "moon": "Cancer",
+      "ascendant": "Scorpio"
+    }
+  },
+  "mode": "solar_arc",
+  "solar_arc": {
+    "rules": {
+      "arc": "true",
+      "arc_is": "the distance the Sun moved in as many days after birth as years have passed",
+      "aspects": [
+        "conjunction",
+        "semisquare",
+        "square",
+        "sesquiquadrate",
+        "opposition"
+      ],
+      "orb": "1\u00b0 before and after, about a year each way",
+      "direction": "forward only"
+    },
+    "range": {
+      "start_date": "2026-11-25",
+      "end_date": "2029-11-24"
+    },
+    "arc_at_start": 41.48,
+    "arc_at_end": 44.54,
+    "exact_in_range": [
+      {
+        "directed": "Sun",
+        "aspect": "sesquiquadrate",
+        "natal": "Midheaven",
+        "exact": "2027-02-28",
+        "arc": 41.75,
+        "within_1_degree": {
+          "from": "2026-03-07",
+          "to": "2028-02-22"
+        },
+        "days_per_minute_of_birth_time": 88.0
+      },
+      {
+        "directed": "Saturn",
+        "aspect": "semisquare",
+        "natal": "Ascendant",
+        "exact": "2027-05-01",
+        "arc": 41.92,
+        "within_1_degree": {
+          "from": "2026-05-07",
+          "to": "2028-04-24"
+        },
+        "days_per_minute_of_birth_time": 106.7
+      },
+      {
+        "directed": "Mars",
+        "aspect": "semisquare",
+        "natal": "Neptune",
+        "exact": "2028-01-26",
+        "arc": 42.68,
+        "within_1_degree": {
+          "from": "2027-02-01",
+          "to": "2029-01-19"
+        },
+        "days_per_minute_of_birth_time": 0.1
+      },
+      {
+        "directed": "Midheaven",
+        "aspect": "semisquare",
+        "natal": "Pluto",
+        "exact": "2028-03-19",
+        "arc": 42.82,
+        "within_1_degree": {
+          "from": "2027-03-26",
+          "to": "2029-03-13"
+        },
+        "days_per_minute_of_birth_time": 88.2
+      },
+      {
+        "directed": "North Node",
+        "aspect": "semisquare",
+        "natal": "Midheaven",
+        "exact": "2028-07-06",
+        "arc": 43.13,
+        "within_1_degree": {
+          "from": "2027-07-13",
+          "to": "2029-06-30"
+        },
+        "days_per_minute_of_birth_time": 88.2
+      },
+      {
+        "directed": "Moon",
+        "aspect": "semisquare",
+        "natal": "Mars",
+        "exact": "2028-08-09",
+        "arc": 43.22,
+        "within_1_degree": {
+          "from": "2027-08-16",
+          "to": "2029-08-03"
+        },
+        "days_per_minute_of_birth_time": 2.9
+      },
+      {
+        "directed": "Sun",
+        "aspect": "semisquare",
+        "natal": "Jupiter",
+        "exact": "2028-08-31",
+        "arc": 43.28,
+        "within_1_degree": {
+          "from": "2027-09-07",
+          "to": "2029-08-25"
+        },
+        "days_per_minute_of_birth_time": 0.2
+      },
+      {
+        "directed": "Jupiter",
+        "aspect": "sesquiquadrate",
+        "natal": "Midheaven",
+        "exact": "2028-11-05",
+        "arc": 43.47,
+        "within_1_degree": {
+          "from": "2027-11-12",
+          "to": "2029-10-30"
+        },
+        "days_per_minute_of_birth_time": 88.2
+      },
+      {
+        "directed": "Sun",
+        "aspect": "sesquiquadrate",
+        "natal": "North Node",
+        "exact": "2028-12-31",
+        "arc": 43.62,
+        "within_1_degree": {
+          "from": "2028-01-07",
+          "to": "2029-12-25"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      }
+    ],
+    "within_1_degree_but_exact_outside_range": [
+      {
+        "directed": "Mercury",
+        "aspect": "semisquare",
+        "natal": "Saturn",
+        "exact": "2026-02-07",
+        "arc": 40.67,
+        "within_1_degree": {
+          "from": "2025-02-12",
+          "to": "2027-01-31"
+        },
+        "days_per_minute_of_birth_time": 0.3
+      },
+      {
+        "directed": "Moon",
+        "aspect": "sesquiquadrate",
+        "natal": "Neptune",
+        "exact": "2026-04-27",
+        "arc": 40.9,
+        "within_1_degree": {
+          "from": "2025-05-03",
+          "to": "2027-04-21"
+        },
+        "days_per_minute_of_birth_time": 3.0
+      },
+      {
+        "directed": "North Node",
+        "aspect": "sesquiquadrate",
+        "natal": "Pluto",
+        "exact": "2026-05-18",
+        "arc": 40.95,
+        "within_1_degree": {
+          "from": "2025-05-24",
+          "to": "2027-05-12"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Pluto",
+        "aspect": "conjunction",
+        "natal": "Uranus",
+        "exact": "2026-07-12",
+        "arc": 41.11,
+        "within_1_degree": {
+          "from": "2025-07-18",
+          "to": "2027-07-06"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Venus",
+        "aspect": "conjunction",
+        "natal": "Mercury",
+        "exact": "2026-07-31",
+        "arc": 41.16,
+        "within_1_degree": {
+          "from": "2025-08-06",
+          "to": "2027-07-25"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Jupiter",
+        "aspect": "sesquiquadrate",
+        "natal": "Pluto",
+        "exact": "2026-09-17",
+        "arc": 41.29,
+        "within_1_degree": {
+          "from": "2025-09-23",
+          "to": "2027-09-10"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "North Node",
+        "aspect": "sesquiquadrate",
+        "natal": "Jupiter",
+        "exact": "2030-01-07",
+        "arc": 44.66,
+        "within_1_degree": {
+          "from": "2029-01-13",
+          "to": "2031-01-01"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      },
+      {
+        "directed": "Jupiter",
+        "aspect": "semisquare",
+        "natal": "North Node",
+        "exact": "2030-09-08",
+        "arc": 45.34,
+        "within_1_degree": {
+          "from": "2029-09-14",
+          "to": "2031-09-01"
+        },
+        "days_per_minute_of_birth_time": 0.0
+      }
+    ],
+    "directed_positions_at_start": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "deg": 21.81
+      },
+      "Moon": {
+        "sign": "Leo",
+        "deg": 17.13
+      },
+      "Mercury": {
+        "sign": "Capricorn",
+        "deg": 14.13
+      },
+      "Venus": {
+        "sign": "Sagittarius",
+        "deg": 2.97
+      },
+      "Mars": {
+        "sign": "Scorpio",
+        "deg": 15.36
+      },
+      "Jupiter": {
+        "sign": "Pisces",
+        "deg": 20.1
+      },
+      "Saturn": {
+        "sign": "Capricorn",
+        "deg": 9.81
+      },
+      "Uranus": {
+        "sign": "Capricorn",
+        "deg": 27.5
+      },
+      "Neptune": {
+        "sign": "Aquarius",
+        "deg": 13.03
+      },
+      "Pluto": {
+        "sign": "Sagittarius",
+        "deg": 16.39
+      },
+      "North Node": {
+        "sign": "Gemini",
+        "deg": 20.44
+      },
+      "Ascendant": {
+        "sign": "Capricorn",
+        "deg": 6.73
+      },
+      "Midheaven": {
+        "sign": "Virgo",
+        "deg": 18.56
+      }
+    },
+    "precision_note": "dates are UTC. With an exact birth time they are good to a few days. The birth time matters more: days_per_minute_of_birth_time says how far a date moves for each minute the birth time is off. Read a date as the middle of a period of months, not as a day on which something happens",
+    "note": "Any year has some contacts, so a contact by itself says little. Give weight to those with the Ascendant, the Midheaven, the Sun and the Moon, and to several in the same months."
+  }
+}

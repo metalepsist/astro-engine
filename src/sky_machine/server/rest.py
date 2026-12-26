@@ -53,11 +53,11 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "32 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "33 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
-        "bazhai, flying_stars, purple_white, qimen, profections, "
+        "bazhai, flying_stars, purple_white, qimen, profections, solar_arc, "
         "date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
@@ -286,6 +286,10 @@ class NativeRequest(BirthData):
         None, description="ascendant (default), sun, moon, fortune or midheaven"
     )
     profection_houses: Optional[str] = Field(None, description="whole_sign (default) or equal")
+    start_date: Optional[str] = Field(None, description="Solar arc: YYYY-MM-DD. Default: today")
+    end_date: Optional[str] = Field(None, description="Solar arc: YYYY-MM-DD. Default: three years later")
+    solar_arc_rate: Optional[str] = Field(None, description="true (default), naibod or degree")
+    solar_arc_aspects: Optional[str] = Field(None, description="hard (default) or major")
 
 
 class ChartRequest(NativeRequest):
@@ -391,6 +395,7 @@ TOOL_PRICING = {
     "purple_white": "$0.02",
     "qimen": "$0.02",
     "profections": "$0.02",
+    "solar_arc": "$0.03",
     "date_search": "$0.03",
     "eclipses": "$0.01",
     "retrogrades": "$0.01",
@@ -503,8 +508,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 31,
-        "endpoints": 40,
+        "tools": 32,
+        "endpoints": 41,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -566,7 +571,7 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (39) ───────────────────────────────────────────────────
+# ── Chart endpoints (40) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
 async def generic_chart(request: ChartRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
@@ -738,6 +743,12 @@ async def profections_chart(request: NativeRequest, response: Response):
     return _chart("profections", request, response)
 
 
+@app.post("/chart/solar-arc", dependencies=[Depends(get_api_key)])
+async def solar_arc_dates(request: NativeRequest, response: Response):
+    """Dates of exact solar arc directions. Without a birth time, the angles and the Moon are left out."""
+    return _chart("solar_arc", request, response)
+
+
 @app.post("/astrocartography", dependencies=[Depends(get_api_key)])
 async def astrocartography_chart(request: BirthData, response: Response):
     """Planet lines on the globe for relocation analysis."""
@@ -881,6 +892,7 @@ async def get_reference(system: str, response: Response):
 # ── /interact — chat-style poke endpoint ───────────────────────────────────
 INTENT_KEYWORDS = {
     "profections": ["profection", "lord of the year", "프로펙션"],
+    "solar_arc": ["solar arc", "솔라 아크"],
     # first, so that "my Tibetan birth chart" or "my Zi Wei chart" is not taken for a natal chart
     "tibetan_year": ["tibetan year", "lungta", "wind horse", "windhorse", "obstacle year"],
     "tibetan": ["tibetan", "byung-rtsis", "mewa", "parkha"],

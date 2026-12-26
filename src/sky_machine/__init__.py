@@ -54,6 +54,7 @@ from .western.points import (
 )
 from .western.profections import profections
 from .western.relationships import compatibility_score, composite_chart, synastry
+from .western.solar_arc import solar_arc
 from .western.specialty import astrocartography, horary, planetary_hours
 from .western.timing import (
     life_phase,
@@ -130,6 +131,7 @@ __all__ = [
     "retrograde_table",
     "secondary_progressions",
     "sign_of",
+    "solar_arc",
     "solar_return",
     "solar_to_lunar",
     "synastry",

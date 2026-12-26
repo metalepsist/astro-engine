@@ -138,6 +138,7 @@ Other modes — set `"mode"`:
 These refuse to run on a missing birth time instead of using noon. Tell the user why, relay `warnings`,
 and mention `if_birth_time_is_off` when it is there. Rules, reading and sources: `western-timing.md`.
 - `"profections"` + optional `"target_date":"2027-01-01"` — which part of life is in the foreground from one birthday to the next, and the planet in charge of that year.
+- `"solar_arc"` + optional `"start_date"`, `"end_date"` — dates around which a big change may fall. Give them as months, never as a day on which something will happen. Works without a birth time, with fewer points.
 
 Three modes are about the sky alone and need **no birth data**. Use them whenever the question is *when*
 something happens in the sky; never work such dates out yourself or quote them from memory:
@@ -194,6 +195,7 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | Transits, "why is life like this now", the year's flow | `synastry-and-timing.md` + `vedic.md` + use mode `"transit"` |
 | Solar return / birthday forecast / year ahead | `synastry-and-timing.md` + use mode `"solar_return"` |
 | "What is this year about?" / lord of the year | `western-timing.md` + use mode `"profections"` |
+| "When could something big happen?" / solar arc | `western-timing.md` + use mode `"solar_arc"` |
 | "When is…": exact aspects, sign changes, several conditions at once, world cycles | `specialty-systems.md §7` + use mode `"date_search"` |
 | Eclipses / 일식·월식 | `synastry-and-timing.md` + use mode `"eclipses"` |
 | Retrograde dates and shadows | `synastry-and-timing.md` + use mode `"retrogrades"` |

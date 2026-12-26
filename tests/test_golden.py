@@ -87,5 +87,6 @@ def test_every_mode_is_covered() -> None:
         "eclipses",
         "retrogrades",
         "profections",
-    }  # the 32 modes of SKILL.md
+        "solar_arc",
+    }  # the 33 modes of SKILL.md
     assert documented <= modes
