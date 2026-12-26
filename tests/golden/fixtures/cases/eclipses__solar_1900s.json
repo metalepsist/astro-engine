@@ -1,0 +1,388 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "computed_on": "2026-11-25",
+    "reliable_years": "1600-2200",
+    "precision_note": "times are UTC. Against JPL Horizons, positions are within 10 arcseconds for the Moon and 6 for the rest; event times within 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and for Uranus, Neptune and Pluto an hour (2.5 hours before 1700), or longer where a slow planet almost stands still. Eclipses are within half a minute of NASA's list. The rotation of the Earth cannot be predicted, so clock times can shift by a minute or two by 2100 and by several minutes by 2200"
+  },
+  "mode": "eclipses",
+  "eclipses": {
+    "range": {
+      "start_date": "1900-01-01",
+      "end_date": "1909-12-31"
+    },
+    "kind": "solar",
+    "count": 23,
+    "eclipses": [
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1900-05-28 14:54",
+        "sun": {
+          "sign": "Gemini",
+          "deg": 6.78
+        },
+        "moon": {
+          "sign": "Gemini",
+          "deg": 6.82
+        },
+        "saros": 126,
+        "gamma": 0.394,
+        "magnitude": 1.025
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1900-11-22 07:20",
+        "sun": {
+          "sign": "Scorpio",
+          "deg": 29.55
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "deg": 29.57
+        },
+        "saros": 131,
+        "gamma": -0.224,
+        "magnitude": 0.942
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1901-05-18 05:34",
+        "sun": {
+          "sign": "Taurus",
+          "deg": 26.57
+        },
+        "moon": {
+          "sign": "Taurus",
+          "deg": 26.53
+        },
+        "saros": 136,
+        "gamma": -0.363,
+        "magnitude": 1.068
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1901-11-11 07:28",
+        "sun": {
+          "sign": "Scorpio",
+          "deg": 18.22
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "deg": 18.17
+        },
+        "saros": 141,
+        "gamma": 0.476,
+        "magnitude": 0.922
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1902-04-08 14:05",
+        "sun": {
+          "sign": "Aries",
+          "deg": 17.8
+        },
+        "moon": {
+          "sign": "Aries",
+          "deg": 17.94
+        },
+        "saros": 108,
+        "gamma": 1.502,
+        "magnitude": 0.065
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1902-05-07 22:34",
+        "sun": {
+          "sign": "Taurus",
+          "deg": 16.4
+        },
+        "moon": {
+          "sign": "Taurus",
+          "deg": 16.3
+        },
+        "saros": 146,
+        "gamma": -1.083,
+        "magnitude": 0.859
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1902-10-31 08:00",
+        "sun": {
+          "sign": "Scorpio",
+          "deg": 6.96
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "deg": 6.86
+        },
+        "saros": 151,
+        "gamma": 1.156,
+        "magnitude": 0.696
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1903-03-29 01:35",
+        "sun": {
+          "sign": "Aries",
+          "deg": 7.19
+        },
+        "moon": {
+          "sign": "Aries",
+          "deg": 7.27
+        },
+        "saros": 118,
+        "gamma": 0.841,
+        "magnitude": 0.977
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1903-09-21 04:40",
+        "sun": {
+          "sign": "Virgo",
+          "deg": 27.01
+        },
+        "moon": {
+          "sign": "Virgo",
+          "deg": 27.1
+        },
+        "saros": 123,
+        "gamma": -0.897,
+        "magnitude": 1.032
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1904-03-17 05:41",
+        "sun": {
+          "sign": "Pisces",
+          "deg": 26.21
+        },
+        "moon": {
+          "sign": "Pisces",
+          "deg": 26.23
+        },
+        "saros": 128,
+        "gamma": 0.13,
+        "magnitude": 0.937
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1904-09-09 20:44",
+        "sun": {
+          "sign": "Virgo",
+          "deg": 16.7
+        },
+        "moon": {
+          "sign": "Virgo",
+          "deg": 16.72
+        },
+        "saros": 133,
+        "gamma": -0.163,
+        "magnitude": 1.071
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1905-03-06 05:12",
+        "sun": {
+          "sign": "Pisces",
+          "deg": 14.97
+        },
+        "moon": {
+          "sign": "Pisces",
+          "deg": 14.92
+        },
+        "saros": 138,
+        "gamma": -0.577,
+        "magnitude": 0.927
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1905-08-30 13:07",
+        "sun": {
+          "sign": "Virgo",
+          "deg": 6.46
+        },
+        "moon": {
+          "sign": "Virgo",
+          "deg": 6.41
+        },
+        "saros": 143,
+        "gamma": 0.571,
+        "magnitude": 1.048
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1906-02-23 07:43",
+        "sun": {
+          "sign": "Pisces",
+          "deg": 3.79
+        },
+        "moon": {
+          "sign": "Pisces",
+          "deg": 3.68
+        },
+        "saros": 148,
+        "gamma": -1.248,
+        "magnitude": 0.539
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1906-07-21 13:14",
+        "sun": {
+          "sign": "Cancer",
+          "deg": 27.83
+        },
+        "moon": {
+          "sign": "Cancer",
+          "deg": 27.96
+        },
+        "saros": 115,
+        "gamma": -1.364,
+        "magnitude": 0.336
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1906-08-20 01:13",
+        "sun": {
+          "sign": "Leo",
+          "deg": 26.1
+        },
+        "moon": {
+          "sign": "Leo",
+          "deg": 25.98
+        },
+        "saros": 153,
+        "gamma": 1.373,
+        "magnitude": 0.314
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1907-01-14 06:06",
+        "sun": {
+          "sign": "Capricorn",
+          "deg": 22.93
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "deg": 23.02
+        },
+        "saros": 120,
+        "gamma": 0.863,
+        "magnitude": 1.028
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1907-07-10 15:24",
+        "sun": {
+          "sign": "Cancer",
+          "deg": 17.2
+        },
+        "moon": {
+          "sign": "Cancer",
+          "deg": 17.25
+        },
+        "saros": 125,
+        "gamma": -0.632,
+        "magnitude": 0.946
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "1908-01-03 21:45",
+        "sun": {
+          "sign": "Capricorn",
+          "deg": 12.14
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "deg": 12.16
+        },
+        "saros": 130,
+        "gamma": 0.193,
+        "magnitude": 1.044
+      },
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "1908-06-28 16:30",
+        "sun": {
+          "sign": "Cancer",
+          "deg": 6.52
+        },
+        "moon": {
+          "sign": "Cancer",
+          "deg": 6.51
+        },
+        "saros": 135,
+        "gamma": 0.139,
+        "magnitude": 0.965
+      },
+      {
+        "kind": "solar",
+        "type": "hybrid",
+        "greatest_utc": "1908-12-23 11:44",
+        "sun": {
+          "sign": "Capricorn",
+          "deg": 1.28
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "deg": 1.23
+        },
+        "saros": 140,
+        "gamma": -0.498,
+        "magnitude": 1.002
+      },
+      {
+        "kind": "solar",
+        "type": "hybrid",
+        "greatest_utc": "1909-06-17 23:18",
+        "sun": {
+          "sign": "Gemini",
+          "deg": 26.07
+        },
+        "moon": {
+          "sign": "Gemini",
+          "deg": 25.98
+        },
+        "saros": 145,
+        "gamma": 0.896,
+        "magnitude": 1.006
+      },
+      {
+        "kind": "solar",
+        "type": "partial",
+        "greatest_utc": "1909-12-12 19:45",
+        "sun": {
+          "sign": "Sagittarius",
+          "deg": 20.17
+        },
+        "moon": {
+          "sign": "Sagittarius",
+          "deg": 20.06
+        },
+        "saros": 150,
+        "gamma": -1.246,
+        "magnitude": 0.542
+      }
+    ],
+    "note": "For the Earth as a whole: whether an eclipse can be seen from a given place is not computed. Solar magnitude: share of the Sun's diameter covered where the eclipse is greatest, or, if the central line crosses the Earth, the Moon's diameter divided by the Sun's. Lunar magnitude: share of the Moon's diameter in the umbra, below 0 if it stays outside"
+  }
+}

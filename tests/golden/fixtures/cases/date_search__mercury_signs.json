@@ -1,0 +1,136 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "computed_on": "2026-11-25",
+    "reliable_years": "1600-2200",
+    "precision_note": "times are UTC. Against JPL Horizons, positions are within 10 arcseconds for the Moon and 6 for the rest; event times within 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and for Uranus, Neptune and Pluto an hour (2.5 hours before 1700), or longer where a slow planet almost stands still. Eclipses are within half a minute of NASA's list. The rotation of the Earth cannot be predicted, so clock times can shift by a minute or two by 2100 and by several minutes by 2200"
+  },
+  "mode": "date_search",
+  "date_search": {
+    "range": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31"
+    },
+    "conditions": [
+      {
+        "planet": "Mercury",
+        "sign": null,
+        "stays": [
+          {
+            "sign": "Sagittarius",
+            "start_utc": "2026-01-01 00:00",
+            "end_utc": "2026-01-01 21:11",
+            "days": 0.9,
+            "began_earlier": true,
+            "leaves": "direct"
+          },
+          {
+            "sign": "Capricorn",
+            "start_utc": "2026-01-01 21:11",
+            "end_utc": "2026-01-20 16:41",
+            "days": 18.8,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Aquarius",
+            "start_utc": "2026-01-20 16:41",
+            "end_utc": "2026-02-06 22:48",
+            "days": 17.3,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Pisces",
+            "start_utc": "2026-02-06 22:48",
+            "end_utc": "2026-04-15 03:21",
+            "days": 67.2,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Aries",
+            "start_utc": "2026-04-15 03:21",
+            "end_utc": "2026-05-03 02:57",
+            "days": 18.0,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Taurus",
+            "start_utc": "2026-05-03 02:57",
+            "end_utc": "2026-05-17 10:26",
+            "days": 14.3,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Gemini",
+            "start_utc": "2026-05-17 10:26",
+            "end_utc": "2026-06-01 11:56",
+            "days": 15.1,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Cancer",
+            "start_utc": "2026-06-01 11:56",
+            "end_utc": "2026-08-09 16:28",
+            "days": 69.2,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Leo",
+            "start_utc": "2026-08-09 16:28",
+            "end_utc": "2026-08-25 11:04",
+            "days": 15.8,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Virgo",
+            "start_utc": "2026-08-25 11:04",
+            "end_utc": "2026-09-10 16:21",
+            "days": 16.2,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Libra",
+            "start_utc": "2026-09-10 16:21",
+            "end_utc": "2026-09-30 11:44",
+            "days": 19.8,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Scorpio",
+            "start_utc": "2026-09-30 11:44",
+            "end_utc": "2026-12-06 08:33",
+            "days": 66.9,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Sagittarius",
+            "start_utc": "2026-12-06 08:33",
+            "end_utc": "2026-12-25 18:22",
+            "days": 19.4,
+            "enters": "direct",
+            "leaves": "direct"
+          },
+          {
+            "sign": "Capricorn",
+            "start_utc": "2026-12-25 18:22",
+            "end_utc": "2027-01-01 00:00",
+            "days": 6.2,
+            "continues": true,
+            "enters": "direct"
+          }
+        ],
+        "total_days": 365.0
+      }
+    ]
+  }
+}

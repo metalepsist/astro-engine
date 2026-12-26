@@ -7,10 +7,10 @@ description: >-
   (풍수), Qimen Dunjia (기문둔갑).
 when_to_use: >-
   Any astrology question, or one about love, career, money, health, timing or purpose
-  through the stars. 출생 차트, 별자리, 상승궁, 궁합, 올해 운세, 트랜짓, 솔라 리턴, 토성 회귀, 수성 역행,
+  through the stars. 출생 차트, 별자리, 상승궁, 궁합, 올해 운세, 트랜짓, 솔라 리턴, 토성 회귀, 수성 역행, 일식,
   다샤, 낙샤트라, 택일, 본명궁. Horoscope, sun/moon/rising sign, natal chart, kundli, nakshatra,
   dasha, Sade Sati, navamsa/D9, vargas, panchang, muhurta, Mangal Dosha, transits,
-  Saturn/solar/lunar return, progressions, Mercury retrograde, moon phase, planetary hours,
+  Saturn/solar/lunar return, progressions, Mercury retrograde, eclipses, ingress dates, moon phase, planetary hours,
   synastry, composite, compatibility score, aspect patterns (Grand Trine, T-Square, Yod,
   Kite, Grand Cross, stellium), Part of Fortune, Vertex, Lilith, Chiron, Pallas, fixed stars,
   Galactic Center, starseeds, luck pillars, kua number, flying stars, Losar animal, Mewa,
@@ -62,7 +62,7 @@ Never skip step 2. If you find yourself describing a chart you didn't compute, s
 
 ### 1 — Gather
 
-The engine needs, at minimum: **date of birth**. For a full reading it wants:
+The engine needs, at minimum: **date of birth** (nothing at all for `date_search`, `eclipses` and `retrogrades`). For a full reading it wants:
 
 | Field | Why it matters | If missing |
 | --- | --- | --- |
@@ -135,6 +135,15 @@ Other modes — set `"mode"`:
 - `"purple_white"` — yearly and monthly stars by direction for the given date (today's date for "this month").
 - `"qimen"` — Qimen Dunjia hour chart for the moment of a question (local date, time and zone of the place where it is asked). The time is required. Tell the user the method is 拆補, and relay `warnings`.
 
+Three modes are about the sky alone and need **no birth data**. Use them whenever the question is *when*
+something happens in the sky; never work such dates out yourself or quote them from memory:
+- `"date_search"` + `"start_date":"2026-01-01"` + `"end_date":"2030-12-31"` + `"conditions":[…]` — when an aspect between two moving planets is exact and within orb (`{"planets":["Uranus","Pluto"],"aspect":"trine","orb":1}`), when a planet is in a sign (`{"planet":"Pluto","sign":"Aquarius"}`), and, with several conditions, when all hold at once. One planet without a sign lists every sign change.
+- `"eclipses"` — solar and lunar eclipses with time, type, zodiac position and Saros number; optional `start_date`, `end_date` (default: the coming year) and `"kind":"solar"` or `"lunar"`. Where they can be seen is not computed; say so if asked.
+- `"retrogrades"` — start, end and shadow of each retrograde, for one `"planet"` or all; optional `start_date`, `end_date`.
+
+Their times are UTC: convert them to the user's zone, and relay `_meta.precision_note` when hours matter.
+If a limit is exceeded, search in parts. Years 1600–2200.
+
 If the output has `mode_error`, the mode does not exist and the result is a plain natal chart.
 Correct the mode, or tell the user the technique is not supported; do not pass the natal
 chart off as an answer to it.
@@ -179,6 +188,9 @@ Read the chart through the **reference rulesets**, not from vibes. Use the `get_
 | Compatibility score / "how compatible are we" | `synastry-and-timing.md` + use mode `"compatibility"` |
 | Transits, "why is life like this now", the year's flow | `synastry-and-timing.md` + `vedic.md` + use mode `"transit"` |
 | Solar return / birthday forecast / year ahead | `synastry-and-timing.md` + use mode `"solar_return"` |
+| "When is…": exact aspects, sign changes, several conditions at once, world cycles | `specialty-systems.md §7` + use mode `"date_search"` |
+| Eclipses / 일식·월식 | `synastry-and-timing.md` + use mode `"eclipses"` |
+| Retrograde dates and shadows | `synastry-and-timing.md` + use mode `"retrogrades"` |
 | Lunar return / monthly forecast | `synastry-and-timing.md` + use mode `"lunar_return"` |
 | Navamsa / D9 / soul chart / marriage potential | `vedic.md` + use mode `"navamsa"` |
 | Panchang / tithi / auspicious day | `vedic.md` + use mode `"panchang"` |

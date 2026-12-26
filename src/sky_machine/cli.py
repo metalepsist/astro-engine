@@ -33,7 +33,11 @@ def main(argv: list[str] | None = None) -> int:
         epilog=f"modes: {', '.join(MODES)}",
     )
     src = ap.add_mutually_exclusive_group()
-    src.add_argument("--json", metavar="JSON", help="birth data as a JSON string")
+    src.add_argument(
+        "--json",
+        metavar="JSON",
+        help="input as a JSON string: birth data, or the fields of a mode that needs none",
+    )
     src.add_argument("--file", metavar="PATH", help="path to a JSON file with birth data")
     args = ap.parse_args(argv)
     try:

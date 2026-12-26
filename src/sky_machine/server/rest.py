@@ -30,11 +30,11 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security.api_key import APIKeyHeader
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .. import __version__
 from ..inputs import InputError
-from ..profile import MODES, calculate_full_profile
+from ..profile import MODES, SKY_MODES, calculate_full_profile
 from . import mcp_server as _mcp_mod
 from .common import geocode as _geocode
 from .common import load_profiles, read_reference, save_profiles
@@ -53,11 +53,11 @@ app = FastAPI(
     title="Sky Machine API",
     description=(
         "Trustworthy multi-tradition astrology. Deterministic ephemeris engine. "
-        "28 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
+        "31 modes: natal, transit, synastry, compatibility, composite, astrocartography, "
         "horary, event, solar_return, lunar_return, planetary_return, navamsa, varga, "
         "panchang, moon_phase, progressions, planetary_hours, transit_natal_aspects, "
         "tibetan, tibetan_year, tibetan_compatibility, ziwei, ziwei_year, ziwei_compatibility, "
-        "bazhai, flying_stars, purple_white, qimen. "
+        "bazhai, flying_stars, purple_white, qimen, date_search, eclipses, retrogrades. "
         "7 traditions: Western tropical, Vedic/Jyotisha, Chinese BaZi, Tibetan elemental, Zi Wei Dou Shu, "
         "feng shui, Qimen Dunjia. "
         "Free by default. Set ASTRO_API_KEY to monetize."
@@ -270,6 +270,42 @@ class PartnerRequest(BirthData):
     partner: Optional[PartnerData] = None
 
 
+class EclipsesRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start_date: Optional[str] = Field(None, description="YYYY-MM-DD (UTC), 1600 to 2200. Default: today")
+    end_date: Optional[str] = Field(None, description="YYYY-MM-DD (UTC). Default: a year after start_date")
+    kind: Literal["all", "solar", "lunar"] = "all"
+
+
+class RetrogradesRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start_date: Optional[str] = Field(None, description="YYYY-MM-DD (UTC), 1600 to 2200. Default: today")
+    end_date: Optional[str] = Field(None, description="YYYY-MM-DD (UTC). Default: a year after start_date")
+    planet: Optional[str] = Field(None, description="Mercury to Pluto. Default: all of them")
+
+
+class SkyCondition(BaseModel):
+    """Two `planets` with an `aspect` and `orb`, or one `planet` with a `sign`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    planets: Optional[list[str]] = None
+    aspect: Optional[float | str] = Field(None, description="Name, or an angle from 0 to 180")
+    orb: Optional[float] = Field(None, description="Degrees, up to 10. Default: 1")
+    planet: Optional[str] = None
+    sign: Optional[str] = None
+
+
+class DateSearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start_date: str = Field(..., description="YYYY-MM-DD (UTC), 1600 to 2200")
+    end_date: str = Field(..., description="YYYY-MM-DD (UTC)")
+    conditions: list[SkyCondition]
+
+
 class ProfileRequest(BaseModel):
     name: str
     year: int
@@ -332,6 +368,9 @@ TOOL_PRICING = {
     "flying_stars": "$0.02",
     "purple_white": "$0.02",
     "qimen": "$0.02",
+    "date_search": "$0.03",
+    "eclipses": "$0.01",
+    "retrogrades": "$0.01",
     "profile": "$0.00",
     "geocode": "$0.00",
     "reference": "$0.00",
@@ -402,6 +441,12 @@ def _chart(mode: str, request: BirthData, response: Response, systems: Optional[
     return _run(_drop_default_hour(request, params))
 
 
+def _sky(mode: str, request: BaseModel, response: Response):
+    """Run one of the modes that need no birth data."""
+    response.headers.update(_billing_header(mode))
+    return _run({**request.model_dump(exclude_none=True), "mode": mode})
+
+
 # ── Routes ──────────────────────────────────────────────────────────────────
 @app.get("/")
 async def root():
@@ -425,8 +470,8 @@ async def health():
         "status": "ok",
         "version": VERSION,
         "modes": len(MODES),
-        "tools": 27,
-        "endpoints": 36,
+        "tools": 30,
+        "endpoints": 39,
         "auth_required": EXPECTED_API_KEY is not None,
         "rate_limit_per_window": RATE_LIMIT or "unlimited",
         "billing": "active" if BILLING_ENABLED else "disabled",
@@ -488,12 +533,15 @@ async def pricing():
     }
 
 
-# ── Chart endpoints (35) ───────────────────────────────────────────────────
+# ── Chart endpoints (38) ───────────────────────────────────────────────────
 @app.post("/chart", dependencies=[Depends(get_api_key)])
 async def generic_chart(request: PartnerRequest, response: Response):
     """Universal endpoint — accepts any mode. Set `mode` in the request body."""
     params = _params(request)
     mode = params.get("mode", "natal")
+    if mode in SKY_MODES:
+        path = "/" + mode.replace("_", "-")
+        raise HTTPException(status_code=400, detail=f"mode {mode!r} takes no birth data; use POST {path}")
     response.headers.update(_billing_header(mode))
     return _run(params)
 
@@ -679,6 +727,24 @@ async def moon_phase(request: BirthData, response: Response):
 async def planetary_hours(request: BirthData, response: Response):
     """Chaldean planetary hours for the day."""
     return _chart("planetary_hours", request, response)
+
+
+@app.post("/date-search", dependencies=[Depends(get_api_key)])
+def date_search(request: DateSearchRequest, response: Response):
+    """When aspects are exact, signs change, or several such conditions hold at once. No birth data."""
+    return _sky("date_search", request, response)
+
+
+@app.post("/eclipses", dependencies=[Depends(get_api_key)])
+def eclipses(request: EclipsesRequest, response: Response):
+    """Solar and lunar eclipses in a period. No birth data; local visibility is not computed."""
+    return _sky("eclipses", request, response)
+
+
+@app.post("/retrogrades", dependencies=[Depends(get_api_key)])
+def retrogrades(request: RetrogradesRequest, response: Response):
+    """Retrogrades with their shadow periods. No birth data."""
+    return _sky("retrogrades", request, response)
 
 
 @app.post("/profile", dependencies=[Depends(get_api_key)])

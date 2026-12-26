@@ -334,6 +334,41 @@ def _with(base: str, **extra: Any) -> dict[str, Any]:
     return data
 
 
+SKY_CASES: dict[str, dict[str, Any]] = {
+    "date_search__outer_planets_60_60_120": {
+        "mode": "date_search",
+        "start_date": "2025-01-01",
+        "end_date": "2029-12-31",
+        "conditions": [
+            {"planets": ["Uranus", "Neptune"], "aspect": "sextile", "orb": 2},
+            {"planets": ["Neptune", "Pluto"], "aspect": "sextile", "orb": 2},
+            {"planets": ["Uranus", "Pluto"], "aspect": 120, "orb": 2},
+            {"planet": "Pluto", "sign": "Aquarius"},
+        ],
+    },
+    "date_search__mercury_signs": {
+        "mode": "date_search",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-31",
+        "conditions": [{"planet": "Mercury"}],
+    },
+    "eclipses__default_year": {"mode": "eclipses"},
+    "eclipses__solar_1900s": {
+        "mode": "eclipses",
+        "start_date": "1900-01-01",
+        "end_date": "1909-12-31",
+        "kind": "solar",
+    },
+    "retrogrades__default_year": {"mode": "retrogrades"},
+    "retrogrades__mercury": {
+        "mode": "retrogrades",
+        "planet": "Mercury",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+    },
+}
+
+
 def _build_cases() -> dict[str, dict[str, Any]]:
     cases: dict[str, dict[str, Any]] = {}
 
@@ -530,6 +565,9 @@ def _build_cases() -> dict[str, dict[str, Any]]:
     for pid in ["nyc_1990_male", "buenos_aires_1972_late_night", "shanghai_2024_after_lichun"]:
         cases[f"qimen__{pid}"] = _with(pid, mode="qimen")
 
+    # The sky alone, without birth data
+    cases.update(SKY_CASES)
+
     # unknown mode falls through to natal
     cases["unknown_mode_falls_back_to_natal"] = _with("nyc_1990_male", mode="nonsense")
     return cases
@@ -547,6 +585,12 @@ ERROR_CASES: dict[str, dict[str, Any]] = {
     "flying_stars_without_facing": {"year": 2010, "month": 5, "day": 1, "mode": "flying_stars"},
     "qimen_unknown_time": _with("seoul_2000_unknown", mode="qimen"),
     "invalid_date": {"year": 2023, "month": 2, "day": 29},
+    "date_search_without_conditions": {
+        "mode": "date_search",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-31",
+    },
+    "eclipses_too_long": {"mode": "eclipses", "start_date": "1700-01-01", "end_date": "2100-12-31"},
 }
 
 # ── MCP tool calls (tool name, kwargs) ──────────────────────────────────────
@@ -657,6 +701,20 @@ MCP_CASES: dict[str, tuple[str, dict[str, Any]]] = {
         "get_qimen_chart",
         {"year": 2020, "month": 6, "day": 8, "hour": 10, "minute": 25, "tz": "Asia/Shanghai"},
     ),
+    "search_dates": (
+        "search_dates",
+        {
+            "start_date": "2026-01-01",
+            "end_date": "2028-12-31",
+            "conditions": [{"planets": ["Uranus", "Pluto"], "aspect": "trine"}],
+        },
+    ),
+    "search_dates_error": (
+        "search_dates",
+        {"start_date": "2026-01-01", "end_date": "2026-12-31", "conditions": [{"planet": "Chiron"}]},
+    ),
+    "eclipses": ("get_eclipses", {"start_date": "2026-01-01", "end_date": "2026-12-31"}),
+    "retrogrades_now": ("get_retrogrades", {"planet": "Mercury"}),
     "tibetan_error": ("get_tibetan_year", {"year": 1990, "month": 8, "day": 2, "target_year": 1980}),
 }
 
@@ -730,6 +788,20 @@ API_CASES: dict[str, tuple[str, str, dict[str, Any] | None]] = {
     "panchang": ("POST", "/panchang", dict(_SEOUL)),
     "moon_phase": ("POST", "/moon-phase", dict(_SEOUL)),
     "planetary_hours": ("POST", "/planetary-hours", dict(_SEOUL)),
+    "date_search": (
+        "POST",
+        "/date-search",
+        {
+            "start_date": "2024-01-01",
+            "end_date": "2035-12-31",
+            "conditions": [
+                {"planet": "Pluto", "sign": "Aquarius"},
+                {"planet": "Uranus", "sign": "Gemini"},
+            ],
+        },
+    ),
+    "eclipses": ("POST", "/eclipses", {}),
+    "retrogrades": ("POST", "/retrogrades", {"planet": "Venus"}),
     "missing_field": ("POST", "/chart/natal", {"month": 1, "day": 1}),
     "reference_bad": ("GET", "/reference/tarot", None),
     "reference_vedic": ("GET", "/reference/vedic", None),

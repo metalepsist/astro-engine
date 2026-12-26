@@ -10,7 +10,7 @@ The MCP and REST servers are optional.
 src/sky_machine/             engine package (standard library only)
 ├── __init__.py              public API (calculate_full_profile, western_chart, bazi_chart …)
 ├── cli.py, __main__.py      command line (sky-machine / python -m sky_machine)
-├── profile.py               calculate_full_profile(), the entry point for all 28 modes
+├── profile.py               calculate_full_profile(), the entry point for all 31 modes
 ├── inputs.py                input cleanup (aliases such as lon→lng), local time → UTC
 ├── clock.py                 the current time, "today" (can be frozen in tests)
 ├── ephemeris.py             ephemeris: Julian day, planetary longitudes, precession (ayanamsha), ascendant and MC
@@ -56,9 +56,15 @@ src/sky_machine/             engine package (standard library only)
 ├── qimen/                   Qimen Dunjia (gimun dungap)
 │   ├── data.py              tables for chart numbers, stars, gates, deities and patterns
 │   └── chart.py             hour chart on the rotating plate
+├── sky/                     events in the sky, without birth data
+│   ├── data.py              terms of the planetary, lunar and nutation series
+│   ├── positions.py         apparent positions to a few arcseconds, 1600-2200
+│   ├── search.py            when a longitude reaches a value, turns or stays within limits
+│   ├── eclipses.py          solar and lunar eclipses
+│   └── events.py            the modes date_search, eclipses and retrogrades
 ├── references/              interpretation rules (.md, shipped with the package)
 └── server/                  optional install
-    ├── mcp_server.py        MCP server (27 tools, [mcp])
+    ├── mcp_server.py        MCP server (30 tools, [mcp])
     ├── rest.py              REST server (FastAPI, [api])
     └── common.py            references, profiles and geocoding shared by both servers
 sky-machine/                 Claude skill bundle (SKILL.md, consultation rules)
@@ -116,7 +122,7 @@ The output is JSON. These are the input fields:
 
 | Field | Meaning |
 |---|---|
-| `year`, `month`, `day` | Date of birth (required) |
+| `year`, `month`, `day` | Date of birth (required, except in the [sky event](#sky-events) modes) |
 | `hour`, `minute` | Local time. Without `hour`, noon is assumed and `time_info.note` says so |
 | `time_known` | Set to `false` if the birth time is unknown. The Western and Vedic charts then count houses from the Sun, and `summary.big_three.ascendant` is `null` |
 | `lat`, `lng` | Latitude and longitude (north and east are positive) |
@@ -154,6 +160,9 @@ The output is JSON. These are the input fields:
 | `flying_stars` | `facing`, `target_year` | Flying star chart of a building. The date is its completion or move-in date |
 | `purple_white` | | Yearly and monthly purple-white stars by direction for the given date |
 | `qimen` | | Qimen Dunjia hour chart for the given moment: chart number, chief star and gate, eight palaces, patterns. Needs the time |
+| `date_search` | `start_date`, `end_date`, `conditions` | When aspects are exact and within orb, when planets are in a sign, and when several such conditions hold at once. No birth data |
+| `eclipses` | `start_date`, `end_date`, `kind` | Solar and lunar eclipses. No birth data |
+| `retrogrades` | `start_date`, `end_date`, `planet` | Retrogrades with their shadow periods. No birth data |
 | `event` | `subject`, `kind`, `place` | Chart for the moment something began, such as a company founding or an event |
 
 For the interpretation rules, see [sky-machine/SKILL.md](sky-machine/SKILL.md) and `src/sky_machine/references/`.
@@ -223,6 +232,24 @@ sky-machine --json '{"year":2026,"month":3,"day":10,"hour":14,"minute":20,"tz":"
 - Solar terms come from the engine's own Sun position. Within 10 minutes of a term, `warnings` says that the chart number may be another.
 - Not included: 置閏 and 茅山 methods, flying plates, year, month and day charts, and the less common patterns.
 
+### Sky events
+
+```sh
+sky-machine --json '{"mode":"date_search","start_date":"2026-01-01","end_date":"2029-12-31",
+  "conditions":[{"planets":["Uranus","Pluto"],"aspect":"trine","orb":1}]}'
+sky-machine --json '{"mode":"date_search","start_date":"2024-01-01","end_date":"2035-12-31",
+  "conditions":[{"planet":"Pluto","sign":"Aquarius"},{"planet":"Uranus","sign":"Gemini"}]}'
+sky-machine --json '{"mode":"eclipses","start_date":"2026-01-01","end_date":"2027-12-31","kind":"solar"}'
+sky-machine --json '{"mode":"retrogrades","planet":"Mercury"}'
+```
+
+- These modes take no birth data. Dates and times are UTC, and `end_date` itself is included. `eclipses` and `retrogrades` cover the coming year if no dates are given.
+- A condition is an aspect of two bodies (`planets`, `aspect` as a name or an angle from 0 to 180, `orb` up to 10°, default 1°) or a body in a sign (`planet`, `sign`). A single condition may leave out the sign to list every sign the planet passes through. The bodies are the Sun, the Moon and Mercury to Pluto; the nodes and Chiron are not included.
+- An aspect returns every exact hit, including the repeated ones of a retrograde, the periods within orb and the closest approach. With several conditions, `all_conditions` holds the periods in which all are met, and `tightest` the moment at which the widest of their aspects is narrowest. `began_earlier` and `continues` mark periods cut off by the searched dates.
+- `eclipses` returns the greatest eclipse, the type (solar: partial, annular, total, hybrid; lunar: penumbral, partial, total), the positions of Sun and Moon, the Saros number, gamma and the magnitude. Where an eclipse can be seen, its path and its duration are not computed.
+- `retrogrades` lists every retrograde whose shadow touches the period, so the first may have started before it. The shadow runs from the first pass over the degree of the direct station to the last pass over the degree of the retrograde station.
+- Limits: 1600 to 2200; 20 years per search with the Moon, 100 with the Sun or Mercury to Mars, 300 with Jupiter to Pluto only, 100 for eclipses; 6 conditions; 200 results. Beyond them the engine says which limit was hit. Measured on an Apple silicon Mac: eclipses of 100 years 0.7 s, a slow-planet aspect over 300 years 3 s, a Mercury aspect over 100 years 7 s, and six slow-planet conditions over 300 years 17 s.
+
 ## From Python
 
 ```python
@@ -247,12 +274,13 @@ ASTRO_MCP_TRANSPORT=http ASTRO_MCP_PORT=8765 .venv/bin/sky-machine-mcp    # Stre
 ASTRO_MCP_TRANSPORT=sse .venv/bin/sky-machine-mcp                         # SSE
 ```
 
-The server has 27 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
+The server has 30 tools: `get_astrology_chart`, `get_transit_aspects`, `get_solar_return`, `get_lunar_return`,
 `get_planetary_return`, `get_progressions`, `get_compatibility`, `get_composite_chart`, `get_navamsa`,
 `get_varga`, `get_panchang`, `get_moon_phase`, `get_planetary_hours`,
 `get_tibetan_chart`, `get_tibetan_year`, `get_tibetan_compatibility`,
 `get_ziwei_chart`, `get_ziwei_year`, `get_ziwei_compatibility`,
 `get_eight_mansions`, `get_flying_star_chart`, `get_purple_white_stars`, `get_qimen_chart`,
+`search_dates`, `get_eclipses`, `get_retrogrades`,
 `get_astrology_reference`, `save_profile`, `get_profile`, `geocode_city`.
 Profiles are saved in `~/.astro_profiles.json`. `geocode_city` calls the Open-Meteo geocoding API, so it needs a network connection.
 
@@ -292,7 +320,7 @@ This starts the server over stdio, sends `initialize` → `tools/list` → `tool
 
 ```
 <<< {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-06-18", ... "serverInfo": {"name": "Sky Machine", ...}}}
---- 27 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
+--- 30 tools: get_astrology_chart, get_astrology_reference, save_profile, ...
 --- big three: {"sun": "Capricorn", "moon": "Scorpio", "ascendant": "Aries"}
 --- BaZi pillars (year month day hour): 己卯 丙子 戊午 戊午; day master 戊
 --- vedic janma nakshatra: Swati
@@ -317,9 +345,9 @@ make lint       # ruff format/check + mypy
 ```
 
 - The golden tests (`tests/golden/`) compare the engine's current output byte for byte with results saved in `tests/golden/fixtures/`. They cover:
-  - 170 engine inputs across all 28 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
-  - 8 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
-  - 44 MCP tool outputs plus the tool list, and 38 REST responses
+  - 176 engine inputs across all 31 modes: Seoul on 2000-01-01 (time unknown), known birth times, the southern hemisphere (Sydney, Buenos Aires, Auckland), leap days (2000-02-29, 2024-02-29), BaZi solar term boundaries (around Ipchun in 2024 and 1984, and Gyeongchip in 2021), the hour of the Rat (23:00–23:59), high latitude (Tromsø), a UTC offset or longitude estimate in place of a time zone, invalid time zone names, input aliases, and every varga and planetary return
+  - 10 errors (such as a missing required field) and direct function calls (including the ephemeris at 1,000 points from 1900 to 2100 and aspect patterns in over 600 charts)
+  - 48 MCP tool outputs plus the tool list, and 41 REST responses
 - The comparison covers every field, with none removed or ignored. The engine uses "today" to determine the current dasha, luck pillar, Sade Sati and age, so the tests freeze it at `2026-11-25 09:30 UTC`.
   Only the raw floats from the ephemeris functions are rounded, to 10 decimal places, to allow for differences between operating systems' math libraries. The engine's own output is already rounded to 2–5 places.
 - Run `python -m tests.golden.generate` to regenerate the fixtures only when you change a calculation **on purpose**.
@@ -330,8 +358,9 @@ make lint       # ruff format/check + mypy
 - `tests/test_ziwei.py` checks every day of the lunar table both ways, and 240 charts in `tests/iztro_charts.json` against [iztro](https://github.com/SylarLong/iztro) 2.7.1. They are a sample of 12,871 charts compared during development, with no differences. Both sides got the same lunar date, on days when the Korean and Chinese calendars agree.
 - `tests/test_fengshui.py` checks 214 flying star charts and 120 years of life numbers in `tests/fengshui_tables.json`, taken from Wikibooks and skillon.com, and the direction and month rules against texts on Wikisource.
 - `tests/test_qimen.py` checks two complete published charts, and the worked hours and rules of 遁甲演義, 協紀辨方書 and 奇門遁甲統宗.
+- `tests/test_sky.py` checks the sky event modes against `tests/sky_events.json`: 928 positions and 151 event times from JPL Horizons, and 241 eclipses from NASA's catalogs, chosen from 2001–2040 and from the borderline cases of 1601–2200. All 2,877 eclipses in those catalogs were compared during development: none was missing or added, every type and Saros number agreed, and the times differed by 24 seconds at most.
 - `tests/test_mcp_stdio.py` starts the MCP server and checks initialize, tools/list and tools/call with the official client.
-- There is no CI. Run `make lint test` locally. It has passed on Python 3.10, 3.11, 3.12, 3.14 and 3.15.
+- There is no CI. Run `make lint test` locally. It has passed on Python 3.10 to 3.15.
 
 ## Behavior notes
 
@@ -344,6 +373,8 @@ make lint       # ruff format/check + mypy
 Some calculation rules and their sources:
 
 - **Positions**: P. Schlyter's formulas with their perturbation terms, and a fitted orbit for Chiron. The largest differences from JPL Horizons in 1900–2100 are 0.1° for the Moon, 0.8° for Chiron and 0.06° for the Sun and the other planets. Pluto keeps to 0.05° back to 1700. Chiron is not usable before 1900 (up to 20° off).
+- **Sky events**: positions come from VSOP87D for the planets, Meeus's lunar series (ELP-2000/82) and, for Pluto, a fit to JPL Horizons, with light time, aberration and nutation. Largest differences from Horizons in 1600–2200: 9.4″ for the Moon, 5.6″ for Neptune, 4.5″ for Uranus and Mars, less for the others. In time, that is up to 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, an hour for Uranus to Pluto, and 2.5 hours for those before 1700. If two slow planets come within a few arcseconds of an aspect without clearly passing it, an exact hit may be missing or doubled; `closest` still shows it. Charts keep using Schlyter's formulas, so a planet within 0.1° of a sign's edge can be in one sign in a chart and in the next in a date search; the date search is right. Clock times assume the present rotation of the Earth for the future, which may be off by a minute or two by 2100 and by several minutes by 2200.
+- **Eclipses**: found from the distance between the shadow's axis and the Earth's centre (solar) or the Moon (lunar), with the Moon's radius and Danjon's enlargement of the shadow as in NASA's catalogs. Saros numbers follow from the count of lunations.
 - **Returns**: a planetary return is the first time the planet is back at its natal longitude as seen from the Earth. If it turns retrograde there, it passes that point up to three times.
 - **Fixed stars**: J2000 longitudes from the Hipparcos positions, moved by precession to the date of the chart.
 - **Vargas**: D2–D60 follow BPHS chapter 6, verses 5–41. D60 counts from the sign itself. D27 is not included.

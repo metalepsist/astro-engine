@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "computed_on": "2026-11-25",
+    "reliable_years": "1600-2200",
+    "precision_note": "times are UTC. Against JPL Horizons, positions are within 10 arcseconds for the Moon and 6 for the rest; event times within 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and for Uranus, Neptune and Pluto an hour (2.5 hours before 1700), or longer where a slow planet almost stands still. Eclipses are within half a minute of NASA's list. The rotation of the Earth cannot be predicted, so clock times can shift by a minute or two by 2100 and by several minutes by 2200"
+  },
+  "mode": "retrogrades",
+  "retrogrades": {
+    "range": {
+      "start_date": "2026-01-01",
+      "end_date": "2027-12-31"
+    },
+    "count": 6,
+    "retrogrades": [
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2026-02-11 22:12",
+          "sign": "Pisces",
+          "deg": 8.49
+        },
+        "retrograde_start": {
+          "utc": "2026-02-26 06:48",
+          "sign": "Pisces",
+          "deg": 22.56
+        },
+        "retrograde_end": {
+          "utc": "2026-03-20 19:33",
+          "sign": "Pisces",
+          "deg": 8.49
+        },
+        "shadow_end": {
+          "utc": "2026-04-09 11:42",
+          "sign": "Pisces",
+          "deg": 22.56
+        },
+        "retrograde_days": 22.5
+      },
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2026-06-13 00:53",
+          "sign": "Cancer",
+          "deg": 16.31
+        },
+        "retrograde_start": {
+          "utc": "2026-06-29 17:36",
+          "sign": "Cancer",
+          "deg": 26.25
+        },
+        "retrograde_end": {
+          "utc": "2026-07-23 22:58",
+          "sign": "Cancer",
+          "deg": 16.31
+        },
+        "shadow_end": {
+          "utc": "2026-08-07 03:37",
+          "sign": "Cancer",
+          "deg": 26.25
+        },
+        "retrograde_days": 24.2
+      },
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2026-10-04 09:09",
+          "sign": "Scorpio",
+          "deg": 5.03
+        },
+        "retrograde_start": {
+          "utc": "2026-10-24 07:13",
+          "sign": "Scorpio",
+          "deg": 20.97
+        },
+        "retrograde_end": {
+          "utc": "2026-11-13 15:54",
+          "sign": "Scorpio",
+          "deg": 5.03
+        },
+        "shadow_end": {
+          "utc": "2026-11-30 06:16",
+          "sign": "Scorpio",
+          "deg": 20.97
+        },
+        "retrograde_days": 20.4
+      },
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2027-01-25 18:58",
+          "sign": "Aquarius",
+          "deg": 20.92
+        },
+        "retrograde_start": {
+          "utc": "2027-02-09 17:36",
+          "sign": "Pisces",
+          "deg": 5.98
+        },
+        "retrograde_end": {
+          "utc": "2027-03-03 12:32",
+          "sign": "Aquarius",
+          "deg": 20.92
+        },
+        "shadow_end": {
+          "utc": "2027-03-23 14:58",
+          "sign": "Pisces",
+          "deg": 5.98
+        },
+        "retrograde_days": 21.8
+      },
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2027-05-26 06:04",
+          "sign": "Gemini",
+          "deg": 27.46
+        },
+        "retrograde_start": {
+          "utc": "2027-06-10 18:16",
+          "sign": "Cancer",
+          "deg": 6.36
+        },
+        "retrograde_end": {
+          "utc": "2027-07-04 19:40",
+          "sign": "Gemini",
+          "deg": 27.46
+        },
+        "shadow_end": {
+          "utc": "2027-07-19 08:43",
+          "sign": "Cancer",
+          "deg": 6.36
+        },
+        "retrograde_days": 24.1
+      },
+      {
+        "planet": "Mercury",
+        "shadow_start": {
+          "utc": "2027-09-17 07:29",
+          "sign": "Libra",
+          "deg": 19.31
+        },
+        "retrograde_start": {
+          "utc": "2027-10-07 14:37",
+          "sign": "Scorpio",
+          "deg": 4.92
+        },
+        "retrograde_end": {
+          "utc": "2027-10-28 14:11",
+          "sign": "Libra",
+          "deg": 19.31
+        },
+        "shadow_end": {
+          "utc": "2027-11-13 09:55",
+          "sign": "Scorpio",
+          "deg": 4.92
+        },
+        "retrograde_days": 21.0
+      }
+    ]
+  }
+}

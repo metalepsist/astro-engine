@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "computed_on": "2026-11-25",
+    "reliable_years": "1600-2200",
+    "precision_note": "times are UTC. Against JPL Horizons, positions are within 10 arcseconds for the Moon and 6 for the rest; event times within 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and for Uranus, Neptune and Pluto an hour (2.5 hours before 1700), or longer where a slow planet almost stands still. Eclipses are within half a minute of NASA's list. The rotation of the Earth cannot be predicted, so clock times can shift by a minute or two by 2100 and by several minutes by 2200"
+  },
+  "mode": "eclipses",
+  "eclipses": {
+    "range": {
+      "start_date": "2026-11-25",
+      "end_date": "2027-11-25"
+    },
+    "kind": "all",
+    "count": 5,
+    "eclipses": [
+      {
+        "kind": "solar",
+        "type": "annular",
+        "greatest_utc": "2027-02-06 16:00",
+        "sun": {
+          "sign": "Aquarius",
+          "deg": 17.62
+        },
+        "moon": {
+          "sign": "Aquarius",
+          "deg": 17.65
+        },
+        "saros": 131,
+        "gamma": -0.295,
+        "magnitude": 0.928
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-02-20 23:13",
+        "sun": {
+          "sign": "Pisces",
+          "deg": 2.08
+        },
+        "moon": {
+          "sign": "Virgo",
+          "deg": 1.98
+        },
+        "saros": 143,
+        "gamma": -1.049,
+        "magnitude": -0.059,
+        "penumbral_magnitude": 0.925
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-07-18 16:03",
+        "sun": {
+          "sign": "Cancer",
+          "deg": 25.82
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "deg": 25.96
+        },
+        "saros": 110,
+        "gamma": -1.576,
+        "magnitude": -1.068,
+        "penumbral_magnitude": 0.001
+      },
+      {
+        "kind": "solar",
+        "type": "total",
+        "greatest_utc": "2027-08-02 10:07",
+        "sun": {
+          "sign": "Leo",
+          "deg": 9.91
+        },
+        "moon": {
+          "sign": "Leo",
+          "deg": 9.93
+        },
+        "saros": 136,
+        "gamma": 0.142,
+        "magnitude": 1.079
+      },
+      {
+        "kind": "lunar",
+        "type": "penumbral",
+        "greatest_utc": "2027-08-17 07:14",
+        "sun": {
+          "sign": "Leo",
+          "deg": 24.18
+        },
+        "moon": {
+          "sign": "Aquarius",
+          "deg": 24.07
+        },
+        "saros": 148,
+        "gamma": 1.28,
+        "magnitude": -0.525,
+        "penumbral_magnitude": 0.546
+      }
+    ],
+    "note": "For the Earth as a whole: whether an eclipse can be seen from a given place is not computed. Solar magnitude: share of the Sun's diameter covered where the eclipse is greatest, or, if the central line crosses the Earth, the Moon's diameter divided by the Sun's. Lunar magnitude: share of the Moon's diameter in the umbra, below 0 if it stays outside"
+  }
+}

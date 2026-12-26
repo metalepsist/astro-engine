@@ -937,6 +937,44 @@ def get_qimen_chart(
     return _chart({**_person(year, month, day, hour, minute, tz, None), "mode": "qimen"})
 
 
+@mcp.tool()
+def search_dates(start_date: str, end_date: str, conditions: list[dict[str, Any]]) -> str:
+    """
+    When do aspects between moving planets become exact, when does a planet enter and leave a sign, and
+    when do several such conditions hold at once? No birth data. Dates are YYYY-MM-DD (UTC), 1600 to 2200.
+    Each condition is {"planets": ["Uranus", "Pluto"], "aspect": "trine", "orb": 1} (aspect: conjunction,
+    sextile, square, trine, quincunx, opposition or an angle 0-180; orb: up to 10 degrees, default 1) or
+    {"planet": "Pluto", "sign": "Aquarius"}. A single condition may leave out the sign to list every sign.
+    Bodies: Sun, Moon, Mercury to Pluto. Up to 6 conditions; at most 20 years with the Moon, 100 with the
+    Sun or Mercury to Mars, 300 otherwise; at most 200 results. Repeated hits by retrograde are included.
+    """
+    fields = {"start_date": start_date, "end_date": end_date, "conditions": conditions}
+    return _chart({"mode": "date_search", **fields})
+
+
+@mcp.tool()
+def get_eclipses(start_date: str | None = None, end_date: str | None = None, kind: str = "all") -> str:
+    """
+    Solar and lunar eclipses between two dates (YYYY-MM-DD, UTC; default: the coming year): time of greatest
+    eclipse, type, position in the zodiac, Saros number, gamma and magnitude. No birth data.
+    kind: "all", "solar" or "lunar". Years 1600 to 2200, at most 100 years and 200 results at a time.
+    Where an eclipse can be seen is not computed; do not guess it.
+    """
+    return _chart({"mode": "eclipses", "start_date": start_date, "end_date": end_date, "kind": kind})
+
+
+@mcp.tool()
+def get_retrogrades(
+    planet: str | None = None, start_date: str | None = None, end_date: str | None = None
+) -> str:
+    """
+    Retrograde periods of Mercury to Pluto (or of one planet) between two dates (YYYY-MM-DD, UTC; default:
+    the coming year): start and end with zodiac positions, and the shadow before and after. No birth data.
+    Years 1600 to 2200, at most 200 results.
+    """
+    return _chart({"mode": "retrogrades", "planet": planet, "start_date": start_date, "end_date": end_date})
+
+
 def main() -> None:
     """Console entry point: serve over the transport named by ``ASTRO_MCP_TRANSPORT``."""
     transport = os.environ.get("ASTRO_MCP_TRANSPORT", "stdio").lower()

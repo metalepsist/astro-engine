@@ -33,6 +33,7 @@ from .inputs import normalize_birth, to_utc
 from .planets import dignity_western
 from .profile import MODES, calculate_full_profile, event_chart
 from .qimen.chart import qimen_chart
+from .sky.events import date_search, eclipse_list, retrograde_table
 from .tibetan.chart import TibetanBirth, tibetan_chart, tibetan_year
 from .tibetan.relationships import tibetan_compatibility
 from .tibetan.timing import tibetan_year_reading
@@ -93,8 +94,10 @@ __all__ = [
     "composite_chart",
     "compute_arabic_parts",
     "compute_aspects",
+    "date_search",
     "detect_aspect_patterns",
     "dignity_western",
+    "eclipse_list",
     "equal_houses",
     "event_chart",
     "fixed_star_conjunctions",
@@ -122,6 +125,7 @@ __all__ = [
     "planetary_return",
     "purple_white",
     "qimen_chart",
+    "retrograde_table",
     "secondary_progressions",
     "sign_of",
     "solar_return",

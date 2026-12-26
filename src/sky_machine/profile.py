@@ -17,6 +17,7 @@ from .fengshui.flying_stars import flying_star_chart
 from .fengshui.purple_white import purple_white
 from .inputs import BirthData, gender_of, local_datetime, normalize_birth, parse_datetime, to_utc
 from .qimen.chart import qimen_chart
+from .sky import events as sky
 from .tibetan.chart import TibetanBirth, tibetan_chart
 from .tibetan.relationships import tibetan_compatibility
 from .tibetan.timing import tibetan_year_reading
@@ -384,7 +385,7 @@ def _mode_natal(b: _Birth, result: dict[str, Any]) -> None:
             result.setdefault("extras_errors", {})["vedic"] = repr(e)
 
 
-MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
+_BIRTH_MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "natal": _mode_natal,
     "transit": _mode_transit,
     "synastry": _mode_synastry,
@@ -415,18 +416,40 @@ MODES: dict[str, Callable[[_Birth, dict[str, Any]], None]] = {
     "qimen": _mode_qimen,
 }
 
+#: Modes about the sky alone. They read their own fields and need no birth data.
+SKY_MODES: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
+    "date_search": sky.date_search,
+    "eclipses": sky.eclipse_list,
+    "retrogrades": sky.retrograde_table,
+}
+
+#: Every mode, by name.
+MODES: dict[str, Callable[..., Any]] = {**_BIRTH_MODES, **SKY_MODES}
+
 
 def calculate_full_profile(data: BirthData) -> dict[str, Any]:
     """Run ``data["mode"]`` (default ``"natal"``; an unknown mode falls back
     to natal, and the result then has ``mode_error`` and ``supported_modes``).
+    The modes in :data:`SKY_MODES` take no birth data.
 
     ``data`` is normalised in place (see :func:`~sky_machine.inputs.normalize_birth`).
     The clock is pinned for the duration of the call so every "current"
     flag in one result refers to the same instant.
     """
     with clock.frozen(clock.now()) as today:
-        data = normalize_birth(data)
         mode = data.get("mode", "natal")
+        if mode in SKY_MODES:
+            return {
+                "_meta": {
+                    "engine_backend": "builtin",
+                    "computed_on": today.strftime("%Y-%m-%d"),
+                    "reliable_years": sky.RELIABLE_YEARS,
+                    "precision_note": sky.PRECISION_NOTE,
+                },
+                "mode": mode,
+                mode: SKY_MODES[mode](data),
+            }
+        data = normalize_birth(data)
         birth_utc, tinfo = to_utc(data)
         jd = julian_day(birth_utc)
         lat = data.get("lat", 0.0)
@@ -459,5 +482,5 @@ def calculate_full_profile(data: BirthData) -> dict[str, Any]:
         if mode not in MODES:
             result["mode_error"] = f"unsupported mode: {mode!r}; this is a natal chart"
             result["supported_modes"] = list(MODES)
-        MODES.get(mode, _mode_natal)(b, result)
+        _BIRTH_MODES.get(mode, _mode_natal)(b, result)
         return result

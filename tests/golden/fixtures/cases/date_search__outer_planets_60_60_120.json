@@ -1,0 +1,688 @@
+{
+  "_meta": {
+    "engine_backend": "builtin",
+    "computed_on": "2026-11-25",
+    "reliable_years": "1600-2200",
+    "precision_note": "times are UTC. Against JPL Horizons, positions are within 10 arcseconds for the Moon and 6 for the rest; event times within 2 minutes for the Moon to Mars, 20 for Jupiter and Saturn, and for Uranus, Neptune and Pluto an hour (2.5 hours before 1700), or longer where a slow planet almost stands still. Eclipses are within half a minute of NASA's list. The rotation of the Earth cannot be predicted, so clock times can shift by a minute or two by 2100 and by several minutes by 2200"
+  },
+  "mode": "date_search",
+  "date_search": {
+    "range": {
+      "start_date": "2025-01-01",
+      "end_date": "2029-12-31"
+    },
+    "conditions": [
+      {
+        "planets": [
+          "Uranus",
+          "Neptune"
+        ],
+        "aspect": "sextile",
+        "angle": 60.0,
+        "orb": 2.0,
+        "exact": [
+          {
+            "utc": "2025-08-29 01:01",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 1.43,
+                "retrograde": false
+              },
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 1.43,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2025-11-20 13:46",
+            "positions": {
+              "Uranus": {
+                "sign": "Taurus",
+                "deg": 29.48,
+                "retrograde": true
+              },
+              "Neptune": {
+                "sign": "Pisces",
+                "deg": 29.48,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2026-07-15 21:05",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 4.39,
+                "retrograde": false
+              },
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 4.39,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2027-01-15 08:51",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 1.93,
+                "retrograde": true
+              },
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 1.93,
+                "retrograde": false
+              }
+            }
+          },
+          {
+            "utc": "2027-06-06 10:45",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 6.35,
+                "retrograde": false
+              },
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 6.35,
+                "retrograde": false
+              }
+            }
+          }
+        ],
+        "within_orb": [
+          {
+            "start_utc": "2025-07-11 03:09",
+            "end_utc": "2026-01-12 07:47",
+            "days": 185.2,
+            "closest": {
+              "utc": "2025-08-29 01:01",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2026-05-31 22:29",
+            "end_utc": "2026-09-01 08:16",
+            "days": 92.4,
+            "closest": {
+              "utc": "2026-07-15 21:05",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2026-11-25 07:20",
+            "end_utc": "2027-07-20 01:02",
+            "days": 236.7,
+            "closest": {
+              "utc": "2027-01-15 08:51",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2028-01-19 02:46",
+            "end_utc": "2028-06-10 06:09",
+            "days": 143.1,
+            "closest": {
+              "utc": "2028-03-30 11:59",
+              "orb": 0.38
+            }
+          }
+        ],
+        "closest": {
+          "utc": "2026-07-15 21:05",
+          "orb": 0.0,
+          "positions": {
+            "Uranus": {
+              "sign": "Gemini",
+              "deg": 4.39,
+              "retrograde": false
+            },
+            "Neptune": {
+              "sign": "Aries",
+              "deg": 4.39,
+              "retrograde": true
+            }
+          }
+        }
+      },
+      {
+        "planets": [
+          "Neptune",
+          "Pluto"
+        ],
+        "aspect": "sextile",
+        "angle": 60.0,
+        "orb": 2.0,
+        "exact": [
+          {
+            "utc": "2026-07-25 04:30",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 4.33,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 4.33,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2026-09-16 03:06",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 3.27,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 3.27,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2027-06-28 23:23",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 6.62,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 6.62,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2027-10-16 15:15",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 4.74,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 4.74,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2028-06-09 03:55",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 8.61,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 8.61,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2028-11-08 02:18",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 6.5,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 6.5,
+                "retrograde": false
+              }
+            }
+          },
+          {
+            "utc": "2029-05-22 18:42",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 10.42,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 10.42,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2029-11-30 21:48",
+            "positions": {
+              "Neptune": {
+                "sign": "Aries",
+                "deg": 8.42,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 8.42,
+                "retrograde": false
+              }
+            }
+          }
+        ],
+        "within_orb": [
+          {
+            "start_utc": "2025-05-24 20:40",
+            "end_utc": "2025-11-13 02:29",
+            "days": 172.2,
+            "closest": {
+              "utc": "2025-08-18 13:46",
+              "orb": 0.36
+            }
+          },
+          {
+            "start_utc": "2026-05-09 04:47",
+            "end_utc": "2026-12-04 13:05",
+            "days": 209.3,
+            "closest": {
+              "utc": "2026-07-25 04:30",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2027-04-21 21:42",
+            "end_utc": "2027-12-30 08:36",
+            "days": 252.5,
+            "closest": {
+              "utc": "2027-10-16 15:15",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2028-03-29 20:33",
+            "end_utc": "2030-01-01 00:00",
+            "days": 642.1,
+            "continues": true,
+            "closest": {
+              "utc": "2028-06-09 03:55",
+              "orb": 0.0
+            }
+          }
+        ],
+        "closest": {
+          "utc": "2026-07-25 04:30",
+          "orb": 0.0,
+          "positions": {
+            "Neptune": {
+              "sign": "Aries",
+              "deg": 4.33,
+              "retrograde": true
+            },
+            "Pluto": {
+              "sign": "Aquarius",
+              "deg": 4.33,
+              "retrograde": true
+            }
+          }
+        }
+      },
+      {
+        "planets": [
+          "Uranus",
+          "Pluto"
+        ],
+        "aspect": "trine",
+        "angle": 120.0,
+        "orb": 2.0,
+        "exact": [
+          {
+            "utc": "2026-07-18 04:52",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 4.49,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 4.49,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29 11:13",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 3.52,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 3.52,
+                "retrograde": false
+              }
+            }
+          },
+          {
+            "utc": "2027-06-15 08:18",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 6.86,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 6.86,
+                "retrograde": true
+              }
+            }
+          },
+          {
+            "utc": "2028-01-13 06:31",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 6.33,
+                "retrograde": true
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 6.33,
+                "retrograde": false
+              }
+            }
+          },
+          {
+            "utc": "2028-05-10 03:12",
+            "positions": {
+              "Uranus": {
+                "sign": "Gemini",
+                "deg": 8.82,
+                "retrograde": false
+              },
+              "Pluto": {
+                "sign": "Aquarius",
+                "deg": 8.82,
+                "retrograde": true
+              }
+            }
+          }
+        ],
+        "within_orb": [
+          {
+            "start_utc": "2025-07-23 05:25",
+            "end_utc": "2025-11-16 21:39",
+            "days": 116.7,
+            "closest": {
+              "utc": "2025-09-19 11:54",
+              "orb": 0.12
+            }
+          },
+          {
+            "start_utc": "2026-06-19 08:25",
+            "end_utc": "2026-08-27 02:12",
+            "days": 68.7,
+            "closest": {
+              "utc": "2026-07-18 04:52",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2026-10-20 02:48",
+            "end_utc": "2026-12-31 04:08",
+            "days": 72.1,
+            "closest": {
+              "utc": "2026-11-29 11:13",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2027-05-16 23:46",
+            "end_utc": "2027-07-13 05:47",
+            "days": 57.3,
+            "closest": {
+              "utc": "2027-06-15 08:18",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2027-12-12 04:11",
+            "end_utc": "2028-06-09 19:06",
+            "days": 180.6,
+            "closest": {
+              "utc": "2028-05-10 03:12",
+              "orb": 0.0
+            }
+          },
+          {
+            "start_utc": "2029-01-27 04:24",
+            "end_utc": "2029-05-02 08:44",
+            "days": 95.2,
+            "closest": {
+              "utc": "2029-03-15 15:24",
+              "orb": 0.78
+            }
+          }
+        ],
+        "closest": {
+          "utc": "2028-05-10 03:12",
+          "orb": 0.0,
+          "positions": {
+            "Uranus": {
+              "sign": "Gemini",
+              "deg": 8.82,
+              "retrograde": false
+            },
+            "Pluto": {
+              "sign": "Aquarius",
+              "deg": 8.82,
+              "retrograde": true
+            }
+          }
+        }
+      },
+      {
+        "planet": "Pluto",
+        "sign": "Aquarius",
+        "stays": [
+          {
+            "sign": "Aquarius",
+            "start_utc": "2025-01-01 00:00",
+            "end_utc": "2030-01-01 00:00",
+            "days": 1826.0,
+            "began_earlier": true,
+            "continues": true
+          }
+        ],
+        "total_days": 1826.0
+      }
+    ],
+    "all_conditions": [
+      {
+        "start_utc": "2025-07-23 05:25",
+        "end_utc": "2025-11-13 02:29",
+        "days": 112.9,
+        "tightest": {
+          "utc": "2025-08-29 01:01",
+          "orbs": [
+            {
+              "planets": [
+                "Uranus",
+                "Neptune"
+              ],
+              "aspect": "sextile",
+              "orb": 0.0
+            },
+            {
+              "planets": [
+                "Neptune",
+                "Pluto"
+              ],
+              "aspect": "sextile",
+              "orb": 0.39
+            },
+            {
+              "planets": [
+                "Uranus",
+                "Pluto"
+              ],
+              "aspect": "trine",
+              "orb": 0.39
+            }
+          ]
+        }
+      },
+      {
+        "start_utc": "2026-06-19 08:25",
+        "end_utc": "2026-08-27 02:12",
+        "days": 68.7,
+        "tightest": {
+          "utc": "2026-07-18 04:52",
+          "orbs": [
+            {
+              "planets": [
+                "Uranus",
+                "Neptune"
+              ],
+              "aspect": "sextile",
+              "orb": 0.11
+            },
+            {
+              "planets": [
+                "Neptune",
+                "Pluto"
+              ],
+              "aspect": "sextile",
+              "orb": 0.11
+            },
+            {
+              "planets": [
+                "Uranus",
+                "Pluto"
+              ],
+              "aspect": "trine",
+              "orb": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "start_utc": "2026-11-25 07:20",
+        "end_utc": "2026-12-04 13:05",
+        "days": 9.2,
+        "tightest": {
+          "utc": "2026-11-29 11:13",
+          "orbs": [
+            {
+              "planets": [
+                "Uranus",
+                "Neptune"
+              ],
+              "aspect": "sextile",
+              "orb": 1.86
+            },
+            {
+              "planets": [
+                "Neptune",
+                "Pluto"
+              ],
+              "aspect": "sextile",
+              "orb": 1.86
+            },
+            {
+              "planets": [
+                "Uranus",
+                "Pluto"
+              ],
+              "aspect": "trine",
+              "orb": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "start_utc": "2027-05-16 23:46",
+        "end_utc": "2027-07-13 05:47",
+        "days": 57.3,
+        "tightest": {
+          "utc": "2027-06-15 08:18",
+          "orbs": [
+            {
+              "planets": [
+                "Uranus",
+                "Neptune"
+              ],
+              "aspect": "sextile",
+              "orb": 0.37
+            },
+            {
+              "planets": [
+                "Neptune",
+                "Pluto"
+              ],
+              "aspect": "sextile",
+              "orb": 0.37
+            },
+            {
+              "planets": [
+                "Uranus",
+                "Pluto"
+              ],
+              "aspect": "trine",
+              "orb": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "start_utc": "2028-03-29 20:33",
+        "end_utc": "2028-06-09 19:06",
+        "days": 71.9,
+        "tightest": {
+          "utc": "2028-05-10 03:12",
+          "orbs": [
+            {
+              "planets": [
+                "Uranus",
+                "Neptune"
+              ],
+              "aspect": "sextile",
+              "orb": 0.93
+            },
+            {
+              "planets": [
+                "Neptune",
+                "Pluto"
+              ],
+              "aspect": "sextile",
+              "orb": 0.93
+            },
+            {
+              "planets": [
+                "Uranus",
+                "Pluto"
+              ],
+              "aspect": "trine",
+              "orb": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
