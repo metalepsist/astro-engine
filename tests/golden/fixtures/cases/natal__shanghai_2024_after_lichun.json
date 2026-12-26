@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -110,8 +110,8 @@
         },
         "Jupiter": {
           "sign": "Taurus",
-          "deg_in_sign": 7.658,
-          "abs_lon": 37.658,
+          "deg_in_sign": 7.657,
+          "abs_lon": 37.657,
           "house": 10,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -119,8 +119,8 @@
         },
         "Saturn": {
           "sign": "Pisces",
-          "deg_in_sign": 6.844,
-          "abs_lon": 336.844,
+          "deg_in_sign": 6.84,
+          "abs_lon": 336.84,
           "house": 8,
           "retrograde": false,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -146,8 +146,8 @@
         },
         "Pluto": {
           "sign": "Aquarius",
-          "deg_in_sign": 0.054,
-          "abs_lon": 300.054,
+          "deg_in_sign": 0.463,
+          "abs_lon": 300.463,
           "house": 7,
           "retrograde": false,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -173,8 +173,8 @@
         },
         "Chiron": {
           "sign": "Aries",
-          "deg_in_sign": 21.012,
-          "abs_lon": 21.012,
+          "deg_in_sign": 16.088,
+          "abs_lon": 16.088,
           "house": 9,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -248,8 +248,17 @@
           "a": "Jupiter",
           "b": "Saturn",
           "aspect": "sextile",
-          "orb": 0.81,
-          "exact_sep": 60.81,
+          "orb": 0.82,
+          "exact_sep": 60.82,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Moon",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 1.42,
+          "exact_sep": 58.58,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -257,18 +266,9 @@
           "a": "Mercury",
           "b": "Pluto",
           "aspect": "conjunction",
-          "orb": 1.26,
-          "exact_sep": 1.26,
+          "orb": 1.67,
+          "exact_sep": 1.67,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
-          "applying": null
-        },
-        {
-          "a": "Moon",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 1.83,
-          "exact_sep": 58.17,
-          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -335,15 +335,6 @@
           "applying": null
         },
         {
-          "a": "Neptune",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 4.18,
-          "exact_sep": 55.82,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
           "a": "Venus",
           "b": "North Node",
           "aspect": "square",
@@ -359,6 +350,15 @@
           "orb": 4.27,
           "exact_sep": 124.27,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Neptune",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 4.59,
+          "exact_sep": 55.41,
+          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -392,8 +392,8 @@
           "a": "Mars",
           "b": "Pluto",
           "aspect": "conjunction",
-          "orb": 6.82,
-          "exact_sep": 6.82,
+          "orb": 7.23,
+          "exact_sep": 7.23,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         }
@@ -517,8 +517,8 @@
         },
         "Saturn": {
           "sign": "Aquarius",
-          "deg_in_sign": 12.655,
-          "abs_lon": 312.655,
+          "deg_in_sign": 12.651,
+          "abs_lon": 312.651,
           "house": 8,
           "retrograde": false,
           "rashi_lord": "Saturn",
@@ -1032,9 +1032,9 @@
       "meaning": "Love nature, romantic destiny, capacity for intimacy"
     },
     "Pars Fidei": {
-      "longitude": 47.034,
+      "longitude": 47.038,
       "sign": "Taurus",
-      "degree_in_sign": 17.03,
+      "degree_in_sign": 17.04,
       "sect_used": "day",
       "meaning": "Faith, religion, philosophical convictions, trust"
     },
@@ -1046,7 +1046,7 @@
       "meaning": "Health vulnerabilities, physical constitution"
     },
     "Pars Magistrix": {
-      "longitude": 224.575,
+      "longitude": 224.574,
       "sign": "Scorpio",
       "degree_in_sign": 14.57,
       "sect_used": "day",
@@ -1067,16 +1067,16 @@
       "meaning": "Sisters, close female friends, feminine bonds"
     },
     "Pars Fratris": {
-      "longitude": 202.807,
+      "longitude": 202.81,
       "sign": "Libra",
       "degree_in_sign": 22.81,
       "sect_used": "day",
       "meaning": "Brothers, close male friends, masculine bonds"
     },
     "Pars Nuptiae": {
-      "longitude": 90.014,
+      "longitude": 90.018,
       "sign": "Cancer",
-      "degree_in_sign": 0.01,
+      "degree_in_sign": 0.02,
       "sect_used": "day",
       "meaning": "Marriage, committed partnerships, vows"
     }
@@ -1292,16 +1292,16 @@
       },
       "Jupiter": {
         "sign": "Leo",
-        "deg_in_sign": 1.22,
-        "abs_lon": 121.216,
+        "deg_in_sign": 1.21,
+        "abs_lon": 121.209,
         "rashi_lord": "Sun",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Saturn": {
         "sign": "Capricorn",
-        "deg_in_sign": 23.89,
-        "abs_lon": 293.892,
+        "deg_in_sign": 23.86,
+        "abs_lon": 293.858,
         "rashi_lord": "Saturn",
         "vargottama": false,
         "vargottama_note": ""

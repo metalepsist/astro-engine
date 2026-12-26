@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -95,23 +95,23 @@
         "dignity": ""
       },
       "Jupiter": {
-        "longitude": 215.368,
+        "longitude": 215.382,
         "sign": "Scorpio",
-        "degree_in_sign": 5.37,
+        "degree_in_sign": 5.38,
         "house": 7,
         "retrograde": true,
         "dignity": ""
       },
       "Saturn": {
-        "longitude": 8.648,
+        "longitude": 8.659,
         "sign": "Aries",
-        "degree_in_sign": 8.65,
+        "degree_in_sign": 8.66,
         "house": 12,
         "retrograde": false,
         "dignity": "fall"
       },
       "Uranus": {
-        "longitude": 237.695,
+        "longitude": 237.696,
         "sign": "Scorpio",
         "degree_in_sign": 27.7,
         "house": 7,
@@ -127,9 +127,9 @@
         "dignity": ""
       },
       "Pluto": {
-        "longitude": 205.868,
+        "longitude": 204.92,
         "sign": "Libra",
-        "degree_in_sign": 25.87,
+        "degree_in_sign": 24.92,
         "house": 6,
         "retrograde": false,
         "dignity": ""
@@ -151,11 +151,11 @@
         "dignity": ""
       },
       "Chiron": {
-        "longitude": 87.109,
+        "longitude": 73.151,
         "sign": "Gemini",
-        "degree_in_sign": 27.11,
+        "degree_in_sign": 13.15,
         "house": 2,
-        "retrograde": false,
+        "retrograde": true,
         "dignity": ""
       }
     },
@@ -235,9 +235,18 @@
         "a": "Venus",
         "b": "Saturn",
         "aspect": "trine",
-        "orb": 0.77,
-        "exact_sep": 120.77,
+        "orb": 0.76,
+        "exact_sep": 120.76,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Neptune",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 1.37,
+        "exact_sep": 58.63,
+        "meaning": "opportunity, cooperation if acted on",
         "applying": null
       },
       {
@@ -277,15 +286,6 @@
         "applying": null
       },
       {
-        "a": "Neptune",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 2.32,
-        "exact_sep": 57.68,
-        "meaning": "opportunity, cooperation if acted on",
-        "applying": null
-      },
-      {
         "a": "Mercury",
         "b": "Venus",
         "aspect": "sextile",
@@ -298,8 +298,8 @@
         "a": "Venus",
         "b": "Jupiter",
         "aspect": "square",
-        "orb": 4.05,
-        "exact_sep": 85.95,
+        "orb": 4.04,
+        "exact_sep": 85.96,
         "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },
@@ -307,9 +307,18 @@
         "a": "Mercury",
         "b": "Saturn",
         "aspect": "opposition",
-        "orb": 4.34,
-        "exact_sep": 175.66,
+        "orb": 4.33,
+        "exact_sep": 175.67,
         "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Pluto",
+        "b": "North Node",
+        "aspect": "square",
+        "orb": 5.61,
+        "exact_sep": 84.39,
+        "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },
       {
@@ -327,15 +336,6 @@
         "aspect": "square",
         "orb": 6.32,
         "exact_sep": 96.32,
-        "meaning": "friction, drive, growth forced through struggle",
-        "applying": null
-      },
-      {
-        "a": "Pluto",
-        "b": "North Node",
-        "aspect": "square",
-        "orb": 6.56,
-        "exact_sep": 83.44,
         "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       }

@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -109,8 +109,8 @@
       },
       "Jupiter": {
         "sign": "Taurus",
-        "deg_in_sign": 9.89,
-        "abs_lon": 39.89,
+        "deg_in_sign": 9.9,
+        "abs_lon": 39.9,
         "house": 1,
         "retrograde": false,
         "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -118,8 +118,8 @@
       },
       "Saturn": {
         "sign": "Taurus",
-        "deg_in_sign": 15.869,
-        "abs_lon": 45.869,
+        "deg_in_sign": 15.854,
+        "abs_lon": 45.854,
         "house": 1,
         "retrograde": false,
         "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -145,10 +145,10 @@
       },
       "Pluto": {
         "sign": "Sagittarius",
-        "deg_in_sign": 11.153,
-        "abs_lon": 251.153,
+        "deg_in_sign": 12.791,
+        "abs_lon": 252.791,
         "house": 8,
-        "retrograde": false,
+        "retrograde": true,
         "archetype": "transformation, power, death/rebirth, shadow, obsession",
         "dignity": ""
       },
@@ -171,11 +171,11 @@
         "dignity": ""
       },
       "Chiron": {
-        "sign": "Capricorn",
-        "deg_in_sign": 4.451,
-        "abs_lon": 274.451,
-        "house": 9,
-        "retrograde": false,
+        "sign": "Sagittarius",
+        "deg_in_sign": 16.88,
+        "abs_lon": 256.88,
+        "house": 8,
+        "retrograde": true,
         "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
         "dignity": ""
       }
@@ -256,36 +256,27 @@
         "a": "Mars",
         "b": "Jupiter",
         "aspect": "conjunction",
-        "orb": 1.07,
-        "exact_sep": 1.07,
+        "orb": 1.08,
+        "exact_sep": 1.08,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
         "applying": null
       },
       {
-        "a": "Jupiter",
+        "a": "Sun",
         "b": "Pluto",
-        "aspect": "quincunx",
-        "orb": 1.26,
-        "exact_sep": 148.74,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+        "aspect": "trine",
+        "orb": 1.86,
+        "exact_sep": 121.86,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
         "applying": null
       },
       {
         "a": "Mercury",
         "b": "Saturn",
         "aspect": "sextile",
-        "orb": 1.85,
-        "exact_sep": 58.15,
+        "orb": 1.86,
+        "exact_sep": 58.14,
         "meaning": "opportunity, cooperation if acted on",
-        "applying": null
-      },
-      {
-        "a": "Mars",
-        "b": "Pluto",
-        "aspect": "quincunx",
-        "orb": 2.33,
-        "exact_sep": 147.67,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
         "applying": null
       },
       {
@@ -298,6 +289,15 @@
         "applying": null
       },
       {
+        "a": "Jupiter",
+        "b": "Pluto",
+        "aspect": "quincunx",
+        "orb": 2.89,
+        "exact_sep": 147.11,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+        "applying": null
+      },
+      {
         "a": "Venus",
         "b": "North Node",
         "aspect": "trine",
@@ -307,20 +307,11 @@
         "applying": null
       },
       {
-        "a": "Sun",
-        "b": "Pluto",
-        "aspect": "trine",
-        "orb": 3.5,
-        "exact_sep": 123.5,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-        "applying": null
-      },
-      {
         "a": "Jupiter",
         "b": "Neptune",
         "aspect": "square",
-        "orb": 3.64,
-        "exact_sep": 93.64,
+        "orb": 3.65,
+        "exact_sep": 93.65,
         "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },
@@ -328,35 +319,26 @@
         "a": "Saturn",
         "b": "Uranus",
         "aspect": "square",
-        "orb": 3.92,
-        "exact_sep": 86.08,
+        "orb": 3.94,
+        "exact_sep": 86.06,
         "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },
       {
-        "a": "Moon",
+        "a": "Mercury",
         "b": "Pluto",
-        "aspect": "trine",
-        "orb": 4.77,
-        "exact_sep": 115.23,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-        "applying": null
-      },
-      {
-        "a": "Neptune",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 4.9,
-        "exact_sep": 55.1,
-        "meaning": "opportunity, cooperation if acted on",
+        "aspect": "square",
+        "orb": 4.93,
+        "exact_sep": 94.93,
+        "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },
       {
         "a": "Jupiter",
         "b": "Saturn",
         "aspect": "conjunction",
-        "orb": 5.98,
-        "exact_sep": 5.98,
+        "orb": 5.95,
+        "exact_sep": 5.95,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
         "applying": null
       },
@@ -379,20 +361,20 @@
         "applying": null
       },
       {
-        "a": "Mercury",
+        "a": "Moon",
         "b": "Pluto",
-        "aspect": "square",
-        "orb": 6.57,
-        "exact_sep": 96.57,
-        "meaning": "friction, drive, growth forced through struggle",
+        "aspect": "trine",
+        "orb": 6.41,
+        "exact_sep": 113.59,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
         "applying": null
       },
       {
         "a": "Mars",
         "b": "Saturn",
         "aspect": "conjunction",
-        "orb": 7.05,
-        "exact_sep": 7.05,
+        "orb": 7.03,
+        "exact_sep": 7.03,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
         "applying": null
       }

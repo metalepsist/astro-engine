@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -123,29 +123,29 @@
       "themes": "expansion, luck, faith, higher learning, travel, opportunity"
     },
     "Saturn": {
-      "mc_longitude": 257.77,
-      "ic_longitude": 77.77,
+      "mc_longitude": 257.8,
+      "ic_longitude": 77.8,
       "ascendant_band": {
-        "longitude": 257.77,
-        "latitude_hint_deg": -19.78,
+        "longitude": 257.8,
+        "latitude_hint_deg": -19.79,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 77.77,
-        "latitude_hint_deg": 19.78
+        "longitude": 77.8,
+        "latitude_hint_deg": 19.79
       },
       "themes": "discipline, restriction, hard work, karma, time, loneliness"
     },
     "Uranus": {
-      "mc_longitude": 276.54,
-      "ic_longitude": 96.54,
+      "mc_longitude": 276.55,
+      "ic_longitude": 96.55,
       "ascendant_band": {
-        "longitude": 276.54,
+        "longitude": 276.55,
         "latitude_hint_deg": -22.71,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 96.54,
+        "longitude": 96.55,
         "latitude_hint_deg": 22.71
       },
       "themes": "sudden change, awakening, freedom, disruption, innovation"
@@ -165,16 +165,16 @@
       "themes": "dreams, dissolution, spirituality, escapism, confusion"
     },
     "Pluto": {
-      "mc_longitude": 234.17,
-      "ic_longitude": 54.17,
+      "mc_longitude": 234.35,
+      "ic_longitude": 54.35,
       "ascendant_band": {
-        "longitude": 234.17,
-        "latitude_hint_deg": -13.09,
+        "longitude": 234.35,
+        "latitude_hint_deg": -13.16,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 54.17,
-        "latitude_hint_deg": 13.09
+        "longitude": 54.35,
+        "latitude_hint_deg": 13.16
       },
       "themes": "transformation, power, death/rebirth, obsession, shadow"
     },
@@ -207,16 +207,16 @@
       "themes": "past life, comfort zone, release, innate skill"
     },
     "Chiron": {
-      "mc_longitude": 106.44,
-      "ic_longitude": 286.44,
+      "mc_longitude": 93.7,
+      "ic_longitude": 273.7,
       "ascendant_band": {
-        "longitude": 106.44,
-        "latitude_hint_deg": 23.35,
+        "longitude": 93.7,
+        "latitude_hint_deg": 22.41,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 286.44,
-        "latitude_hint_deg": -23.35
+        "longitude": 273.7,
+        "latitude_hint_deg": -22.41
       },
       "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
     }

@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -39,7 +39,7 @@
       "subject": "(unnamed event)",
       "kind": "event",
       "moment_utc": "1990-06-21 10:00",
-      "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+      "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
     },
     "subject": "(unnamed event)",
     "moment": {
@@ -137,8 +137,8 @@
         },
         "Saturn": {
           "sign": "Capricorn",
-          "deg_in_sign": 23.654,
-          "abs_lon": 293.654,
+          "deg_in_sign": 23.648,
+          "abs_lon": 293.648,
           "house": 5,
           "retrograde": true,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -146,8 +146,8 @@
         },
         "Uranus": {
           "sign": "Capricorn",
-          "deg_in_sign": 7.922,
-          "abs_lon": 277.922,
+          "deg_in_sign": 7.92,
+          "abs_lon": 277.92,
           "house": 5,
           "retrograde": true,
           "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -164,10 +164,10 @@
         },
         "Pluto": {
           "sign": "Scorpio",
-          "deg_in_sign": 16.712,
-          "abs_lon": 226.712,
+          "deg_in_sign": 15.288,
+          "abs_lon": 225.288,
           "house": 3,
-          "retrograde": false,
+          "retrograde": true,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
           "dignity": ""
         },
@@ -190,10 +190,10 @@
           "dignity": ""
         },
         "Chiron": {
-          "sign": "Leo",
-          "deg_in_sign": 3.214,
-          "abs_lon": 123.214,
-          "house": 12,
+          "sign": "Cancer",
+          "deg_in_sign": 16.479,
+          "abs_lon": 106.479,
+          "house": 11,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
           "dignity": ""
@@ -263,21 +263,12 @@
       },
       "aspects": [
         {
-          "a": "Mercury",
+          "a": "Mars",
           "b": "Pluto",
           "aspect": "quincunx",
-          "orb": 0.08,
-          "exact_sep": 150.08,
+          "orb": 0.02,
+          "exact_sep": 149.98,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
-          "applying": null
-        },
-        {
-          "a": "Jupiter",
-          "b": "Pluto",
-          "aspect": "trine",
-          "orb": 0.46,
-          "exact_sep": 119.54,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {
@@ -291,6 +282,15 @@
         },
         {
           "a": "Mercury",
+          "b": "Pluto",
+          "aspect": "quincunx",
+          "orb": 1.34,
+          "exact_sep": 148.66,
+          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+          "applying": null
+        },
+        {
+          "a": "Mercury",
           "b": "Mars",
           "aspect": "sextile",
           "orb": 1.36,
@@ -300,20 +300,29 @@
         },
         {
           "a": "Mars",
-          "b": "Pluto",
-          "aspect": "quincunx",
-          "orb": 1.45,
-          "exact_sep": 148.55,
-          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
-          "applying": null
-        },
-        {
-          "a": "Mars",
           "b": "Neptune",
           "aspect": "square",
           "orb": 1.71,
           "exact_sep": 91.71,
           "meaning": "friction, drive, growth forced through struggle",
+          "applying": null
+        },
+        {
+          "a": "Neptune",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 1.73,
+          "exact_sep": 58.27,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Jupiter",
+          "b": "Pluto",
+          "aspect": "trine",
+          "orb": 1.88,
+          "exact_sep": 118.12,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {
@@ -329,8 +338,8 @@
           "a": "Venus",
           "b": "Saturn",
           "aspect": "trine",
-          "orb": 2.1,
-          "exact_sep": 122.1,
+          "orb": 2.11,
+          "exact_sep": 122.11,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
@@ -341,15 +350,6 @@
           "orb": 2.6,
           "exact_sep": 152.6,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
-          "applying": null
-        },
-        {
-          "a": "Neptune",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 3.16,
-          "exact_sep": 56.84,
-          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -374,9 +374,18 @@
           "a": "Uranus",
           "b": "Neptune",
           "aspect": "conjunction",
-          "orb": 5.63,
-          "exact_sep": 5.63,
+          "orb": 5.64,
+          "exact_sep": 5.64,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
+          "applying": null
+        },
+        {
+          "a": "Pluto",
+          "b": "North Node",
+          "aspect": "square",
+          "orb": 5.91,
+          "exact_sep": 84.09,
+          "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
         {
@@ -433,7 +442,7 @@
       },
       "atmakaraka": {
         "planet": "Saturn",
-        "deg": 29.934,
+        "deg": 29.928,
         "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
       },
       "sade_sati": {
@@ -518,8 +527,8 @@
         },
         "Saturn": {
           "sign": "Sagittarius",
-          "deg_in_sign": 29.934,
-          "abs_lon": 269.934,
+          "deg_in_sign": 29.928,
+          "abs_lon": 269.928,
           "house": 4,
           "retrograde": true,
           "rashi_lord": "Jupiter",

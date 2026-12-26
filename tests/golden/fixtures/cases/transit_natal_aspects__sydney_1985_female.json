@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -76,6 +76,16 @@
         "meaning": "friction, drive, growth forced through struggle"
       },
       {
+        "transit_planet": "Pluto",
+        "natal_planet": "Pluto",
+        "aspect": "square",
+        "orb": 1.4,
+        "applying": false,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
         "transit_planet": "Neptune",
         "natal_planet": "Neptune",
         "aspect": "square",
@@ -96,6 +106,16 @@
         "meaning": "tension & awareness through the other; need for balance"
       },
       {
+        "transit_planet": "Pluto",
+        "natal_planet": "Mars",
+        "aspect": "trine",
+        "orb": 0.38,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
         "transit_planet": "Moon",
         "natal_planet": "Mercury",
         "aspect": "trine",
@@ -109,7 +129,7 @@
         "transit_planet": "Venus",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 0.79,
+        "orb": 0.77,
         "applying": true,
         "impact": "moderate",
         "retrograde": true,
@@ -119,7 +139,7 @@
         "transit_planet": "North Node",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 1.41,
+        "orb": 1.43,
         "applying": true,
         "impact": "moderate",
         "retrograde": true,
@@ -129,7 +149,7 @@
         "transit_planet": "Neptune",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 1.65,
+        "orb": 1.63,
         "applying": false,
         "impact": "moderate",
         "retrograde": false,
@@ -146,16 +166,6 @@
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
-        "transit_planet": "Pluto",
-        "natal_planet": "Mars",
-        "aspect": "trine",
-        "orb": 1.86,
-        "applying": false,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
         "transit_planet": "Venus",
         "natal_planet": "Neptune",
         "aspect": "square",
@@ -169,21 +179,11 @@
         "transit_planet": "Mercury",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 2.54,
+        "orb": 2.52,
         "applying": true,
         "impact": "moderate",
         "retrograde": true,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
-        "transit_planet": "Pluto",
-        "natal_planet": "Pluto",
-        "aspect": "square",
-        "orb": 2.69,
-        "applying": false,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "friction, drive, growth forced through struggle"
       },
       {
         "transit_planet": "Neptune",
@@ -239,7 +239,7 @@
         "transit_planet": "Uranus",
         "natal_planet": "Saturn",
         "aspect": "opposition",
-        "orb": 3.65,
+        "orb": 3.68,
         "applying": false,
         "impact": "moderate",
         "retrograde": false,
@@ -249,7 +249,7 @@
         "transit_planet": "Moon",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 3.84,
+        "orb": 3.81,
         "applying": false,
         "impact": "moderate",
         "retrograde": false,
@@ -269,7 +269,7 @@
         "transit_planet": "Saturn",
         "natal_planet": "Saturn",
         "aspect": "trine",
-        "orb": 4.17,
+        "orb": 4.2,
         "applying": false,
         "impact": "moderate",
         "retrograde": false,
@@ -316,27 +316,27 @@
         "meaning": "tension & awareness through the other; need for balance"
       },
       {
-        "transit_planet": "Mars",
-        "natal_planet": "Saturn",
-        "aspect": "trine",
-        "orb": 5.64,
+        "transit_planet": "Pluto",
+        "natal_planet": "Jupiter",
+        "aspect": "conjunction",
+        "orb": 5.1,
         "applying": true,
         "impact": "moderate",
         "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
       {
-        "transit_planet": "Neptune",
-        "natal_planet": "Moon",
+        "transit_planet": "Pluto",
+        "natal_planet": "North Node",
         "aspect": "square",
-        "orb": 5.68,
+        "orb": 5.45,
         "applying": true,
         "impact": "moderate",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
       }
     ],
-    "high_impact_count": 6,
+    "high_impact_count": 7,
     "note": "Transit-to-natal aspects show current planetary weather affecting the natal chart. High-impact aspects with tight orbs are most significant."
   }
 }

@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -109,15 +109,15 @@
       "themes": "drive, conflict, action, athletic, accidents, sex"
     },
     "Jupiter": {
-      "mc_longitude": 190.84,
-      "ic_longitude": 10.84,
+      "mc_longitude": 190.85,
+      "ic_longitude": 10.85,
       "ascendant_band": {
-        "longitude": 190.84,
+        "longitude": 190.85,
         "latitude_hint_deg": 12.35,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 10.84,
+        "longitude": 10.85,
         "latitude_hint_deg": -12.35
       },
       "themes": "expansion, luck, faith, higher learning, travel, opportunity"
@@ -165,16 +165,16 @@
       "themes": "dreams, dissolution, spirituality, escapism, confusion"
     },
     "Pluto": {
-      "mc_longitude": 49.86,
-      "ic_longitude": 229.86,
+      "mc_longitude": 51.91,
+      "ic_longitude": 231.91,
       "ascendant_band": {
-        "longitude": 49.86,
-        "latitude_hint_deg": -22.08,
+        "longitude": 51.91,
+        "latitude_hint_deg": -22.34,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 229.86,
-        "latitude_hint_deg": 22.08
+        "longitude": 231.91,
+        "latitude_hint_deg": 22.34
       },
       "themes": "transformation, power, death/rebirth, obsession, shadow"
     },
@@ -207,16 +207,16 @@
       "themes": "past life, comfort zone, release, innate skill"
     },
     "Chiron": {
-      "mc_longitude": 73.91,
-      "ic_longitude": 253.91,
+      "mc_longitude": 55.63,
+      "ic_longitude": 235.63,
       "ascendant_band": {
-        "longitude": 73.91,
-        "latitude_hint_deg": -23.4,
+        "longitude": 55.63,
+        "latitude_hint_deg": -22.73,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 253.91,
-        "latitude_hint_deg": 23.4
+        "longitude": 235.63,
+        "latitude_hint_deg": 22.73
       },
       "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
     }

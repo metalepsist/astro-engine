@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -78,7 +78,7 @@
     },
     "atmakaraka": {
       "planet": "Saturn",
-      "deg": 16.52,
+      "deg": 16.53,
       "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
     },
     "sade_sati": {
@@ -149,8 +149,8 @@
       },
       "Jupiter": {
         "sign": "Aries",
-        "deg_in_sign": 1.409,
-        "abs_lon": 1.409,
+        "deg_in_sign": 1.405,
+        "abs_lon": 1.405,
         "house": 5,
         "retrograde": false,
         "rashi_lord": "Mars",
@@ -161,8 +161,8 @@
       },
       "Saturn": {
         "sign": "Aries",
-        "deg_in_sign": 16.52,
-        "abs_lon": 16.52,
+        "deg_in_sign": 16.53,
+        "abs_lon": 16.53,
         "house": 5,
         "retrograde": true,
         "rashi_lord": "Mars",

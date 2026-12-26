@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -110,8 +110,8 @@
       },
       "Jupiter": {
         "sign": "Aries",
-        "deg_in_sign": 27.851,
-        "abs_lon": 27.851,
+        "deg_in_sign": 27.854,
+        "abs_lon": 27.854,
         "house": 12,
         "retrograde": false,
         "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -146,8 +146,8 @@
       },
       "Pluto": {
         "sign": "Sagittarius",
-        "deg_in_sign": 10.734,
-        "abs_lon": 250.734,
+        "deg_in_sign": 12.35,
+        "abs_lon": 252.35,
         "house": 8,
         "retrograde": false,
         "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -172,10 +172,10 @@
         "dignity": ""
       },
       "Chiron": {
-        "sign": "Capricorn",
-        "deg_in_sign": 0.837,
-        "abs_lon": 270.837,
-        "house": 9,
+        "sign": "Sagittarius",
+        "deg_in_sign": 14.356,
+        "abs_lon": 254.356,
+        "house": 8,
         "retrograde": false,
         "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
         "dignity": ""
@@ -254,33 +254,6 @@
         "applying": null
       },
       {
-        "a": "Saturn",
-        "b": "Pluto",
-        "aspect": "quincunx",
-        "orb": 0.13,
-        "exact_sep": 149.87,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
-        "applying": null
-      },
-      {
-        "a": "Sun",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 0.19,
-        "exact_sep": 59.81,
-        "meaning": "opportunity, cooperation if acted on",
-        "applying": null
-      },
-      {
-        "a": "Moon",
-        "b": "Pluto",
-        "aspect": "conjunction",
-        "orb": 0.52,
-        "exact_sep": 0.52,
-        "meaning": "fusion \u2014 energies merge, amplified, unified",
-        "applying": null
-      },
-      {
         "a": "Moon",
         "b": "Saturn",
         "aspect": "quincunx",
@@ -308,12 +281,48 @@
         "applying": null
       },
       {
+        "a": "Moon",
+        "b": "Pluto",
+        "aspect": "conjunction",
+        "orb": 1.09,
+        "exact_sep": 1.09,
+        "meaning": "fusion \u2014 energies merge, amplified, unified",
+        "applying": null
+      },
+      {
+        "a": "Saturn",
+        "b": "Pluto",
+        "aspect": "quincunx",
+        "orb": 1.74,
+        "exact_sep": 148.26,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+        "applying": null
+      },
+      {
+        "a": "Sun",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 1.81,
+        "exact_sep": 58.19,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
         "a": "Venus",
         "b": "Saturn",
         "aspect": "trine",
         "orb": 2.86,
         "exact_sep": 122.86,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+        "applying": null
+      },
+      {
+        "a": "Uranus",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 4.1,
+        "exact_sep": 64.1,
+        "meaning": "opportunity, cooperation if acted on",
         "applying": null
       },
       {
@@ -374,8 +383,8 @@
         "a": "Jupiter",
         "b": "Neptune",
         "aspect": "square",
-        "orb": 6.45,
-        "exact_sep": 83.55,
+        "orb": 6.44,
+        "exact_sep": 83.56,
         "meaning": "friction, drive, growth forced through struggle",
         "applying": null
       },

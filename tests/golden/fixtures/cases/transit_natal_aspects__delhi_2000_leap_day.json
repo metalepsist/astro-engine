@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -36,16 +36,6 @@
   "transit_natal_aspects": {
     "transit_aspects": [
       {
-        "transit_planet": "Pluto",
-        "natal_planet": "North Node",
-        "aspect": "opposition",
-        "orb": 0.09,
-        "applying": true,
-        "impact": "high",
-        "retrograde": false,
-        "meaning": "tension & awareness through the other; need for balance"
-      },
-      {
         "transit_planet": "Mercury",
         "natal_planet": "Moon",
         "aspect": "square",
@@ -59,7 +49,7 @@
         "transit_planet": "Pluto",
         "natal_planet": "Jupiter",
         "aspect": "square",
-        "orb": 0.49,
+        "orb": 0.98,
         "applying": true,
         "impact": "high",
         "retrograde": false,
@@ -84,6 +74,26 @@
         "impact": "high",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "North Node",
+        "aspect": "opposition",
+        "orb": 1.57,
+        "applying": true,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "Neptune",
+        "aspect": "conjunction",
+        "orb": 1.83,
+        "applying": true,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
       {
         "transit_planet": "Venus",
@@ -136,16 +146,6 @@
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
-        "transit_planet": "Sun",
-        "natal_planet": "Pluto",
-        "aspect": "trine",
-        "orb": 2.36,
-        "applying": false,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
         "transit_planet": "Jupiter",
         "natal_planet": "Uranus",
         "aspect": "trine",
@@ -166,6 +166,16 @@
         "meaning": "friction, drive, growth forced through struggle"
       },
       {
+        "transit_planet": "Jupiter",
+        "natal_planet": "Pluto",
+        "aspect": "opposition",
+        "orb": 2.7,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
         "transit_planet": "Venus",
         "natal_planet": "North Node",
         "aspect": "trine",
@@ -174,16 +184,6 @@
         "impact": "moderate",
         "retrograde": true,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
-        "transit_planet": "Pluto",
-        "natal_planet": "Neptune",
-        "aspect": "conjunction",
-        "orb": 3.31,
-        "applying": true,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
       {
         "transit_planet": "North Node",
@@ -197,6 +197,16 @@
       },
       {
         "transit_planet": "Sun",
+        "natal_planet": "Pluto",
+        "aspect": "trine",
+        "orb": 4.27,
+        "applying": false,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Sun",
         "natal_planet": "Mars",
         "aspect": "conjunction",
         "orb": 4.39,
@@ -204,16 +214,6 @@
         "impact": "moderate",
         "retrograde": false,
         "meaning": "fusion \u2014 energies merge, amplified, unified"
-      },
-      {
-        "transit_planet": "Jupiter",
-        "natal_planet": "Pluto",
-        "aspect": "opposition",
-        "orb": 4.61,
-        "applying": true,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "tension & awareness through the other; need for balance"
       },
       {
         "transit_planet": "North Node",
@@ -259,7 +259,7 @@
         "transit_planet": "Saturn",
         "natal_planet": "Moon",
         "aspect": "square",
-        "orb": 6.89,
+        "orb": 6.9,
         "applying": false,
         "impact": "moderate",
         "retrograde": false,
@@ -316,7 +316,7 @@
         "meaning": "opportunity, cooperation if acted on"
       }
     ],
-    "high_impact_count": 6,
+    "high_impact_count": 7,
     "note": "Transit-to-natal aspects show current planetary weather affecting the natal chart. High-impact aspects with tight orbs are most significant."
   }
 }

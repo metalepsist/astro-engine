@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Demo",
@@ -68,7 +68,7 @@
       },
       "Saturn": {
         "sign": "Aries",
-        "deg": 12.23,
+        "deg": 12.22,
         "retrograde": false
       },
       "Uranus": {
@@ -83,8 +83,8 @@
       },
       "Pluto": {
         "sign": "Aquarius",
-        "deg": 4.02,
-        "retrograde": false
+        "deg": 5.36,
+        "retrograde": true
       }
     },
     "aspects_to_natal": [
@@ -92,7 +92,7 @@
         "transiting": "Jupiter",
         "to_natal": "Saturn",
         "aspect": "opposition",
-        "orb": 0.07,
+        "orb": 0.08,
         "transiting_sign": "Cancer",
         "retrograde": false,
         "meaning": "tension & awareness through the other; need for balance"
@@ -107,10 +107,19 @@
         "meaning": "friction, drive, growth forced through struggle"
       },
       {
+        "transiting": "Pluto",
+        "to_natal": "Mercury",
+        "aspect": "trine",
+        "orb": 0.8,
+        "transiting_sign": "Aquarius",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
         "transiting": "Saturn",
         "to_natal": "Mars",
         "aspect": "conjunction",
-        "orb": 1.0,
+        "orb": 0.99,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "fusion \u2014 energies merge, amplified, unified"
@@ -119,7 +128,7 @@
         "transiting": "Saturn",
         "to_natal": "Neptune",
         "aspect": "square",
-        "orb": 1.47,
+        "orb": 1.48,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
@@ -152,19 +161,10 @@
         "meaning": "opportunity, cooperation if acted on"
       },
       {
-        "transiting": "Pluto",
-        "to_natal": "Mercury",
-        "aspect": "trine",
-        "orb": 2.15,
-        "transiting_sign": "Aquarius",
-        "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
         "transiting": "Saturn",
         "to_natal": "North Node",
         "aspect": "sextile",
-        "orb": 2.55,
+        "orb": 2.54,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "opportunity, cooperation if acted on"
@@ -173,7 +173,7 @@
         "transiting": "Saturn",
         "to_natal": "Jupiter",
         "aspect": "square",
-        "orb": 3.71,
+        "orb": 3.72,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"

@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -47,7 +47,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Sun",
         "aspect": "conjunction",
-        "orb": 0.74,
+        "orb": 0.75,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -55,7 +55,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "quincunx",
-        "orb": 0.94,
+        "orb": 0.97,
         "weight": "major",
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
@@ -79,7 +79,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Saturn",
         "aspect": "square",
-        "orb": 5.3,
+        "orb": 5.29,
         "weight": "major",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -119,7 +119,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Saturn",
         "aspect": "opposition",
-        "orb": 7.04,
+        "orb": 7.03,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -127,7 +127,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Mercury",
         "aspect": "square",
-        "orb": 1.16,
+        "orb": 1.18,
         "weight": "minor",
         "meaning": "friction, drive, growth forced through struggle"
       },
@@ -135,7 +135,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "North Node",
         "aspect": "trine",
-        "orb": 2.67,
+        "orb": 2.69,
         "weight": "minor",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },

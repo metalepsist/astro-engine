@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -39,7 +39,7 @@
       "subject": "Acme Inc. incorporation",
       "kind": "corporate",
       "moment_utc": "2021-03-05 00:00",
-      "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+      "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
     },
     "subject": "Acme Inc. incorporation",
     "moment": {
@@ -128,8 +128,8 @@
         },
         "Jupiter": {
           "sign": "Aquarius",
-          "deg_in_sign": 17.536,
-          "abs_lon": 317.536,
+          "deg_in_sign": 17.531,
+          "abs_lon": 317.531,
           "house": 10,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -137,8 +137,8 @@
         },
         "Saturn": {
           "sign": "Aquarius",
-          "deg_in_sign": 8.88,
-          "abs_lon": 308.88,
+          "deg_in_sign": 8.884,
+          "abs_lon": 308.884,
           "house": 10,
           "retrograde": false,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -164,8 +164,8 @@
         },
         "Pluto": {
           "sign": "Capricorn",
-          "deg_in_sign": 24.885,
-          "abs_lon": 294.885,
+          "deg_in_sign": 26.131,
+          "abs_lon": 296.131,
           "house": 9,
           "retrograde": false,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -191,8 +191,8 @@
         },
         "Chiron": {
           "sign": "Aries",
-          "deg_in_sign": 12.118,
-          "abs_lon": 12.118,
+          "deg_in_sign": 7.424,
+          "abs_lon": 7.424,
           "house": 12,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -326,11 +326,20 @@
           "applying": null
         },
         {
-          "a": "Neptune",
+          "a": "Mars",
+          "b": "Pluto",
+          "aspect": "trine",
+          "orb": 4.38,
+          "exact_sep": 124.38,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Moon",
           "b": "Pluto",
           "aspect": "sextile",
-          "orb": 4.46,
-          "exact_sep": 55.54,
+          "orb": 4.62,
+          "exact_sep": 55.38,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -350,15 +359,6 @@
           "orb": 5.32,
           "exact_sep": 5.32,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
-          "applying": null
-        },
-        {
-          "a": "Mars",
-          "b": "Pluto",
-          "aspect": "trine",
-          "orb": 5.63,
-          "exact_sep": 125.63,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {

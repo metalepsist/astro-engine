@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -47,7 +47,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Venus",
         "aspect": "sextile",
-        "orb": 0.16,
+        "orb": 0.19,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -71,7 +71,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "conjunction",
-        "orb": 1.78,
+        "orb": 1.8,
         "weight": "major",
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
@@ -183,7 +183,7 @@
         "personA_planet": "North Node",
         "personB_planet": "Jupiter",
         "aspect": "trine",
-        "orb": 1.47,
+        "orb": 1.46,
         "weight": "minor",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -207,7 +207,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Jupiter",
         "aspect": "quincunx",
-        "orb": 1.82,
+        "orb": 1.81,
         "weight": "minor",
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
@@ -215,7 +215,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Saturn",
         "aspect": "sextile",
-        "orb": 2.84,
+        "orb": 2.82,
         "weight": "minor",
         "meaning": "opportunity, cooperation if acted on"
       },

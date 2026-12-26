@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -110,29 +110,29 @@
       "themes": "drive, conflict, action, athletic, accidents, sex"
     },
     "Jupiter": {
-      "mc_longitude": 238.32,
-      "ic_longitude": 58.32,
+      "mc_longitude": 238.31,
+      "ic_longitude": 58.31,
       "ascendant_band": {
-        "longitude": 238.32,
+        "longitude": 238.31,
         "latitude_hint_deg": 9.77,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 58.32,
+        "longitude": 58.31,
         "latitude_hint_deg": -9.77
       },
       "themes": "expansion, luck, faith, higher learning, travel, opportunity"
     },
     "Saturn": {
-      "mc_longitude": 252.87,
-      "ic_longitude": 72.87,
+      "mc_longitude": 252.88,
+      "ic_longitude": 72.88,
       "ascendant_band": {
-        "longitude": 252.87,
+        "longitude": 252.88,
         "latitude_hint_deg": 14.93,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 72.87,
+        "longitude": 72.88,
         "latitude_hint_deg": -14.93
       },
       "themes": "discipline, restriction, hard work, karma, time, loneliness"
@@ -166,16 +166,16 @@
       "themes": "dreams, dissolution, spirituality, escapism, confusion"
     },
     "Pluto": {
-      "mc_longitude": 103.84,
-      "ic_longitude": 283.84,
+      "mc_longitude": 104.81,
+      "ic_longitude": 284.81,
       "ascendant_band": {
-        "longitude": 103.84,
-        "latitude_hint_deg": -22.03,
+        "longitude": 104.81,
+        "latitude_hint_deg": -22.15,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 283.84,
-        "latitude_hint_deg": 22.03
+        "longitude": 284.81,
+        "latitude_hint_deg": 22.15
       },
       "themes": "transformation, power, death/rebirth, obsession, shadow"
     },
@@ -208,16 +208,16 @@
       "themes": "past life, comfort zone, release, innate skill"
     },
     "Chiron": {
-      "mc_longitude": 122.48,
-      "ic_longitude": 302.48,
+      "mc_longitude": 104.66,
+      "ic_longitude": 284.66,
       "ascendant_band": {
-        "longitude": 122.48,
-        "latitude_hint_deg": -23.42,
+        "longitude": 104.66,
+        "latitude_hint_deg": -22.14,
         "note": "ASC line is a curve; latitude shown is the planet's declination"
       },
       "descendant_band": {
-        "longitude": 302.48,
-        "latitude_hint_deg": 23.42
+        "longitude": 284.66,
+        "latitude_hint_deg": 22.14
       },
       "themes": "wound, healing, the wounded-healer vocation, teaching through pain"
     }

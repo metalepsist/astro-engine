@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -86,15 +86,15 @@
       "Jupiter": {
         "sign": "Taurus",
         "deg_in_sign": 1.07,
-        "abs_lon": 31.07,
+        "abs_lon": 31.071,
         "rashi_lord": "Venus",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Saturn": {
         "sign": "Sagittarius",
-        "deg_in_sign": 29.41,
-        "abs_lon": 269.405,
+        "deg_in_sign": 29.35,
+        "abs_lon": 269.349,
         "rashi_lord": "Jupiter",
         "vargottama": true,
         "vargottama_note": "Saturn is vargottama (same sign in D1 and D9) \u2014 its strength is amplified."
@@ -139,7 +139,7 @@
     },
     "atmakaraka": {
       "planet": "Saturn",
-      "deg": 29.934,
+      "deg": 29.928,
       "note": "Jaimini soul-significator \u2014 the planet that has travelled farthest in its sign"
     },
     "sade_sati": {
@@ -224,8 +224,8 @@
       },
       "Saturn": {
         "sign": "Sagittarius",
-        "deg_in_sign": 29.934,
-        "abs_lon": 269.934,
+        "deg_in_sign": 29.928,
+        "abs_lon": 269.928,
         "house": 4,
         "retrograde": true,
         "rashi_lord": "Jupiter",

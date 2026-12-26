@@ -68,7 +68,10 @@ _INPUT_ECHO = (
 )
 
 
-_PRECISION_NOTE = "~1-2 arcmin (builtin) — exact to sign/house/nakshatra/dasha"
+_PRECISION_NOTE = (
+    "largest error against JPL Horizons, 1900-2100: Moon 0.1°, Chiron 0.8°, Sun and other planets 0.06°; "
+    "a sign, house or nakshatra can differ within that distance of its edge"
+)
 
 
 def _tibetan_basis(data: BirthData) -> str:

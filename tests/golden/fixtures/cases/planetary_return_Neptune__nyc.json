@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Demo",
@@ -116,8 +116,8 @@
         },
         "Jupiter": {
           "sign": "Aries",
-          "deg_in_sign": 23.292,
-          "abs_lon": 23.292,
+          "deg_in_sign": 23.307,
+          "abs_lon": 23.307,
           "house": 8,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -125,8 +125,8 @@
         },
         "Saturn": {
           "sign": "Leo",
-          "deg_in_sign": 21.055,
-          "abs_lon": 141.055,
+          "deg_in_sign": 21.138,
+          "abs_lon": 141.138,
           "house": 12,
           "retrograde": true,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -152,10 +152,10 @@
         },
         "Pluto": {
           "sign": "Gemini",
-          "deg_in_sign": 25.0,
-          "abs_lon": 85.0,
+          "deg_in_sign": 24.08,
+          "abs_lon": 84.08,
           "house": 10,
-          "retrograde": false,
+          "retrograde": true,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
           "dignity": ""
         },
@@ -179,8 +179,8 @@
         },
         "Chiron": {
           "sign": "Capricorn",
-          "deg_in_sign": 23.356,
-          "abs_lon": 293.356,
+          "deg_in_sign": 13.38,
+          "abs_lon": 283.38,
           "house": 5,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -251,30 +251,21 @@
       },
       "aspects": [
         {
-          "a": "Mars",
-          "b": "Saturn",
-          "aspect": "opposition",
-          "orb": 0.01,
-          "exact_sep": 179.99,
-          "meaning": "tension & awareness through the other; need for balance",
-          "applying": null
-        },
-        {
           "a": "Jupiter",
           "b": "Uranus",
           "aspect": "trine",
-          "orb": 0.05,
-          "exact_sep": 119.95,
+          "orb": 0.03,
+          "exact_sep": 119.97,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {
-          "a": "Pluto",
-          "b": "North Node",
-          "aspect": "sextile",
-          "orb": 0.12,
-          "exact_sep": 60.12,
-          "meaning": "opportunity, cooperation if acted on",
+          "a": "Mars",
+          "b": "Saturn",
+          "aspect": "opposition",
+          "orb": 0.07,
+          "exact_sep": 179.93,
+          "meaning": "tension & awareness through the other; need for balance",
           "applying": null
         },
         {
@@ -284,6 +275,33 @@
           "orb": 0.5,
           "exact_sep": 149.5,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+          "applying": null
+        },
+        {
+          "a": "Uranus",
+          "b": "Pluto",
+          "aspect": "opposition",
+          "orb": 0.74,
+          "exact_sep": 179.26,
+          "meaning": "tension & awareness through the other; need for balance",
+          "applying": null
+        },
+        {
+          "a": "Jupiter",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 0.77,
+          "exact_sep": 60.77,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Pluto",
+          "b": "North Node",
+          "aspect": "sextile",
+          "orb": 0.8,
+          "exact_sep": 59.2,
+          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -308,54 +326,36 @@
           "a": "Jupiter",
           "b": "North Node",
           "aspect": "conjunction",
-          "orb": 1.59,
-          "exact_sep": 1.59,
+          "orb": 1.57,
+          "exact_sep": 1.57,
           "meaning": "fusion \u2014 energies merge, amplified, unified",
-          "applying": null
-        },
-        {
-          "a": "Uranus",
-          "b": "Pluto",
-          "aspect": "opposition",
-          "orb": 1.66,
-          "exact_sep": 178.34,
-          "meaning": "tension & awareness through the other; need for balance",
-          "applying": null
-        },
-        {
-          "a": "Jupiter",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 1.71,
-          "exact_sep": 61.71,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
-          "a": "Mars",
-          "b": "Jupiter",
-          "aspect": "sextile",
-          "orb": 2.22,
-          "exact_sep": 62.22,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
-          "a": "Mercury",
-          "b": "Saturn",
-          "aspect": "quincunx",
-          "orb": 2.24,
-          "exact_sep": 147.76,
-          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
           "applying": null
         },
         {
           "a": "Jupiter",
           "b": "Saturn",
           "aspect": "trine",
-          "orb": 2.24,
-          "exact_sep": 117.76,
+          "orb": 2.17,
+          "exact_sep": 117.83,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Saturn",
+          "b": "Uranus",
+          "aspect": "trine",
+          "orb": 2.2,
+          "exact_sep": 122.2,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Mars",
+          "b": "Jupiter",
+          "aspect": "sextile",
+          "orb": 2.24,
+          "exact_sep": 62.24,
+          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -368,21 +368,12 @@
           "applying": null
         },
         {
-          "a": "Saturn",
-          "b": "Uranus",
-          "aspect": "trine",
-          "orb": 2.29,
-          "exact_sep": 122.29,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-          "applying": null
-        },
-        {
-          "a": "Venus",
-          "b": "Pluto",
-          "aspect": "trine",
-          "orb": 2.79,
-          "exact_sep": 117.21,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "a": "Mercury",
+          "b": "Saturn",
+          "aspect": "quincunx",
+          "orb": 2.33,
+          "exact_sep": 147.67,
+          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
           "applying": null
         },
         {
@@ -395,38 +386,47 @@
           "applying": null
         },
         {
+          "a": "Saturn",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 2.94,
+          "exact_sep": 57.06,
+          "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Mars",
+          "b": "Pluto",
+          "aspect": "trine",
+          "orb": 3.01,
+          "exact_sep": 123.01,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Venus",
+          "b": "Pluto",
+          "aspect": "trine",
+          "orb": 3.71,
+          "exact_sep": 116.29,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
+          "a": "Saturn",
+          "b": "North Node",
+          "aspect": "trine",
+          "orb": 3.74,
+          "exact_sep": 116.26,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
           "a": "Mars",
           "b": "North Node",
           "aspect": "sextile",
           "orb": 3.81,
           "exact_sep": 63.81,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
-          "a": "Saturn",
-          "b": "North Node",
-          "aspect": "trine",
-          "orb": 3.82,
-          "exact_sep": 116.18,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-          "applying": null
-        },
-        {
-          "a": "Mars",
-          "b": "Pluto",
-          "aspect": "trine",
-          "orb": 3.93,
-          "exact_sep": 123.93,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-          "applying": null
-        },
-        {
-          "a": "Saturn",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 3.94,
-          "exact_sep": 56.06,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -440,21 +440,21 @@
           "applying": null
         },
         {
-          "a": "Mercury",
-          "b": "Jupiter",
-          "aspect": "square",
-          "orb": 4.48,
-          "exact_sep": 94.48,
-          "meaning": "friction, drive, growth forced through struggle",
-          "applying": null
-        },
-        {
           "a": "Venus",
           "b": "Jupiter",
           "aspect": "sextile",
-          "orb": 4.5,
-          "exact_sep": 55.5,
+          "orb": 4.48,
+          "exact_sep": 55.52,
           "meaning": "opportunity, cooperation if acted on",
+          "applying": null
+        },
+        {
+          "a": "Mercury",
+          "b": "Jupiter",
+          "aspect": "square",
+          "orb": 4.5,
+          "exact_sep": 94.5,
+          "meaning": "friction, drive, growth forced through struggle",
           "applying": null
         },
         {

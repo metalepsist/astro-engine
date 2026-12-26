@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -110,8 +110,8 @@
         },
         "Jupiter": {
           "sign": "Aquarius",
-          "deg_in_sign": 17.573,
-          "abs_lon": 317.573,
+          "deg_in_sign": 17.568,
+          "abs_lon": 317.568,
           "house": 9,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -119,8 +119,8 @@
         },
         "Saturn": {
           "sign": "Aquarius",
-          "deg_in_sign": 8.898,
-          "abs_lon": 308.898,
+          "deg_in_sign": 8.902,
+          "abs_lon": 308.902,
           "house": 9,
           "retrograde": false,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -146,8 +146,8 @@
         },
         "Pluto": {
           "sign": "Capricorn",
-          "deg_in_sign": 24.886,
-          "abs_lon": 294.886,
+          "deg_in_sign": 26.135,
+          "abs_lon": 296.135,
           "house": 8,
           "retrograde": false,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -173,8 +173,8 @@
         },
         "Chiron": {
           "sign": "Aries",
-          "deg_in_sign": 12.127,
-          "abs_lon": 12.127,
+          "deg_in_sign": 7.433,
+          "abs_lon": 7.433,
           "house": 11,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -281,16 +281,16 @@
           "applying": null
         },
         {
-          "a": "Mercury",
+          "a": "Jupiter",
           "b": "North Node",
           "aspect": "trine",
-          "orb": 2.06,
-          "exact_sep": 117.94,
+          "orb": 2.05,
+          "exact_sep": 117.95,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {
-          "a": "Jupiter",
+          "a": "Mercury",
           "b": "North Node",
           "aspect": "trine",
           "orb": 2.06,
@@ -308,12 +308,12 @@
           "applying": null
         },
         {
-          "a": "Neptune",
+          "a": "Mars",
           "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 4.45,
-          "exact_sep": 55.55,
-          "meaning": "opportunity, cooperation if acted on",
+          "aspect": "trine",
+          "orb": 4.47,
+          "exact_sep": 124.47,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         },
         {
@@ -344,15 +344,6 @@
           "applying": null
         },
         {
-          "a": "Mars",
-          "b": "Pluto",
-          "aspect": "trine",
-          "orb": 5.72,
-          "exact_sep": 125.72,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
-          "applying": null
-        },
-        {
           "a": "Venus",
           "b": "North Node",
           "aspect": "square",
@@ -374,8 +365,8 @@
           "a": "Saturn",
           "b": "North Node",
           "aspect": "trine",
-          "orb": 6.62,
-          "exact_sep": 126.62,
+          "orb": 6.61,
+          "exact_sep": 126.61,
           "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
           "applying": null
         }
@@ -487,8 +478,8 @@
         },
         "Jupiter": {
           "sign": "Capricorn",
-          "deg_in_sign": 23.425,
-          "abs_lon": 293.425,
+          "deg_in_sign": 23.419,
+          "abs_lon": 293.419,
           "house": 8,
           "retrograde": false,
           "rashi_lord": "Saturn",
@@ -500,8 +491,8 @@
         },
         "Saturn": {
           "sign": "Capricorn",
-          "deg_in_sign": 14.749,
-          "abs_lon": 284.749,
+          "deg_in_sign": 14.753,
+          "abs_lon": 284.753,
           "house": 8,
           "retrograde": false,
           "rashi_lord": "Saturn",
@@ -1005,7 +996,7 @@
       "meaning": "Love nature, romantic destiny, capacity for intimacy"
     },
     "Pars Fidei": {
-      "longitude": 20.864,
+      "longitude": 20.86,
       "sign": "Aries",
       "degree_in_sign": 20.86,
       "sect_used": "day",
@@ -1019,9 +1010,9 @@
       "meaning": "Health vulnerabilities, physical constitution"
     },
     "Pars Magistrix": {
-      "longitude": 59.418,
+      "longitude": 59.413,
       "sign": "Taurus",
-      "degree_in_sign": 29.42,
+      "degree_in_sign": 29.41,
       "sect_used": "day",
       "meaning": "Career authority, professional recognition, vocation"
     },
@@ -1040,14 +1031,14 @@
       "meaning": "Sisters, close female friends, feminine bonds"
     },
     "Pars Fratris": {
-      "longitude": 95.326,
+      "longitude": 95.317,
       "sign": "Cancer",
-      "degree_in_sign": 5.33,
+      "degree_in_sign": 5.32,
       "sect_used": "day",
       "meaning": "Brothers, close male friends, masculine bonds"
     },
     "Pars Nuptiae": {
-      "longitude": 117.283,
+      "longitude": 117.279,
       "sign": "Cancer",
       "degree_in_sign": 27.28,
       "sect_used": "day",
@@ -1255,16 +1246,16 @@
       },
       "Jupiter": {
         "sign": "Leo",
-        "deg_in_sign": 0.82,
-        "abs_lon": 120.822,
+        "deg_in_sign": 0.78,
+        "abs_lon": 120.775,
         "rashi_lord": "Sun",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Saturn": {
         "sign": "Taurus",
-        "deg_in_sign": 12.74,
-        "abs_lon": 42.742,
+        "deg_in_sign": 12.78,
+        "abs_lon": 42.778,
         "rashi_lord": "Venus",
         "vargottama": false,
         "vargottama_note": ""

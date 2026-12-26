@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -109,8 +109,8 @@
         },
         "Jupiter": {
           "sign": "Cancer",
-          "deg_in_sign": 29.46,
-          "abs_lon": 119.46,
+          "deg_in_sign": 29.462,
+          "abs_lon": 119.462,
           "house": 5,
           "retrograde": false,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -118,8 +118,8 @@
         },
         "Saturn": {
           "sign": "Virgo",
-          "deg_in_sign": 7.739,
-          "abs_lon": 157.739,
+          "deg_in_sign": 7.704,
+          "abs_lon": 157.704,
           "house": 7,
           "retrograde": true,
           "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -127,8 +127,8 @@
         },
         "Uranus": {
           "sign": "Scorpio",
-          "deg_in_sign": 20.109,
-          "abs_lon": 230.109,
+          "deg_in_sign": 20.106,
+          "abs_lon": 230.106,
           "house": 9,
           "retrograde": true,
           "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -145,10 +145,10 @@
         },
         "Pluto": {
           "sign": "Libra",
-          "deg_in_sign": 17.883,
-          "abs_lon": 197.883,
+          "deg_in_sign": 17.755,
+          "abs_lon": 197.755,
           "house": 8,
-          "retrograde": false,
+          "retrograde": true,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
           "dignity": ""
         },
@@ -172,8 +172,8 @@
         },
         "Chiron": {
           "sign": "Taurus",
-          "deg_in_sign": 14.431,
-          "abs_lon": 44.431,
+          "deg_in_sign": 7.931,
+          "abs_lon": 37.931,
           "house": 3,
           "retrograde": false,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -262,20 +262,20 @@
           "applying": null
         },
         {
+          "a": "Venus",
+          "b": "Pluto",
+          "aspect": "quincunx",
+          "orb": 1.25,
+          "exact_sep": 148.75,
+          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
+          "applying": null
+        },
+        {
           "a": "Sun",
           "b": "Uranus",
           "aspect": "quincunx",
           "orb": 1.33,
           "exact_sep": 151.33,
-          "meaning": "awkward adjustment, unrelated energies needing constant tuning",
-          "applying": null
-        },
-        {
-          "a": "Venus",
-          "b": "Pluto",
-          "aspect": "quincunx",
-          "orb": 1.38,
-          "exact_sep": 148.62,
           "meaning": "awkward adjustment, unrelated energies needing constant tuning",
           "applying": null
         },
@@ -292,8 +292,8 @@
           "a": "Neptune",
           "b": "Pluto",
           "aspect": "sextile",
-          "orb": 2.52,
-          "exact_sep": 62.52,
+          "orb": 2.65,
+          "exact_sep": 62.65,
           "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
@@ -307,12 +307,12 @@
           "applying": null
         },
         {
-          "a": "Sun",
+          "a": "Moon",
           "b": "Pluto",
-          "aspect": "opposition",
-          "orb": 3.55,
-          "exact_sep": 176.45,
-          "meaning": "tension & awareness through the other; need for balance",
+          "aspect": "conjunction",
+          "orb": 3.56,
+          "exact_sep": 3.56,
+          "meaning": "fusion \u2014 energies merge, amplified, unified",
           "applying": null
         },
         {
@@ -325,12 +325,12 @@
           "applying": null
         },
         {
-          "a": "Moon",
+          "a": "Sun",
           "b": "Pluto",
-          "aspect": "conjunction",
-          "orb": 3.69,
-          "exact_sep": 3.69,
-          "meaning": "fusion \u2014 energies merge, amplified, unified",
+          "aspect": "opposition",
+          "orb": 3.68,
+          "exact_sep": 176.32,
+          "meaning": "tension & awareness through the other; need for balance",
           "applying": null
         },
         {
@@ -513,8 +513,8 @@
         },
         "Jupiter": {
           "sign": "Cancer",
-          "deg_in_sign": 5.896,
-          "abs_lon": 95.896,
+          "deg_in_sign": 5.899,
+          "abs_lon": 95.899,
           "house": 6,
           "retrograde": false,
           "rashi_lord": "Moon",
@@ -526,8 +526,8 @@
         },
         "Saturn": {
           "sign": "Leo",
-          "deg_in_sign": 14.175,
-          "abs_lon": 134.175,
+          "deg_in_sign": 14.14,
+          "abs_lon": 134.14,
           "house": 7,
           "retrograde": true,
           "rashi_lord": "Sun",
@@ -1045,9 +1045,9 @@
       "meaning": "Love nature, romantic destiny, capacity for intimacy"
     },
     "Pars Fidei": {
-      "longitude": 309.311,
+      "longitude": 309.276,
       "sign": "Aquarius",
-      "degree_in_sign": 9.31,
+      "degree_in_sign": 9.28,
       "sect_used": "night",
       "meaning": "Faith, religion, philosophical convictions, trust"
     },
@@ -1059,7 +1059,7 @@
       "meaning": "Health vulnerabilities, physical constitution"
     },
     "Pars Magistrix": {
-      "longitude": 247.742,
+      "longitude": 247.74,
       "sign": "Sagittarius",
       "degree_in_sign": 7.74,
       "sect_used": "night",
@@ -1080,16 +1080,16 @@
       "meaning": "Sisters, close female friends, feminine bonds"
     },
     "Pars Fratris": {
-      "longitude": 24.045,
+      "longitude": 24.007,
       "sign": "Aries",
-      "degree_in_sign": 24.05,
+      "degree_in_sign": 24.01,
       "sect_used": "night",
       "meaning": "Brothers, close male friends, masculine bonds"
     },
     "Pars Nuptiae": {
-      "longitude": 157.0,
+      "longitude": 156.964,
       "sign": "Virgo",
-      "degree_in_sign": 7.0,
+      "degree_in_sign": 6.96,
       "sect_used": "night",
       "meaning": "Marriage, committed partnerships, vows"
     }
@@ -1099,7 +1099,7 @@
     {
       "star": "Arcturus",
       "planet": "Pluto",
-      "orb": 0.88,
+      "orb": 0.76,
       "magnitude": -0.05,
       "nature": "Jupiter/Venus",
       "meaning": "Prosperity through travel, honors, self-determination"
@@ -1274,16 +1274,16 @@
       },
       "Jupiter": {
         "sign": "Leo",
-        "deg_in_sign": 23.06,
-        "abs_lon": 143.064,
+        "deg_in_sign": 23.09,
+        "abs_lon": 143.087,
         "rashi_lord": "Sun",
         "vargottama": false,
         "vargottama_note": ""
       },
       "Saturn": {
         "sign": "Leo",
-        "deg_in_sign": 7.58,
-        "abs_lon": 127.577,
+        "deg_in_sign": 7.26,
+        "abs_lon": 127.26,
         "rashi_lord": "Sun",
         "vargottama": true,
         "vargottama_note": "Saturn is vargottama (same sign in D1 and D9) \u2014 its strength is amplified."

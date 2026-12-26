@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -109,8 +109,8 @@
       },
       "Jupiter": {
         "sign": "Cancer",
-        "deg_in_sign": 24.982,
-        "abs_lon": 114.982,
+        "deg_in_sign": 24.981,
+        "abs_lon": 114.981,
         "house": 10,
         "retrograde": false,
         "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -118,8 +118,8 @@
       },
       "Saturn": {
         "sign": "Capricorn",
-        "deg_in_sign": 21.167,
-        "abs_lon": 291.167,
+        "deg_in_sign": 21.161,
+        "abs_lon": 291.161,
         "house": 4,
         "retrograde": true,
         "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -127,8 +127,8 @@
       },
       "Uranus": {
         "sign": "Capricorn",
-        "deg_in_sign": 6.555,
-        "abs_lon": 276.555,
+        "deg_in_sign": 6.554,
+        "abs_lon": 276.554,
         "house": 4,
         "retrograde": true,
         "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -145,8 +145,8 @@
       },
       "Pluto": {
         "sign": "Scorpio",
-        "deg_in_sign": 16.959,
-        "abs_lon": 226.959,
+        "deg_in_sign": 14.972,
+        "abs_lon": 224.972,
         "house": 2,
         "retrograde": false,
         "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -171,10 +171,10 @@
         "dignity": ""
       },
       "Chiron": {
-        "sign": "Leo",
-        "deg_in_sign": 7.262,
-        "abs_lon": 127.262,
-        "house": 11,
+        "sign": "Cancer",
+        "deg_in_sign": 20.213,
+        "abs_lon": 110.213,
+        "house": 10,
         "retrograde": false,
         "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
         "dignity": ""
@@ -256,8 +256,8 @@
         "a": "Venus",
         "b": "Uranus",
         "aspect": "opposition",
-        "orb": 0.99,
-        "exact_sep": 179.01,
+        "orb": 1.0,
+        "exact_sep": 179.0,
         "meaning": "tension & awareness through the other; need for balance",
         "applying": null
       },
@@ -289,6 +289,15 @@
         "applying": null
       },
       {
+        "a": "Neptune",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 2.34,
+        "exact_sep": 57.66,
+        "meaning": "opportunity, cooperation if acted on",
+        "applying": null
+      },
+      {
         "a": "Mars",
         "b": "Uranus",
         "aspect": "trine",
@@ -310,27 +319,9 @@
         "a": "Jupiter",
         "b": "Saturn",
         "aspect": "opposition",
-        "orb": 3.81,
-        "exact_sep": 176.19,
+        "orb": 3.82,
+        "exact_sep": 176.18,
         "meaning": "tension & awareness through the other; need for balance",
-        "applying": null
-      },
-      {
-        "a": "Saturn",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 4.21,
-        "exact_sep": 64.21,
-        "meaning": "opportunity, cooperation if acted on",
-        "applying": null
-      },
-      {
-        "a": "Neptune",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 4.33,
-        "exact_sep": 55.67,
-        "meaning": "opportunity, cooperation if acted on",
         "applying": null
       },
       {
@@ -348,6 +339,15 @@
         "aspect": "opposition",
         "orb": 5.08,
         "exact_sep": 174.92,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
+        "a": "Mars",
+        "b": "Pluto",
+        "aspect": "opposition",
+        "orb": 5.87,
+        "exact_sep": 174.13,
         "meaning": "tension & awareness through the other; need for balance",
         "applying": null
       },
@@ -373,18 +373,9 @@
         "a": "Uranus",
         "b": "Neptune",
         "aspect": "conjunction",
-        "orb": 6.07,
-        "exact_sep": 6.07,
+        "orb": 6.08,
+        "exact_sep": 6.08,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
-        "applying": null
-      },
-      {
-        "a": "Mars",
-        "b": "Pluto",
-        "aspect": "opposition",
-        "orb": 7.86,
-        "exact_sep": 172.14,
-        "meaning": "tension & awareness through the other; need for balance",
         "applying": null
       }
     ],

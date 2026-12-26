@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -118,8 +118,8 @@
       },
       "Saturn": {
         "sign": "Sagittarius",
-        "deg_in_sign": 2.418,
-        "abs_lon": 242.418,
+        "deg_in_sign": 2.443,
+        "abs_lon": 242.443,
         "house": 12,
         "retrograde": false,
         "archetype": "discipline, karma, restriction, time, responsibility, fear",
@@ -127,8 +127,8 @@
       },
       "Uranus": {
         "sign": "Sagittarius",
-        "deg_in_sign": 18.049,
-        "abs_lon": 258.049,
+        "deg_in_sign": 18.051,
+        "abs_lon": 258.051,
         "house": 12,
         "retrograde": false,
         "archetype": "rebellion, innovation, sudden change, awakening, freedom",
@@ -145,8 +145,8 @@
       },
       "Pluto": {
         "sign": "Scorpio",
-        "deg_in_sign": 4.966,
-        "abs_lon": 214.966,
+        "deg_in_sign": 6.221,
+        "abs_lon": 216.221,
         "house": 11,
         "retrograde": false,
         "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -172,8 +172,8 @@
       },
       "Chiron": {
         "sign": "Gemini",
-        "deg_in_sign": 23.343,
-        "abs_lon": 83.343,
+        "deg_in_sign": 11.474,
+        "abs_lon": 71.474,
         "house": 6,
         "retrograde": true,
         "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
@@ -244,6 +244,15 @@
     },
     "aspects": [
       {
+        "a": "Pluto",
+        "b": "North Node",
+        "aspect": "opposition",
+        "orb": 0.88,
+        "exact_sep": 179.12,
+        "meaning": "tension & awareness through the other; need for balance",
+        "applying": null
+      },
+      {
         "a": "Moon",
         "b": "Uranus",
         "aspect": "sextile",
@@ -271,29 +280,11 @@
         "applying": null
       },
       {
-        "a": "Pluto",
-        "b": "North Node",
-        "aspect": "opposition",
-        "orb": 2.14,
-        "exact_sep": 177.86,
-        "meaning": "tension & awareness through the other; need for balance",
-        "applying": null
-      },
-      {
         "a": "Sun",
         "b": "Jupiter",
         "aspect": "sextile",
         "orb": 2.17,
         "exact_sep": 57.83,
-        "meaning": "opportunity, cooperation if acted on",
-        "applying": null
-      },
-      {
-        "a": "Neptune",
-        "b": "Pluto",
-        "aspect": "sextile",
-        "orb": 2.28,
-        "exact_sep": 57.72,
         "meaning": "opportunity, cooperation if acted on",
         "applying": null
       },
@@ -310,17 +301,26 @@
         "a": "Venus",
         "b": "Saturn",
         "aspect": "conjunction",
-        "orb": 2.98,
-        "exact_sep": 2.98,
+        "orb": 2.95,
+        "exact_sep": 2.95,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
+        "applying": null
+      },
+      {
+        "a": "Neptune",
+        "b": "Pluto",
+        "aspect": "sextile",
+        "orb": 3.54,
+        "exact_sep": 56.46,
+        "meaning": "opportunity, cooperation if acted on",
         "applying": null
       },
       {
         "a": "Mercury",
         "b": "Saturn",
         "aspect": "conjunction",
-        "orb": 3.61,
-        "exact_sep": 3.61,
+        "orb": 3.63,
+        "exact_sep": 3.63,
         "meaning": "fusion \u2014 energies merge, amplified, unified",
         "applying": null
       },

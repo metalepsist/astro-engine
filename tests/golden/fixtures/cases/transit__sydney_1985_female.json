@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Sydney",
@@ -68,7 +68,7 @@
       },
       "Saturn": {
         "sign": "Aries",
-        "deg": 12.23,
+        "deg": 12.22,
         "retrograde": false
       },
       "Uranus": {
@@ -83,20 +83,11 @@
       },
       "Pluto": {
         "sign": "Aquarius",
-        "deg": 4.02,
-        "retrograde": false
+        "deg": 5.36,
+        "retrograde": true
       }
     },
     "aspects_to_natal": [
-      {
-        "transiting": "Pluto",
-        "to_natal": "Mars",
-        "aspect": "trine",
-        "orb": 0.13,
-        "transiting_sign": "Aquarius",
-        "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
       {
         "transiting": "Neptune",
         "to_natal": "Mars",
@@ -105,6 +96,15 @@
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "tension & awareness through the other; need for balance"
+      },
+      {
+        "transiting": "Pluto",
+        "to_natal": "Moon",
+        "aspect": "quincunx",
+        "orb": 0.26,
+        "transiting_sign": "Aquarius",
+        "retrograde": true,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
       {
         "transiting": "North Node",
@@ -116,6 +116,15 @@
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
       {
+        "transiting": "Pluto",
+        "to_natal": "Pluto",
+        "aspect": "square",
+        "orb": 0.46,
+        "transiting_sign": "Aquarius",
+        "retrograde": true,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
         "transiting": "Uranus",
         "to_natal": "Neptune",
         "aspect": "quincunx",
@@ -125,19 +134,10 @@
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       },
       {
-        "transiting": "North Node",
-        "to_natal": "Pluto",
-        "aspect": "trine",
-        "orb": 0.55,
-        "transiting_sign": "Pisces",
-        "retrograde": true,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
         "transiting": "Uranus",
         "to_natal": "Mercury",
         "aspect": "opposition",
-        "orb": 0.57,
+        "orb": 0.58,
         "transiting_sign": "Gemini",
         "retrograde": false,
         "meaning": "tension & awareness through the other; need for balance"
@@ -152,22 +152,13 @@
         "meaning": "tension & awareness through the other; need for balance"
       },
       {
-        "transiting": "Neptune",
+        "transiting": "North Node",
         "to_natal": "Pluto",
-        "aspect": "quincunx",
-        "orb": 0.66,
-        "transiting_sign": "Aries",
-        "retrograde": false,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
-      },
-      {
-        "transiting": "Pluto",
-        "to_natal": "Pluto",
-        "aspect": "square",
-        "orb": 0.7,
-        "transiting_sign": "Aquarius",
-        "retrograde": false,
-        "meaning": "friction, drive, growth forced through struggle"
+        "aspect": "trine",
+        "orb": 0.73,
+        "transiting_sign": "Pisces",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
         "transiting": "Mars",
@@ -179,6 +170,15 @@
         "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
       {
+        "transiting": "Neptune",
+        "to_natal": "Pluto",
+        "aspect": "quincunx",
+        "orb": 0.85,
+        "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
         "transiting": "Mars",
         "to_natal": "Jupiter",
         "aspect": "square",
@@ -186,15 +186,6 @@
         "transiting_sign": "Taurus",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
-      },
-      {
-        "transiting": "Pluto",
-        "to_natal": "Mercury",
-        "aspect": "sextile",
-        "orb": 1.36,
-        "transiting_sign": "Aquarius",
-        "retrograde": false,
-        "meaning": "opportunity, cooperation if acted on"
       },
       {
         "transiting": "Neptune",
@@ -211,6 +202,15 @@
         "aspect": "trine",
         "orb": 1.45,
         "transiting_sign": "Pisces",
+        "retrograde": true,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transiting": "Pluto",
+        "to_natal": "Mars",
+        "aspect": "trine",
+        "orb": 1.47,
+        "transiting_sign": "Aquarius",
         "retrograde": true,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -233,15 +233,6 @@
         "meaning": "friction, drive, growth forced through struggle"
       },
       {
-        "transiting": "Pluto",
-        "to_natal": "Moon",
-        "aspect": "quincunx",
-        "orb": 1.6,
-        "transiting_sign": "Aquarius",
-        "retrograde": false,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
-      },
-      {
         "transiting": "Uranus",
         "to_natal": "Mars",
         "aspect": "trine",
@@ -254,7 +245,7 @@
         "transiting": "Saturn",
         "to_natal": "Sun",
         "aspect": "quincunx",
-        "orb": 1.89,
+        "orb": 1.88,
         "transiting_sign": "Aries",
         "retrograde": false,
         "meaning": "awkward adjustment, unrelated energies needing constant tuning"
@@ -265,6 +256,15 @@
         "aspect": "square",
         "orb": 2.51,
         "transiting_sign": "Aries",
+        "retrograde": false,
+        "meaning": "friction, drive, growth forced through struggle"
+      },
+      {
+        "transiting": "Jupiter",
+        "to_natal": "Venus",
+        "aspect": "square",
+        "orb": 2.57,
+        "transiting_sign": "Cancer",
         "retrograde": false,
         "meaning": "friction, drive, growth forced through struggle"
       }

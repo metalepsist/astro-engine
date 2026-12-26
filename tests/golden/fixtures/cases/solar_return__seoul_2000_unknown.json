@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -118,8 +118,8 @@
         },
         "Jupiter": {
           "sign": "Leo",
-          "deg_in_sign": 26.457,
-          "abs_lon": 146.457,
+          "deg_in_sign": 26.453,
+          "abs_lon": 146.453,
           "house": 11,
           "retrograde": true,
           "archetype": "expansion, luck, philosophy, faith, abundance",
@@ -154,8 +154,8 @@
         },
         "Pluto": {
           "sign": "Aquarius",
-          "deg_in_sign": 5.002,
-          "abs_lon": 305.002,
+          "deg_in_sign": 4.348,
+          "abs_lon": 304.348,
           "house": 5,
           "retrograde": false,
           "archetype": "transformation, power, death/rebirth, shadow, obsession",
@@ -180,10 +180,10 @@
           "dignity": ""
         },
         "Chiron": {
-          "sign": "Taurus",
-          "deg_in_sign": 1.722,
-          "abs_lon": 31.722,
-          "house": 8,
+          "sign": "Aries",
+          "deg_in_sign": 26.205,
+          "abs_lon": 26.205,
+          "house": 7,
           "retrograde": true,
           "archetype": "the wounded healer \u2014 deepest wound becomes greatest medicine",
           "dignity": ""
@@ -325,6 +325,15 @@
           "applying": null
         },
         {
+          "a": "Uranus",
+          "b": "Pluto",
+          "aspect": "trine",
+          "orb": 2.02,
+          "exact_sep": 117.98,
+          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "applying": null
+        },
+        {
           "a": "Moon",
           "b": "North Node",
           "aspect": "trine",
@@ -334,12 +343,12 @@
           "applying": null
         },
         {
-          "a": "Uranus",
+          "a": "Neptune",
           "b": "Pluto",
-          "aspect": "trine",
-          "orb": 2.68,
-          "exact_sep": 117.32,
-          "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy",
+          "aspect": "sextile",
+          "orb": 2.64,
+          "exact_sep": 57.36,
+          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {
@@ -352,30 +361,21 @@
           "applying": null
         },
         {
-          "a": "Neptune",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 3.29,
-          "exact_sep": 56.71,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
-          "a": "Saturn",
-          "b": "Pluto",
-          "aspect": "sextile",
-          "orb": 3.32,
-          "exact_sep": 63.32,
-          "meaning": "opportunity, cooperation if acted on",
-          "applying": null
-        },
-        {
           "a": "Jupiter",
           "b": "North Node",
           "aspect": "opposition",
           "orb": 3.6,
           "exact_sep": 176.4,
           "meaning": "tension & awareness through the other; need for balance",
+          "applying": null
+        },
+        {
+          "a": "Saturn",
+          "b": "Pluto",
+          "aspect": "sextile",
+          "orb": 3.97,
+          "exact_sep": 63.97,
+          "meaning": "opportunity, cooperation if acted on",
           "applying": null
         },
         {

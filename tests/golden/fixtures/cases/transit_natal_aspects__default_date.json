@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": "Demo",
@@ -39,17 +39,27 @@
         "transit_planet": "Saturn",
         "natal_planet": "Uranus",
         "aspect": "square",
-        "orb": 0.01,
+        "orb": 0.0,
         "applying": true,
         "impact": "high",
         "retrograde": true,
         "meaning": "friction, drive, growth forced through struggle"
       },
       {
+        "transit_planet": "Mercury",
+        "natal_planet": "Pluto",
+        "aspect": "conjunction",
+        "orb": 1.08,
+        "applying": true,
+        "impact": "high",
+        "retrograde": false,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
         "transit_planet": "Venus",
         "natal_planet": "Saturn",
         "aspect": "square",
-        "orb": 1.28,
+        "orb": 1.29,
         "applying": true,
         "impact": "high",
         "retrograde": false,
@@ -76,16 +86,6 @@
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
-        "transit_planet": "Pluto",
-        "natal_planet": "Mercury",
-        "aspect": "trine",
-        "orb": 1.33,
-        "applying": true,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
-      },
-      {
         "transit_planet": "Mercury",
         "natal_planet": "Jupiter",
         "aspect": "trine",
@@ -96,16 +96,6 @@
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
-        "transit_planet": "Mercury",
-        "natal_planet": "Pluto",
-        "aspect": "conjunction",
-        "orb": 2.36,
-        "applying": true,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "fusion \u2014 energies merge, amplified, unified"
-      },
-      {
         "transit_planet": "Uranus",
         "natal_planet": "Mercury",
         "aspect": "conjunction",
@@ -114,6 +104,16 @@
         "impact": "moderate",
         "retrograde": true,
         "meaning": "fusion \u2014 energies merge, amplified, unified"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "Mercury",
+        "aspect": "trine",
+        "orb": 2.72,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
       {
         "transit_planet": "Sun",
@@ -176,16 +176,6 @@
         "meaning": "tension & awareness through the other; need for balance"
       },
       {
-        "transit_planet": "Pluto",
-        "natal_planet": "North Node",
-        "aspect": "conjunction",
-        "orb": 4.84,
-        "applying": true,
-        "impact": "moderate",
-        "retrograde": false,
-        "meaning": "fusion \u2014 energies merge, amplified, unified"
-      },
-      {
         "transit_planet": "Moon",
         "natal_planet": "Moon",
         "aspect": "square",
@@ -224,6 +214,16 @@
         "impact": "moderate",
         "retrograde": true,
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
+      },
+      {
+        "transit_planet": "Pluto",
+        "natal_planet": "North Node",
+        "aspect": "conjunction",
+        "orb": 6.23,
+        "applying": true,
+        "impact": "moderate",
+        "retrograde": false,
+        "meaning": "fusion \u2014 energies merge, amplified, unified"
       },
       {
         "transit_planet": "Mars",
@@ -276,10 +276,20 @@
         "meaning": "opportunity, cooperation if acted on"
       },
       {
+        "transit_planet": "Moon",
+        "natal_planet": "Pluto",
+        "aspect": "quincunx",
+        "orb": 1.46,
+        "applying": true,
+        "impact": "low",
+        "retrograde": false,
+        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
+      },
+      {
         "transit_planet": "Saturn",
         "natal_planet": "North Node",
         "aspect": "sextile",
-        "orb": 1.54,
+        "orb": 1.53,
         "applying": true,
         "impact": "low",
         "retrograde": true,
@@ -289,7 +299,7 @@
         "transit_planet": "Saturn",
         "natal_planet": "Mercury",
         "aspect": "sextile",
-        "orb": 1.97,
+        "orb": 1.98,
         "applying": false,
         "impact": "low",
         "retrograde": true,
@@ -309,7 +319,7 @@
         "transit_planet": "Jupiter",
         "natal_planet": "Saturn",
         "aspect": "quincunx",
-        "orb": 2.52,
+        "orb": 2.53,
         "applying": true,
         "impact": "low",
         "retrograde": false,
@@ -324,19 +334,9 @@
         "impact": "low",
         "retrograde": false,
         "meaning": "opportunity, cooperation if acted on"
-      },
-      {
-        "transit_planet": "Moon",
-        "natal_planet": "Pluto",
-        "aspect": "quincunx",
-        "orb": 2.74,
-        "applying": true,
-        "impact": "low",
-        "retrograde": false,
-        "meaning": "awkward adjustment, unrelated energies needing constant tuning"
       }
     ],
-    "high_impact_count": 2,
+    "high_impact_count": 3,
     "note": "Transit-to-natal aspects show current planetary weather affecting the natal chart. High-impact aspects with tight orbs are most significant."
   }
 }

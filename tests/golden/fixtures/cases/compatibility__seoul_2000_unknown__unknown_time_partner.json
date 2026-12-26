@@ -6,7 +6,7 @@
     "computed_on": "2026-11-25",
     "house_system": "whole-sign",
     "node_type": "mean",
-    "precision_note": "~1-2 arcmin (builtin) \u2014 exact to sign/house/nakshatra/dasha"
+    "precision_note": "largest error against JPL Horizons, 1900-2100: Moon 0.1\u00b0, Chiron 0.8\u00b0, Sun and other planets 0.06\u00b0; a sign, house or nakshatra can differ within that distance of its edge"
   },
   "input": {
     "name": null,
@@ -130,7 +130,7 @@
         "personA_planet": "Sun",
         "personB_planet": "Saturn",
         "aspect": "trine",
-        "orb": 0.37,
+        "orb": 0.38,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -138,7 +138,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Sun",
         "aspect": "trine",
-        "orb": 0.37,
+        "orb": 0.38,
         "weight": "major",
         "meaning": "natural flow, ease, talent, harmony \u2014 can be lazy"
       },
@@ -162,7 +162,7 @@
         "personA_planet": "Moon",
         "personB_planet": "Saturn",
         "aspect": "opposition",
-        "orb": 1.54,
+        "orb": 1.55,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -170,7 +170,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "Moon",
         "aspect": "opposition",
-        "orb": 1.54,
+        "orb": 1.55,
         "weight": "major",
         "meaning": "tension & awareness through the other; need for balance"
       },
@@ -178,7 +178,7 @@
         "personA_planet": "Mars",
         "personB_planet": "Jupiter",
         "aspect": "sextile",
-        "orb": 2.42,
+        "orb": 2.43,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -186,7 +186,7 @@
         "personA_planet": "Jupiter",
         "personB_planet": "Mars",
         "aspect": "sextile",
-        "orb": 2.42,
+        "orb": 2.43,
         "weight": "major",
         "meaning": "opportunity, cooperation if acted on"
       },
@@ -290,7 +290,7 @@
         "personA_planet": "Saturn",
         "personB_planet": "North Node",
         "aspect": "square",
-        "orb": 5.31,
+        "orb": 5.32,
         "weight": "minor",
         "meaning": "friction, drive, growth forced through struggle"
       }

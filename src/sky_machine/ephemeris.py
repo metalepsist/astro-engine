@@ -1,10 +1,10 @@
 """Geocentric ephemeris, sidereal time, ayanamsha and chart angles.
 
 The built-in backend is a zero-dependency implementation of Paul Schlyter's
-algorithms plus the standard perturbation terms: ~1-2 arcminutes for the Sun,
-Moon and classical planets — far finer than the coarsest bucket the engine
-reports (a 13°20' nakshatra). It is the only backend; no third-party
-ephemeris is ever imported.
+algorithms (https://stjarnhimlen.se/comp/ppcomp.html) with their perturbation
+terms, plus a fitted orbit for Chiron. ``tests/test_ephemeris.py`` holds it
+against JPL Horizons for 1900-2100 and states the error of each body. It is the
+only backend; no third-party ephemeris is ever imported.
 
 Time arguments are Julian days (UT). ``d`` in the private helpers is days
 since 2000 Jan 0.0 (JD 2451543.5), Schlyter's epoch.
@@ -13,7 +13,9 @@ since 2000 Jan 0.0 (JD 2451543.5), Schlyter's epoch.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from datetime import datetime, timedelta
+from functools import partial
 
 from .angles import atan2d, cosd, norm180, norm360, sind, tand
 
@@ -159,17 +161,13 @@ def _elements(body: str, d: float) -> tuple[float, float, float, float, float, f
     }[body]
 
 
-def _planet_geo_lon(body: str, d: float, sun: dict[str, float]) -> float:
-    N, i, w, a, e, M = _elements(body, d)
-    xh, yh, _ = _orbit_xyz(N, i, w, a, e, norm360(M))
-    lon = norm360(atan2d(yh + sun["ys"], xh + sun["xs"]))
-    # Schlyter's perturbation terms for the gas giants
+def _perturbation(body: str, d: float) -> float:
+    """Schlyter's correction (degrees) to the *heliocentric* longitude of a gas giant."""
     Mj = norm360(19.8950 + 0.0830853001 * d)
     Msa = norm360(316.9670 + 0.0334442282 * d)
     Mu = norm360(142.5905 + 0.011725806 * d)
-    pert = 0.0
     if body == "Jupiter":
-        pert = (
+        return (
             -0.332 * sind(2 * Mj - 5 * Msa - 67.6)
             - 0.056 * sind(2 * Mj - 2 * Msa + 21)
             + 0.042 * sind(3 * Mj - 5 * Msa + 21)
@@ -178,17 +176,26 @@ def _planet_geo_lon(body: str, d: float, sun: dict[str, float]) -> float:
             + 0.023 * sind(2 * Mj - 3 * Msa + 52)
             - 0.016 * sind(Mj - 5 * Msa - 69)
         )
-    elif body == "Saturn":
-        pert = (
+    if body == "Saturn":
+        return (
             +0.812 * sind(2 * Mj - 5 * Msa - 67.6)
             - 0.229 * cosd(2 * Mj - 4 * Msa - 2)
             + 0.119 * sind(Mj - 2 * Msa - 3)
             + 0.046 * sind(2 * Mj - 6 * Msa - 69)
             + 0.014 * sind(Mj - 3 * Msa + 32)
         )
-    elif body == "Uranus":
-        pert = +0.040 * sind(Msa - 2 * Mu + 6) + 0.035 * sind(Msa - 3 * Mu + 33) - 0.015 * sind(Mj - Mu + 20)
-    return norm360(lon + pert)
+    if body == "Uranus":
+        return +0.040 * sind(Msa - 2 * Mu + 6) + 0.035 * sind(Msa - 3 * Mu + 33) - 0.015 * sind(Mj - Mu + 20)
+    return 0.0
+
+
+def _planet_geo_lon(body: str, d: float, sun: dict[str, float]) -> float:
+    N, i, w, a, e, M = _elements(body, d)
+    xh, yh, _ = _orbit_xyz(N, i, w, a, e, norm360(M))
+    pert = _perturbation(body, d)
+    if pert:  # turn the heliocentric position before moving the origin to the Earth
+        xh, yh = xh * cosd(pert) - yh * sind(pert), xh * sind(pert) + yh * cosd(pert)
+    return norm360(atan2d(yh + sun["ys"], xh + sun["xs"]))
 
 
 def _moon_geo_lon(d: float, sun: dict[str, float]) -> float:
@@ -226,22 +233,42 @@ def _node_lon(d: float) -> float:
 
 
 def _chiron_geo_lon(d: float, sun: dict[str, float]) -> float:
-    """Chiron via a Keplerian orbit: ~3° accuracy, sign-level reliable.
+    """Chiron on a Keplerian orbit with linear drift, fitted to JPL Horizons over 1900-2100.
 
-    Elements calibrated to the JPL J2000 position (~267°, Sagittarius);
-    perihelion ~mid-1994.
+    Within 0.8° there. Saturn bends the orbit, so the fit fails outside: up to 20° off by 1800.
     """
-    M = norm360(39.2 + 0.01955178 * d)  # mean anomaly; 39.2° at J2000
-    xh, yh, _ = _orbit_xyz(208.70, 6.93, 339.62, 13.648, 0.3786, M)  # N, i, w, a(AU), e
+    T = d / 36525
+    xh, yh, _ = _orbit_xyz(
+        210.098 - 9.660463 * T,
+        7.390925,
+        338.5326 + 11.64026 * T,
+        13.66218,
+        0.3805438 + 0.0006910057 * T,
+        27.67501 + 0.01953078 * d,
+    )
     return norm360(atan2d(yh + sun["ys"], xh + sun["xs"]))
 
 
-def _pluto_geo_lon(d: float) -> float:
-    """Schlyter's series, valid roughly 1800–2050."""
+#: Schlyter's Pluto drifts from JPL's before 1880: degrees to add at 1700, 1715, … 1880.
+_PLUTO_EARLY = (-0.75, -0.9, -1.23, -1.14, -1.02, -0.73, -0.66, -0.52, -0.45, -0.43, -0.34, -0.29, 0.0)
+
+
+def _pluto_early(d: float) -> float:
+    step = (2000 + d / 365.25 - 1700) / 15
+    if step >= len(_PLUTO_EARLY) - 1:
+        return 0.0
+    i = max(0, int(step))
+    share = max(0.0, step - i)
+    return _PLUTO_EARLY[i] * (1 - share) + _PLUTO_EARLY[i + 1] * share
+
+
+def _pluto_geo_lon(d: float, sun: dict[str, float]) -> float:
+    """Schlyter's series for the heliocentric position, seen from the Earth (1700-2100)."""
     S = 50.03 + 0.033459652 * d
     P = 238.95 + 0.003968789 * d
     lon = (
-        238.9508
+        _pluto_early(d)
+        + 238.9508
         + 0.00400703 * d
         - 19.799 * sind(P)
         + 19.848 * cosd(P)
@@ -258,7 +285,53 @@ def _pluto_geo_lon(d: float) -> float:
         + 0.020 * sind(S - P)
         - 0.010 * cosd(S - P)
     )
-    return norm360(lon)
+    lat = (
+        -3.9082
+        - 5.453 * sind(P)
+        - 14.975 * cosd(P)
+        + 3.527 * sind(2 * P)
+        + 1.673 * cosd(2 * P)
+        - 1.051 * sind(3 * P)
+        + 0.328 * cosd(3 * P)
+        + 0.179 * sind(4 * P)
+        - 0.292 * cosd(4 * P)
+        + 0.019 * sind(5 * P)
+        + 0.100 * cosd(5 * P)
+        - 0.031 * sind(6 * P)
+        - 0.026 * cosd(6 * P)
+        + 0.011 * cosd(S - P)
+    )
+    r = (
+        40.72
+        + 6.68 * sind(P)
+        + 6.90 * cosd(P)
+        - 1.18 * sind(2 * P)
+        - 0.03 * cosd(2 * P)
+        + 0.15 * sind(3 * P)
+        - 0.14 * cosd(3 * P)
+    )
+    flat = r * cosd(lat)
+    return norm360(atan2d(flat * sind(lon) + sun["ys"], flat * cosd(lon) + sun["xs"]))
+
+
+_BODIES: dict[str, Callable[[float, dict[str, float]], float]] = {
+    "Sun": lambda d, sun: sun["lon"],
+    "Moon": _moon_geo_lon,
+    **{
+        p: partial(_planet_geo_lon, p)
+        for p in ("Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
+    },
+    "Pluto": _pluto_geo_lon,
+    "North Node": lambda d, sun: _node_lon(d),
+    "South Node": lambda d, sun: norm360(_node_lon(d) + 180),
+    "Chiron": _chiron_geo_lon,
+}
+
+
+def body_longitude(body: str, jd: float) -> float:
+    """Tropical geocentric longitude of one body (for root finders)."""
+    d = jd - _SCHLYTER_EPOCH
+    return _BODIES[body](d, _sun(d))
 
 
 def tropical_longitudes(jd: float) -> Longitudes:
@@ -269,15 +342,7 @@ def tropical_longitudes(jd: float) -> Longitudes:
     """
     d = jd - _SCHLYTER_EPOCH
     sun = _sun(d)
-    out = {"Sun": sun["lon"], "Moon": _moon_geo_lon(d, sun)}
-    for p in ["Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]:
-        out[p] = _planet_geo_lon(p, d, sun)
-    out["Pluto"] = _pluto_geo_lon(d)
-    node = _node_lon(d)
-    out["North Node"] = node
-    out["South Node"] = norm360(node + 180)
-    out["Chiron"] = _chiron_geo_lon(d, sun)
-    return out
+    return {body: longitude(d, sun) for body, longitude in _BODIES.items()}
 
 
 def body_longitudes(jd: float) -> tuple[Longitudes, dict[str, float], str]:
@@ -292,7 +357,7 @@ def body_longitudes(jd: float) -> tuple[Longitudes, dict[str, float], str]:
 
 
 def best_longitudes(jd: float) -> Longitudes:
-    """Longitudes only (used by root finders)."""
+    """Longitudes only (kept for callers of the earlier name)."""
     return tropical_longitudes(jd)
 
 
@@ -320,3 +385,8 @@ def ascendant_mc(jd: float, lat: float, lng: float, ayan: float = 0.0) -> tuple[
     if not (norm360(asc - ramc) < 180):
         asc = norm360(asc + 180)
     return norm360(asc - ayan), norm360(mc - ayan)
+
+
+def is_day_chart(sun_lon: float, asc_lon: float) -> bool:
+    """Whether the Sun is above the horizon: it has risen when it stands behind the ascendant."""
+    return norm360(asc_lon - sun_lon) < 180
